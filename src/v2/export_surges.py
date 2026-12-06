@@ -25,6 +25,8 @@ def reasons():
     out = {}
     for f in (EXT / "events").glob("*.csv"):
         ev = pd.read_csv(f)
+        if "venue" not in ev:
+            continue
         for _, r in ev.iterrows():
             st = VENUE_STATIONS.get(r.venue)
             if st is None:

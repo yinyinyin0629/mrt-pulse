@@ -103,32 +103,37 @@ def read_month(ym):
         return pd.read_csv(io.BytesIO(t.extractfile(m).read()), dtype={"時段": "int8", "人次": "int32"})
 
 
-OUT.mkdir(parents=True, exist_ok=True)
-(OUT / "flow_edges.json").write_text(json.dumps({
-    "stations": stations, "xy": [[coords[s][1], coords[s][0]] for s in stations],
-    "segs": [[six[g["a"]], six[g["b"]], g["color"]] for g in segs]}, ensure_ascii=False, separators=(",", ":")),
-    encoding="utf-8")
+def main(months):
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "flow_edges.json").write_text(json.dumps({
+        "stations": stations, "xy": [[coords[s][1], coords[s][0]] for s in stations],
+        "segs": [[six[g["a"]], six[g["b"]], g["color"]] for g in segs]}, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8")
 
-for ym in sys.argv[1:]:
-    od = read_month(ym)
-    od.columns = ["date", "hour", "o", "d", "n"]
-    od["o"], od["d"] = od.o.replace(ALIAS), od.d.replace(ALIAS)
-    unknown = (set(od.o) | set(od.d)) - set(six)
-    if unknown:
-        print("  unknown stations dropped:", unknown)
-    od = od[od.o.isin(six) & od.d.isin(six) & (od.o != od.d) & od.hour.isin(HOURS) & (od.n > 0)]
-    od["pair"] = od.o.map(six) * S + od.d.map(six)
-    out = {"days": {}}
-    for date, x in od.groupby("date"):
-        V = np.zeros((len(HOURS), S * S), dtype=np.float32)
-        hi = x.hour.map({h: k for k, h in enumerate(HOURS)}).values
-        np.add.at(V, (hi, x.pair.values), x.n.values)
-        load = (V @ R).round().astype(int)
-        top = []
-        for k in range(len(HOURS)):
-            idx = np.argsort(V[k])[::-1][:5]
-            top.append([[int(p // S), int(p % S), int(V[k, p])] for p in idx if V[k, p] > 0])
-        out["days"][pd.Timestamp(date).strftime("%Y-%m-%d")] = {"load": load.tolist(), "top": top}
-    f = OUT / f"flow_{ym[:4]}-{ym[4:]}.json"
-    f.write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
-    print(f"  {ym}: {len(out['days'])} days -> {f.name} {f.stat().st_size // 1024} KB")
+    for ym in months:
+        od = read_month(ym)
+        od.columns = ["date", "hour", "o", "d", "n"]
+        od["o"], od["d"] = od.o.replace(ALIAS), od.d.replace(ALIAS)
+        unknown = (set(od.o) | set(od.d)) - set(six)
+        if unknown:
+            print("  unknown stations dropped:", unknown)
+        od = od[od.o.isin(six) & od.d.isin(six) & (od.o != od.d) & od.hour.isin(HOURS) & (od.n > 0)]
+        od["pair"] = od.o.map(six) * S + od.d.map(six)
+        out = {"days": {}}
+        for date, x in od.groupby("date"):
+            V = np.zeros((len(HOURS), S * S), dtype=np.float32)
+            hi = x.hour.map({h: k for k, h in enumerate(HOURS)}).values
+            np.add.at(V, (hi, x.pair.values), x.n.values)
+            load = (V @ R).round().astype(int)
+            top = []
+            for k in range(len(HOURS)):
+                idx = np.argsort(V[k])[::-1][:5]
+                top.append([[int(p // S), int(p % S), int(V[k, p])] for p in idx if V[k, p] > 0])
+            out["days"][pd.Timestamp(date).strftime("%Y-%m-%d")] = {"load": load.tolist(), "top": top}
+        f = OUT / f"flow_{ym[:4]}-{ym[4:]}.json"
+        f.write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+        print(f"  {ym}: {len(out['days'])} days -> {f.name} {f.stat().st_size // 1024} KB")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
