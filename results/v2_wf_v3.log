@@ -1,0 +1,19 @@
+table model_table_v3.pkl: 2023-01-01 .. 2026-10-31, features 56
+== F1: fit 1,336,188 rows (from 2023-01-10), score 2024-07-01..2024-12-31 449,484 rows
+  xgb_l1w: 352s
+  cold-start rows -> baseline_adj: 0
+  F1: baseline 9.68  baseline_adj 8.34  model 6.17  network-day 2.15  {'holiday': 12.01, 'normal': 5.61, 'nye': 19.91, 'typhoon_after': 7.8, 'typhoon_off': 64.41}
+== F2: fit 1,785,672 rows (from 2023-01-10), score 2025-01-01..2025-06-30 452,319 rows
+  xgb_l1w: 470s
+  cold-start rows -> baseline_adj: 0
+  F2: baseline 11.21  baseline_adj 9.08  model 6.63  network-day 2.79  {'holiday': 14.06, 'makeup_workday': 10.37, 'normal': 6.27}
+== F3: fit 2,237,991 rows (from 2023-01-10), score 2025-07-01..2025-12-31 459,816 rows
+  xgb_l1w: 816s
+  cold-start rows -> baseline_adj: 0
+  F3: baseline 8.45  baseline_adj 7.43  model 5.92  network-day 2.15  {'holiday': 13.33, 'normal': 5.65, 'nye': 11.89}
+== MAIN: fit 2,697,807 rows (from 2023-01-10), score 2026-01-01..2026-10-31 761,019 rows
+  xgb_l1w: 1400s
+  cold-start rows -> baseline_adj: 147
+  MAIN: baseline 11.36  baseline_adj 9.28  model 6.26  network-day 2.54  {'holiday': 12.2, 'normal': 5.77, 'typhoon_after': 8.04, 'typhoon_off': 52.76}
+  2026H1: baseline 10.99  baseline_adj 8.93  model 6.17  network-day 2.45  {'holiday': 12.26, 'normal': 5.78}
+  2026H2: baseline 11.91  baseline_adj 9.8  model 6.39  network-day 2.66  {'holiday': 12.07, 'normal': 5.75, 'typhoon_after': 8.04, 'typhoon_off': 52.76}

@@ -13,6 +13,7 @@
   --r:#D90F33; --bl:#0B6BBF; --g:#0E8F5B; --o:#D9541E;
   --r-ink:#C40D2E; --bl-ink:#0B6BBF; --g-ink:#0B7A4D; --o-ink:#B4441A;
   --y:#E6B800; --y-ink:#7A5C00;
+  --br:#C48C31; --br-ink:#8A5E17;
   --take:#D90F33; --down:#2F6DB5; --up:#D9541E; --neutral:#8E97A3;
   --sans:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
@@ -22,12 +23,14 @@
   --r:#FF4D6A; --bl:#4DA3F0; --g:#2FBF86; --o:#FF8A57;
   --r-ink:#FF6B83; --bl-ink:#6AB3F3; --g-ink:#3FCB93; --o-ink:#FF8A57;
   --y:#F2D58A; --y-ink:#F2D58A;
+  --br:#E0B068; --br-ink:#E0B068;
   --take:#FF5A72; --down:#6AA8F0; --up:#FF8A57; --neutral:#6B7581; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#121519; --ink:#E9ECEF; --body:#B8C0CA; --muted:#8E98A4; --card:#1C2127; --hair:#2B323A; --edge:#6B7581;
   --r:#FF4D6A; --bl:#4DA3F0; --g:#2FBF86; --o:#FF8A57;
   --r-ink:#FF6B83; --bl-ink:#6AB3F3; --g-ink:#3FCB93; --o-ink:#FF8A57;
   --y:#F2D58A; --y-ink:#F2D58A;
+  --br:#E0B068; --br-ink:#E0B068;
   --take:#FF5A72; --down:#6AA8F0; --up:#FF8A57; --neutral:#6B7581; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
@@ -117,6 +120,8 @@ details summary{cursor:pointer;color:var(--body);font-weight:700;min-height:32px
 .tbl th:first-child,.tbl td:first-child{text-align:left}
 .tbl td{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .tbl td:first-child{font-family:var(--sans)}
+#surgeTbl td,#surgeTbl th{white-space:nowrap}
+#surgeTbl td:nth-child(3){white-space:normal;min-width:12em}
 .tblwrap{overflow-x:auto}
 .finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .finds h3{font-size:1.05rem;margin-bottom:6px}
@@ -153,7 +158,8 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--hair);padd
       <a href="#map"><span class="chip-stop" style="--lc:var(--bl);--lt:var(--bl-ink)">BL<b>02</b></span>路網地圖</a><span class="seg" style="background:var(--bl)"></span>
       <a href="#flow"><span class="chip-stop" style="--lc:var(--y);--lt:var(--y-ink)">Y<b>03</b></span>人流動起來</a><span class="seg" style="background:var(--y)"></span>
       <a href="#year"><span class="chip-stop" style="--lc:var(--g);--lt:var(--g-ink)">G<b>04</b></span>全年走勢</a><span class="seg" style="background:var(--g)"></span>
-      <a href="#trust"><span class="chip-stop" style="--lc:var(--o);--lt:var(--o-ink)">O<b>05</b></span>可信嗎</a>
+      <a href="#trust"><span class="chip-stop" style="--lc:var(--o);--lt:var(--o-ink)">O<b>05</b></span>可信嗎</a><span class="seg" style="background:var(--o)"></span>
+      <a href="#surge"><span class="chip-stop" style="--lc:var(--br);--lt:var(--br-ink)">BR<b>06</b></span>暴增預警</a>
     </nav>
   </header>
 
@@ -290,6 +296,25 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--hair);padd
       <div class="card"><h3>演唱會、棒球日變準了，但散場還是低估</h3><div class="big">34% → 27%</div><p class="small muted">場館所在車站在演唱會日的誤差，從 34% 降到 27%；棒球日從 29% 降到 24%（2024 下半年到 2025 年）。晚上 8 點到 11 點的散場人潮，模型大約只估到七成。</p></div>
     </div>
     <p class="take">模型主要看「同一站、同一時段過去幾週的人數」，再用假日、颱風、天氣和活動修正特殊日。</p>
+  </section>
+
+  <!-- BR 06 -->
+  <section class="stop" id="surge" style="--line:var(--br);--lt:var(--br-ink)">
+    <div class="stop-head"><span class="badge"><small>BR</small><b>06</b></span><span class="kicker">暴增預警</span></div>
+    <h2>前一晚，能不能先知道哪一站會擠爆？</h2>
+    <p class="lead">「暴增」指一站一天的進站人數達到平常的 1.3 倍、而且多出 3,000 人以上。模型前一晚預測會比平常多 15%、多出 1,500 人以上，就算「有預警」。平常＝同類型日子（平日、週日、週六）過去 4 週的中位數。颱風停班日和隔天不算在內。</p>
+    <div class="finds" id="surgeCards"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="chips" id="surgeFilter" role="group" aria-label="篩選">
+        <button type="button" data-f="all" aria-pressed="true">全部</button>
+        <button type="button" data-f="hit" aria-pressed="false">有預警的暴增</button>
+        <button type="button" data-f="miss" aria-pressed="false">沒抓到的暴增</button>
+        <button type="button" data-f="false" aria-pressed="false">預警了但沒暴增</button>
+      </div>
+      <div class="tblwrap" style="max-height:460px;overflow:auto;margin-top:10px"><table class="tbl" id="surgeTbl"></table></div>
+      <p class="small muted" style="margin:8px 0 0">2026 年 1–10 月。點一列會跳到上方 R01 看那一天。「事先知道的原因」來自場館行事曆、大稻埕煙火與日曆；空白代表目前資料裡沒有原因。</p>
+    </div>
+    <p class="take" id="surgeTake">–</p>
   </section>
 
   <footer>
@@ -674,5 +699,39 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--hair);padd
 
   await render();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => location.reload());
+
+  // ---------- BR 06 surge warnings ----------
+  get("surges.json").then((S) => {
+    const sc = S.scores, a = sc[S.ref], b = sc[S.tag];
+    const card = (t, x, y, note) => `<div class="card"><h3>${t}</h3><div class="big">${x} → ${y}</div><p class="small muted">${note}</p></div>`;
+    const p0 = (v) => Math.round(v * 100) + "%";
+    $("surgeCards").innerHTML =
+      card("抓到幾成的暴增", p0(a.recall), p0(b.recall), `2024 下半年到 2026 年共 ${a["surge days"]} 個暴增站日，前一晚有預警的比例（舊模型 → 新模型）。`) +
+      card("暴增有多大，估到幾成", p0(a.size), p0(b.size), "預測多出的人 ÷ 實際多出的人。100% 代表暴增的大小剛好估對。") +
+      card("預警之後真的擠了嗎", p0(a["precision (+15%)"]), p0(b["precision (+15%)"]), "有預警的站日裡，實際至少比平常多 15% 的比例。") +
+      card("暴增日的誤差", b["surge WAPE"] ? a["surge WAPE"].toFixed(1) + "%" : "–", b["surge WAPE"].toFixed(1) + "%", "只算暴增站日的每站每小時 WAPE，越低越好。");
+    const rows = S.days.filter((r) => r.surge || r.warn);
+    const draw = (f) => {
+      const sel = rows.filter((r) => f === "all" || (f === "hit" && r.surge && r.warn) || (f === "miss" && r.surge && !r.warn) || (f === "false" && !r.surge && r.warn));
+      $("surgeTbl").innerHTML = `<thead><tr><th>日期</th><th>車站</th><th style="text-align:left">事先知道的原因</th><th>平常</th><th>預測</th><th>實際</th><th>高峰</th><th>預警</th></tr></thead><tbody>` +
+        sel.map((r) => `<tr data-d="${r.d}" style="cursor:pointer"><td>${r.d.slice(5)}（${r.w}）</td><td style="font-family:var(--sans)">${r.o}</td><td style="text-align:left;font-family:var(--sans)" class="small">${r.why || "—"}</td>` +
+          `<td>${fmt(r.normal)}</td><td>${fmt(r.pred)}</td><td${r.surge ? ' style="color:var(--up);font-weight:600"' : ""}>${fmt(r.act)}</td><td>${String(r.peak).padStart(2, "0")} 時</td><td>${r.warn ? (r.surge ? "✓" : "誤報") : "✗"}</td></tr>`).join("") + "</tbody>";
+    };
+    draw("all");
+    $("surgeFilter").addEventListener("click", (e) => {
+      const btn = e.target.closest("button"); if (!btn) return;
+      $("surgeFilter").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === btn));
+      draw(btn.dataset.f);
+    });
+    $("surgeTbl").addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-d]"); if (!tr || !(tr.dataset.d in dayIx)) return;
+      setDate(tr.dataset.d); $("day").scrollIntoView({ behavior: "smooth" });
+    });
+    const s26 = rows.filter((r) => r.surge), hit = s26.filter((r) => r.warn).length;
+    const fa = rows.filter((r) => r.warn && !r.surge).length;
+    $("surgeTake").textContent = `2026 年 1–10 月有 ${s26.length} 個暴增站日，模型前一晚預警了 ${hit} 個（${Math.round(hit / Math.max(s26.length, 1) * 100)}%）；` +
+      `另有 ${fa} 次預警了但沒有暴增（多半還是比平常多，只是不到 1.3 倍）。暴增的大小通常估得偏小。` +
+      "有資料的活動和固定節日比較抓得到；沒有資料的場地和突發事件抓不到。";
+  }).catch(() => { $("surgeTake").textContent = "暴增預警資料沒有載入（data/surges.json）。"; });
 })();
 </script>

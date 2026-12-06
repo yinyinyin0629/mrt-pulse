@@ -136,7 +136,10 @@ def load_calendar(dates):
 
 
 VENUE_STATIONS = {"taipei_dome": ("國父紀念館", "市政府"), "taipei_arena": ("台北小巨蛋", "南京復興"),
-                  "tainex": ("南港展覽館", "南港")}
+                  "tainex": ("南港展覽館", "南港"),
+                  # 大稻埕夏日節 fireworks at 延平河濱公園: two stations on the Taipei side, 台北橋 across the river
+                  "dadaocheng": (("北門", "大橋頭站"), ("台北橋",))}
+EV_COLS = ["ev_concert", "ev_baseball", "ev_expo_public", "ev_expo_trade", "ev_other", "ev_fireworks", "ev_n"]
 
 
 def load_events():
@@ -156,22 +159,25 @@ def load_events():
     ev["expo_public"] = (t.str.startswith("exhibition") & (pub.fillna(1) == 1)).astype(int)
     ev["expo_trade"] = (t.str.startswith("exhibition") & (pub == 0)).astype(int)
     ev["other"] = t.eq("other").astype(int)
+    ev["fireworks"] = np.select([t.eq("fireworks"), t.eq("fireworks_small")], [2, 1], 0)   # finale vs short weekday show
     rows = []
     for venue, (main, near) in VENUE_STATIONS.items():
+        main = (main,) if isinstance(main, str) else main
+        near = (near,) if isinstance(near, str) else near
         v = ev[ev.venue == venue]
         if v.empty:
             continue
         agg = v.groupby("date")[["concert", "baseball", "expo_public", "expo_trade", "other"]].sum().clip(upper=1)
+        agg["fireworks"] = v.groupby("date").fireworks.max()
         # co-located sub-shows are listed separately (e.g. 8 rows/day for one trade fair): cap the count
         agg["ev_n"] = v.groupby("date").event_name.nunique().clip(upper=3)
-        rows.append(agg.assign(o=main, ev_near=0).reset_index())
-        rows.append(agg.assign(o=near, ev_near=1).reset_index())
+        rows += [agg.assign(o=m, ev_near=0).reset_index() for m in main]
+        rows += [agg.assign(o=m, ev_near=1).reset_index() for m in near]
     out = pd.concat(rows, ignore_index=True)
     out = out.groupby(["o", "date"]).agg({"concert": "max", "baseball": "max", "expo_public": "max",
-                                          "expo_trade": "max", "other": "max", "ev_n": "sum",
+                                          "expo_trade": "max", "other": "max", "fireworks": "max", "ev_n": "sum",
                                           "ev_near": "min"}).reset_index()
-    out.columns = ["o", "date", "ev_concert", "ev_baseball", "ev_expo_public", "ev_expo_trade", "ev_other",
-                   "ev_n", "ev_near"]
+    out.columns = ["o", "date"] + EV_COLS + ["ev_near"]
     print(f"event features: {len(out):,} station-days from {len(files)} file(s)")
     return out
 
@@ -211,6 +217,38 @@ def load_weather(wx_proxy=False):
     keep = ["zone", "date", "hour", "fc_precip_mm", "fc_precip_prob", "fc_temp", "fc_apparent_temp",
             "fc_wind_gust", "fc_precip_prev1h", "obs_precip_mm", "obs_temp"]
     return w[[c for c in keep if c in w.columns]].merge(day, on=["zone", "date"], how="left")
+
+
+def add_holiday_memory(g, min_gap_days=300):
+    """'What did THIS station do on the same occasion last year?' — log ratio of actual to the day-type
+    baseline on the most recent earlier occurrence of the same calendar occasion (>= min_gap_days back, so
+    always a previous year). Occasions: folk days (春節初一, 七夕, 中秋 ...), named holidays, New Year's Eve and
+    the first day of a long weekend. Surge scan 2026-12: temples on 春節初一 (龍山寺/行天宮 +70%), 跨年
+    stations, 國慶 and long-weekend outing stations repeat year after year at the same stations and hours.
+    hol_ly_h: same station-hour; hol_ly_d: whole station-day. NaN on ordinary days."""
+    key = np.where(g.custom.astype(str) != "none", g.custom.astype(str),
+          np.where(g.holiday_type.astype(str) != "none", "H:" + g.holiday_type.astype(str),
+          np.where(g.nye == 1, "nye", np.where(g.block_first == 1, "block_first", ""))))
+    g["_key"] = key
+    ok = (g._key != "") & ~g.closed & (g.typhoon_off == 0) & g.base_adj.notna()
+    src = g.loc[ok, ["o", "hour", "date", "_key", "n", "base_adj"]].copy()
+    gap = pd.Timedelta(days=min_gap_days)
+    # station-hour
+    sh = src.assign(hol_ly_h=np.log((src.n + 20) / (src.base_adj + 20)), date=src.date + gap)
+    sh = sh[["o", "hour", "_key", "date", "hol_ly_h"]].sort_values("date")
+    tgt = g.loc[g._key != "", ["o", "hour", "_key", "date"]].reset_index().sort_values("date")
+    m = pd.merge_asof(tgt, sh, on="date", by=["o", "hour", "_key"]).set_index("index")
+    g["hol_ly_h"] = m.hol_ly_h.reindex(g.index)
+    # station-day
+    sd = src.groupby(["o", "_key", "date"])[["n", "base_adj"]].sum().reset_index()
+    sd["hol_ly_d"] = np.log((sd.n + 100) / (sd.base_adj + 100))
+    sd["date"] = sd.date + gap
+    sd = sd[["o", "_key", "date", "hol_ly_d"]].sort_values("date")
+    tgd = g.loc[g._key != "", ["o", "_key", "date"]].reset_index().sort_values("date")
+    m = pd.merge_asof(tgd, sd, on="date", by=["o", "_key"]).set_index("index")
+    g["hol_ly_d"] = m.hol_ly_d.reindex(g.index)
+    print(f"holiday memory: {int(g.hol_ly_d.notna().sum()):,} rows with a same-occasion value from a previous year")
+    return g.drop(columns="_key")
 
 
 def build(ev_rule="rare", out_name="model_table.pkl", with_2023=True, wx_proxy=False):
@@ -263,12 +301,12 @@ def build(ev_rule="rare", out_name="model_table.pkl", with_2023=True, wx_proxy=F
     evf = load_events()
     if evf is not None:
         g = g.merge(evf, on=["o", "date"], how="left")
-        for c in ["ev_concert", "ev_baseball", "ev_expo_public", "ev_expo_trade", "ev_other", "ev_n"]:
+        for c in EV_COLS:
             g[c] = g[c].fillna(0)
         g["ev_near"] = g.ev_near.fillna(-1)                # -1 = no event at/near this station
         if has_cal:   # citywide typhoon day-off: venue events are cancelled/postponed (see events/CORRECTIONS.md)
             ty = g.typhoon_off > 0
-            g.loc[ty, ["ev_concert", "ev_baseball", "ev_expo_public", "ev_expo_trade", "ev_other", "ev_n"]] = 0
+            g.loc[ty, EV_COLS] = 0
             g.loc[ty, "ev_near"] = -1
         ev_here = (g.ev_n > 0) & (g.ev_near == 0)          # the venue's own station on an event day
     else:
@@ -331,11 +369,20 @@ def build(ev_rule="rare", out_name="model_table.pkl", with_2023=True, wx_proxy=F
 
     g["sun4"] = last4(g.date.dt.weekday == 6, "sun4")
     g["wk4"] = last4(g.date.dt.weekday < 5, "wk4")
+    g["sat4"] = last4(g.date.dt.weekday == 5, "sat4")
     if has_cal:
         offday = (g.weekday_off == 1) | (g.typhoon_off > 0)
-        g["base_adj"] = np.where(offday, g.sun4, np.where(g.is_makeup_workday == 1, g.wk4, g.med4))
+        # surge scan 2026-12: the FIRST day of a long weekend that falls on a weekday (2025-04-03, 05-30, 02-28)
+        # ran 18-20% above the Sunday baseline: people go out like on a Saturday, not stay in like a Sunday
+        g["block_first"] = ((g.is_workday == 0) & (g.holiday_block_pos == 1) & (g.holiday_block_len >= 3)).astype(int)
+        g["block_last"] = ((g.is_workday == 0) & (g.holiday_block_len >= 3)
+                           & (g.holiday_block_pos == g.holiday_block_len)).astype(int)
+        first_wd = (g.block_first == 1) & (g.weekday_off == 1) & (g.typhoon_off == 0)
+        g["base_adj"] = np.where(first_wd, g.sat4.fillna(g.sun4),
+                                 np.where(offday, g.sun4, np.where(g.is_makeup_workday == 1, g.wk4, g.med4)))
         g["base_adj"] = g.base_adj.fillna(g.med4)
         g["warn_gust"] = 0.0
+        g = add_holiday_memory(g)
     else:
         g["base_adj"] = g.med4
     g = g.drop(columns=["lag35", "lag42", "n_clean"])

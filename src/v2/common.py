@@ -23,7 +23,9 @@ CAL = ["is_workday", "is_makeup_workday", "holiday_type", "holiday_block_len", "
        "pre_long_holiday", "post_long_holiday", "typhoon_off", "typhoon_off_tpe", "typhoon_off_ntpc",
        "typhoon_day_idx", "typhoon_p1", "sea_warning", "land_warning", "nye",
        "labor_day", "weekday_off", "cny", "chuxi", "long_weekend", "zhongyuan", "vac_mismatch",
-       "base_adj", "warn_gust"]
+       "base_adj", "warn_gust",
+       # surge scan 2026-12: long-weekend start (Saturday baseline) and per-station same-occasion memory
+       "sat4", "block_first", "block_last", "hol_ly_h", "hol_ly_d"]
 # EDA v2: daily rain beats hourly; temperature and ordinary-day gusts show no effect
 WX = ["zone", "fc_precip_mm", "fc_precip_prev1h", "fc_precip_day", "fc_wet_hours_day", "fc_precip_max_hour"]
 WX_OBS = ["obs_precip_mm", "obs_temp", "obs_precip_day"]
@@ -38,7 +40,7 @@ def load(groups=("base", "cal", "wx"), table=None):
             g[c] = g[c].astype("category")
     cols = {"base": BASE, "cal": CAL, "calv1": CAL_V1, "wx": WX, "wxlite": WX_LITE, "obs": WX_OBS,
             "cluster": ["st_cluster"],
-            "event": ["ev_concert", "ev_baseball", "ev_expo_public", "ev_expo_trade", "ev_other", "ev_n", "ev_near"]}
+            "event": ["ev_concert", "ev_baseball", "ev_expo_public", "ev_expo_trade", "ev_other", "ev_fireworks", "ev_n", "ev_near"]}
     feats = [c for grp in groups for c in cols[grp] if c in g.columns]
     return g, feats
 
