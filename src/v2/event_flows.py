@@ -30,7 +30,8 @@ LINE_NAME = {"R": "淡水信義線", "G": "松山新店線", "O": "中和新蘆�
 # type -> (label, venue stations whose trips are traced, venue key in the event files or None)
 TYPES = {
     "dome_concert": ("大巨蛋｜演唱會", ["國父紀念館", "市政府"]),
-    "dome_baseball": ("大巨蛋｜棒球", ["國父紀念館", "市政府"]),
+    "dome_baseball_night": ("大巨蛋｜棒球（晚場，17 點後開打）", ["國父紀念館", "市政府"]),
+    "dome_baseball_day": ("大巨蛋｜棒球（日場，17 點前開打）", ["國父紀念館", "市政府"]),
     "arena_concert": ("小巨蛋｜演唱會", ["台北小巨蛋", "南京復興"]),
     "tainex_public": ("南港展覽館｜民眾展覽", ["南港展覽館", "南港"]),
     "tainex_trade": ("南港展覽館｜商展", ["南港展覽館", "南港"]),
@@ -65,10 +66,9 @@ def load_flows():
     night = [HOURS.index(0), HOURS.index(1)]
     nxt = np.searchsorted(dates, dates + pd.Timedelta(days=1))
     has = (nxt < len(dates)) & (dates[np.minimum(nxt, len(dates) - 1)] == dates + pd.Timedelta(days=1))
-    for a in (load, vload):
-        a2 = np.zeros_like(a[:, night])
-        a2[has] = a[nxt[has]][:, night]
-        a[:, night] = a2
+    # load is [day, hour, seg], vload is [day, station, hour, seg]: move the after-midnight hours on the hour axis
+    load[:, night] = np.where(has[:, None, None], load[np.minimum(nxt, len(dates) - 1)][:, night], 0)
+    vload[:, :, night] = np.where(has[:, None, None, None], vload[np.minimum(nxt, len(dates) - 1)][:, :, night], 0)
     # focus keeps calendar dates (its 22-01 window: 22-23 h of the day + 00-01 h of the same date)
     return dates, load, focus, vload
 
@@ -97,6 +97,7 @@ def instances(cal):
             ev.append(e)
     ev = pd.concat(ev)
     ev["date"] = pd.to_datetime(ev.date)
+    ev["est_attendance"] = pd.to_numeric(ev.get("est_attendance"), errors="coerce")
     pub = pd.to_numeric(ev.get("public_day"), errors="coerce")
     t = ev.event_type.fillna("other")
     rule = [("dome_concert", (ev.venue == "taipei_dome") & (t == "concert")),
@@ -108,9 +109,14 @@ def instances(cal):
             ("fireworks_small", (ev.venue == "dadaocheng") & (t == "fireworks_small"))]
     for typ, m in rule:
         x = ev[m].groupby("date").agg(name=("event_name", "first"),
-                                      start=("start_time", lambda s: s.dropna().astype(str).iloc[0] if s.notna().any() else ""))
+                                      start=("start_time", lambda s: s.dropna().astype(str).iloc[0] if s.notna().any() else ""),
+                                      attendance=("est_attendance", "max"))
         for d, r in x.iterrows():
-            rows.append({"type": typ, "date": d, "name": r["name"], "start": r.start})
+            ty = typ
+            if typ == "dome_baseball":     # day games empty out in the afternoon, evening games at 21-23 h
+                hr = pd.to_numeric(str(r.start)[:2], errors="coerce")
+                ty = "dome_baseball_day" if hr == hr and hr < 17 else "dome_baseball_night"
+            rows.append({"type": ty, "date": d, "name": r["name"], "start": r.start, "attendance": r.attendance})
     # a public expo day wins over a trade day of the same venue and date
     df = pd.DataFrame(rows)
     pubd = set(df.date[df.type == "tainex_public"])
@@ -124,7 +130,7 @@ def instances(cal):
     df = pd.concat([df, pd.DataFrame(extra)], ignore_index=True)
     # venue events on New Year's Eve / 春節 / typhoon days are dominated by those days: drop them
     big = set(df.date[df.type.isin(["nye", "cny1"])])
-    df = df[~(df.type.isin(["dome_concert", "dome_baseball", "arena_concert", "tainex_public", "tainex_trade"])
+    df = df[~(df.type.isin(["dome_concert", "dome_baseball_day", "dome_baseball_night", "arena_concert", "tainex_public", "tainex_trade"])
               & df.date.isin(big))]
     df = df[~df.date.map(cal.typhoon).fillna(False).astype(bool)]
     return df.sort_values(["type", "date"]).reset_index(drop=True), ev
@@ -136,7 +142,7 @@ def references(df, ev, cal, have):
     st_of_venue = {"taipei_dome": "dome", "taipei_arena": "arena", "tainex": "tainex", "dadaocheng": "fw"}
     for v, g in ev.groupby("venue"):
         ev_days[st_of_venue.get(v, v)] = set(g.date)
-    venue_of = {"dome_concert": "dome", "dome_baseball": "dome", "arena_concert": "arena", "tainex_public": "tainex",
+    venue_of = {"dome_concert": "dome", "dome_baseball_day": "dome", "dome_baseball_night": "dome", "arena_concert": "arena", "tainex_public": "tainex",
                 "tainex_trade": "tainex", "fireworks_big": "fw", "fireworks_small": "fw", "lantern2023": "dome"}
     cw_days = set(pd.read_csv(EXT / "events" / "citywide_events.csv", parse_dates=["date"]).date)
     clean = cal.index[~cal.special & cal.index.isin(have)]
@@ -211,13 +217,17 @@ def main():
             r = df.loc[i]
             inst_rows.append({"type": typ, "date": r.date.strftime("%Y-%m-%d"), "weekday": WK[r.date.weekday()],
                               "name": r["name"], "start": r.start, "refs": " ".join(c.strftime("%m/%d") for c in refs[i]),
+                              "attendance": (int(r.attendance) if r.attendance == r.attendance else None),
                               "network_ratio": round(float(tot_e[k] / tot_r[k]), 3)})
         peak = np.unravel_index(np.argmax(mE - mR), mE.shape)
         type_rows.append({"type": typ, "label": label, "stations": "、".join(stns), "days": len(g),
                           "first": g.date.min().strftime("%Y-%m-%d"), "last": g.date.max().strftime("%Y-%m-%d"),
                           "peak_hour": HOURS[peak[0]], "peak_from": segs.loc[peak[1], "from"],
                           "peak_to": segs.loc[peak[1], "to"], "peak_extra": round(float((mE - mR)[peak])),
-                          "venue_trips_ratio": round(float(ev_load.sum() / rf_load.sum()), 2)})
+                          "venue_trips_ratio": round(float(ev_load.sum() / rf_load.sum()), 2),
+                          # mean reported attendance (page: extra people scale with the attendance a user expects)
+                          "avg_attendance": (round(float(att.mean())) if (att := pd.to_numeric(g.attendance, errors="coerce").dropna()).size >= 3 else None),
+                          "attendance_days": int(pd.to_numeric(g.attendance, errors="coerce").notna().sum())})
         print(f"  {label:16s} {len(g):3d} days; biggest: {HOURS[peak[0]]:02d}h {segs.loc[peak[1], 'from']}→"
               f"{segs.loc[peak[1], 'to']} +{(mE - mR)[peak]:.0f}/h")
     pd.DataFrame(type_rows).to_csv(OUT / "event_types.csv", index=False, encoding="utf-8")

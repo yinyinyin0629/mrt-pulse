@@ -41,7 +41,9 @@
       <label>活動類型<select class="dash-select" data-draw="typeSelect" data-source="event_types" aria-label="活動類型"></select></label>
       <label>時段 <span class="hourlab" data-draw="hourLabel">—</span><input type="range" id="hourRange" min="0" max="21" step="1" value="21" aria-label="時段"></label>
       <label>每班車可多載的人數（假設，請依車型修改）<input type="number" id="capInput" value="1000" min="100" step="50"></label>
+      <label>預計入場人數（選填）<input type="number" id="attInput" min="0" step="1000" placeholder="不填 = 用平均"></label>
     </div>
+    <p class="muted" data-draw="attHint" data-source="event_types">—</p>
     <p class="summary" data-draw="summary">—</p>
     <div class="grid">
       <div id="mapCard"><h3>路網圖：比平常多的路段</h3>
@@ -51,6 +53,13 @@
         <div class="scroll"><table data-source="segment_hour" data-row-key="type,hour,seg"><thead><tr><th class="l" data-field="from">從</th><th class="l" data-field="to">往</th><th class="l" data-field="line">路線</th><th data-field="hour">時段</th><th data-field="normal">平常/時</th><th data-field="event">活動日/時</th><th data-field="ratio">倍數</th><th data-field="extra">多出</th><th>約加開</th><th data-field="share_up">幾成場次變擠</th></tr></thead><tbody data-draw="segBody"></tbody></table></div>
         <p class="muted">「約加開」= 多出的人 ÷ 上面填的每班車可多載人數，只是粗估。「幾成場次變擠」= 在這類活動的所有場次中，這個路段時段比自己的平常多 20% 以上的比例；越高代表越穩定。</p></div>
     </div>
+  </div>
+
+  <h2 id="accuracy">準不準？</h2>
+  <p>照時間順序測試：每一場活動都只用「它之前」的同類活動去猜各路段每小時的人數，再跟實際比（只算上面列出的路段時段）。數字是誤差（WAPE），越小越準；「照平常準備」是完全不管活動的誤差。</p>
+  <div class="card" id="accCard">
+    <div class="scroll"><table data-source="check" data-row-key="type"><thead><tr><th class="l" data-field="label">活動類型</th><th data-field="scored_days">測試場次</th><th data-field="wape_forecast">用這個頁面</th><th data-field="wape_normal_only">照平常準備</th></tr></thead><tbody data-draw="accBody"></tbody></table></div>
+    <p class="muted">場次少於 4 場的類型無法測試。大巨蛋晚場棒球填入預計入場人數，誤差可再從約 22% 降到約 20%；演唱會大多滿場，填人數沒有幫助。</p>
   </div>
 
   <h2 id="od">人從哪裡來、往哪裡去</h2>
@@ -86,6 +95,11 @@ window.efFmt = (v) => (v == null || v === "" || isNaN(+v)) ? "—" : Math.round(
 window.efHourText = (h) => (h == null ? "全天（各路段最擠的時段）" : (h < 5 ? "翌日 " : "") + String(h).padStart(2, "0") + ":00–" + String((h + 1) % 24).padStart(2, "0") + ":00");
 window.efHH = (h) => (+h < 5 ? "翌日 " : "") + String(h).padStart(2, "0") + " 時";
 window.efRatio = (r, d) => (+r.normal < 100 ? "平常幾乎沒人" : "×" + (+r.ratio).toFixed(d));
+window.efType = () => { const t = dash.data("event_types"); return t.status === "ok" ? t.data.find((r) => r.type === efState.type) : null; };
+window.efScale = () => {   // expected attendance / mean reported attendance of this event type
+  const ty = efType(), v = +document.getElementById("attInput")?.value;
+  return ty && +ty.avg_attendance > 0 && v > 0 ? v / +ty.avg_attendance : 1;
+};
 window.efCap = () => { const v = +document.getElementById("capInput")?.value; return v > 0 ? v : 1000; };
 window.efRows = () => {
   const d = dash.data("segment_hour");
@@ -97,6 +111,8 @@ window.efRows = () => {
     rows.forEach((r) => { const k = r.seg; if (!best.has(k) || +r.extra > +best.get(k).extra) best.set(k, r); });
     rows = [...best.values()];
   } else rows = rows.filter((r) => +r.hour === efState.hour);
+  const s = efScale();
+  if (s !== 1) rows = rows.map((r) => { const ex = +r.extra * s, ev = +r.normal + ex; return { ...r, extra: ex, event: ev, ratio: ev / Math.max(+r.normal, 1) }; });
   return rows.sort((a, b) => +b.extra - +a.extra);
 };
 
@@ -106,18 +122,38 @@ dash.draw("typeSelect", (sel) => {
   sel.replaceChildren(...rows.map((r) => new Option(`${r.label}（${r.days} 天）`, r.type)));
   if (!efState.type && rows.length) efState.type = rows[0].type;
   sel.value = efState.type || "";
-  sel.onchange = () => { efState.type = sel.value; ["summary", "map", "segBody", "odBody", "instCount", "instBody"].forEach((n) => dash.draw(n)); };
+  sel.onchange = () => { efState.type = sel.value; ["attHint", "summary", "map", "segBody", "odBody", "instCount", "instBody"].forEach((n) => dash.draw(n)); };
 });
 dash.draw("hourLabel", (el) => { el.textContent = efHourText(efState.hour); });
+dash.draw("attHint", (el) => {
+  const ty = efType();
+  if (!ty) { el.textContent = "—"; return; }
+  if (!(+ty.avg_attendance > 0)) { el.textContent = "這類活動沒有入場人數資料，填了也不會調整。"; return; }
+  const s = efScale();
+  el.textContent = `這類活動過去平均約 ${efFmt(ty.avg_attendance)} 人（${ty.attendance_days} 場有資料）。` +
+    (s !== 1 ? `目前依填入的人數，把多出的人放大為平均的 ${s.toFixed(2)} 倍。` : "填入人數後，多出的人會依比例放大或縮小。");
+});
+dash.draw("accBody", (el) => {
+  const d = dash.data("check");
+  if (d.status !== "ok") { el.replaceChildren(); return; }
+  const pct = (v) => (v == null || v === "" ? "—" : (+v).toFixed(1) + "%");
+  el.replaceChildren(...d.data.map((r) => {
+    const tr = document.createElement("tr"); tr.dataset.key = encodeURIComponent(r.type);
+    const ok = r.wape_forecast != null && r.wape_forecast !== "" && +r.wape_forecast < +r.wape_normal_only;
+    [[r.label, "l"], [r.scored_days], [pct(r.wape_forecast), ok ? "" : "hot"], [pct(r.wape_normal_only)]]
+      .forEach(([v, c]) => { const td = document.createElement("td"); if (c) td.className = c; td.textContent = v; tr.appendChild(td); });
+    return tr;
+  }));
+});
 
 dash.draw("summary", (el) => {
   const t = dash.data("event_types"), rows = efRows();
   if (t.status !== "ok" || !rows) { el.textContent = "—"; return; }
-  const ty = t.data.find((r) => r.type === efState.type);
+  const ty = efType();
   if (!ty) { el.textContent = "—"; return; }
   const top = rows.slice(0, 3);
   const parts = [`「${ty.label}」共 ${ty.days} 天（${ty.first} 到 ${ty.last}），觀察車站：${ty.stations}。`];
-  if (efState.hour == null) parts.push(`全天最擠的是 ${efHH(ty.peak_hour)}「${ty.peak_from} → ${ty.peak_to}」，平均每小時多 ${efFmt(ty.peak_extra)} 人。`);
+  if (efState.hour == null && efScale() === 1) parts.push(`全天最擠的是 ${efHH(ty.peak_hour)}「${ty.peak_from} → ${ty.peak_to}」，平均每小時多 ${efFmt(ty.peak_extra)} 人。`);
   if (top.length) parts.push((efState.hour == null ? "前三名路段：" : efHourText(efState.hour) + " 前三名路段：") +
     top.map((r) => `${r.from}→${r.to}（${r.line}，${efRatio(r, 1)}，多 ${efFmt(r.extra)} 人${efState.hour == null ? "，" + efHH(r.hour) : ""}）`).join("、") + "。");
   else parts.push("這個時段沒有明顯比平常擠的路段。");
@@ -236,4 +272,5 @@ document.querySelectorAll("#hourRange").forEach((r) => r.addEventListener("input
   ["hourLabel", "summary", "map", "segBody"].forEach((n) => dash.draw(n));
 }));
 document.querySelectorAll("#capInput").forEach((c) => c.addEventListener("input", () => dash.draw("segBody")));
+document.querySelectorAll("#attInput").forEach((c) => c.addEventListener("input", () => ["attHint", "summary", "map", "segBody"].forEach((n) => dash.draw(n))));
 </script>
