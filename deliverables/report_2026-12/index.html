@@ -1,0 +1,280 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.mp{font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1080px}
+.mp h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.mp h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-xl) 0 var(--cds-gap-xs)}
+.mp h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.mp p{margin:0 0 var(--cds-gap-sm);line-height:1.6}
+.mp .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.mp .lead{font-size:var(--cds-font-size-body);color:var(--color-fg)}
+.mp .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.mp .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--cds-gap-md);margin:var(--cds-gap-md) 0}
+.mp .tile .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mp .tile .arrow{color:var(--color-fg-muted);margin:0 .25em}
+.mp .good{color:var(--color-ok)}
+.mp .bad{color:var(--color-bad)}
+.mp .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
+.mp .chart{position:relative;min-height:220px}
+.mp .chart svg{display:block;width:100%}
+.mp .chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.mp .chart .lbl{fill:var(--color-fg)}
+.mp .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);color:var(--color-fg);white-space:nowrap;z-index:2}
+.mp .take{border-left:3px solid var(--color-warn);padding-left:var(--cds-pad-md);margin:var(--cds-gap-md) 0}
+.mp table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption)}
+.mp th,.mp td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mp th:first-child,.mp td:first-child{text-align:left}
+.mp td.txt,.mp th.txt{text-align:left;white-space:normal}
+.mp .scroll{max-height:420px;overflow:auto}
+.mp .legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-xs)}
+.mp .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.mp .btns{display:flex;gap:var(--cds-gap-xs);flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.mp .btns button{font:inherit;font-size:var(--cds-font-size-caption);padding:4px 10px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.mp .btns button[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+.mp .split{display:flex;height:34px;border-radius:var(--cds-radius);overflow:hidden;margin:var(--cds-gap-sm) 0}
+.mp ul{margin:0 0 var(--cds-gap-sm);padding-left:1.2em;line-height:1.7}
+</style>
+
+<div class="mp" data-read lang="zh-Hant">
+  <h1 id="title">捷運人流預測：颱風日與暴增預警的改進成果</h1>
+  <p class="lead" id="summary">颱風停班日的誤差從 <b class="num" data-draw="num" data-source="ty_methods" data-field="time_2026" data-where="method=雨量版（原本的正式版）" data-fmt="pct1">—</b> 降到 <b class="num" data-draw="num" data-source="ty_methods" data-field="time_2026" data-where="method=強風版（新）" data-fmt="pct1">—</b>；暴增預警能提前一晚抓到 <b class="num" data-draw="num" data-source="surge_pct" data-field="after" data-where="metric=抓到率" data-fmt="pct0">—</b> 的暴增，固定的大活動（煙火、春節廟宇）進步最多。整體每站每小時的誤差維持在 6% 左右。</p>
+  <p class="muted">臺北捷運 120 站、每小時進站人數，前一晚預測隔天。每一期都只用「之前」的資料訓練（2024/7–2026/10）。誤差用 WAPE：絕對誤差加總 ÷ 實際人數加總，越低越好。新版本還沒取代正式版本。</p>
+
+  <div class="tiles" id="tiles">
+    <div class="card tile" id="tileTyphoon"><h3>颱風停班日的誤差</h3>
+      <div class="big"><span class="muted" data-draw="num" data-source="ty_methods" data-field="time_2026" data-where="method=雨量版（原本的正式版）" data-fmt="pct1">—</span><span class="arrow">→</span><span class="good" data-draw="num" data-source="ty_methods" data-field="time_2026" data-where="method=強風版（新）" data-fmt="pct1">—</span></div>
+      <p class="muted">2026 年 4 個颱風停班日（雨量版 → 強風版）</p></div>
+    <div class="card tile" id="tileRecall"><h3>暴增抓到率</h3>
+      <div class="big"><span class="muted" data-draw="num" data-source="surge_pct" data-field="before" data-where="metric=抓到率" data-fmt="pct0">—</span><span class="arrow">→</span><span class="good" data-draw="num" data-source="surge_pct" data-field="after" data-where="metric=抓到率" data-fmt="pct0">—</span></div>
+      <p class="muted">前一晚有預警的暴增站日（2024/7–2026/10）</p></div>
+    <div class="card tile" id="tileFireworks"><h3>大稻埕煙火的誤差</h3>
+      <div class="big"><span class="muted" data-draw="num" data-source="surge_occ" data-field="err_before" data-where="occasion=大稻埕煙火" data-fmt="pct0">—</span><span class="arrow">→</span><span class="good" data-draw="num" data-source="surge_occ" data-field="err_after" data-where="occasion=大稻埕煙火" data-fmt="pct0">—</span></div>
+      <p class="muted">北門、大橋頭、台北橋的站日誤差</p></div>
+    <div class="card tile" id="tileOverall"><h3>整體誤差（2026 年 1–10 月）</h3>
+      <div class="big"><span class="muted" data-draw="num" data-source="periods" data-field="model_before" data-where="period=2026 年 1–10 月" data-fmt="pct2">—</span><span class="arrow">→</span><span data-draw="num" data-source="periods" data-field="model_after" data-where="period=2026 年 1–10 月" data-fmt="pct2">—</span></div>
+      <p class="muted">每站每小時，所有日子。幾乎不變</p></div>
+  </div>
+
+  <h2 id="typhoon">一、颱風停班日：決定人數的是「強風多久」，不是雨量</h2>
+  <p>颱風模組先估「全網剩平常週日的幾成」，再分到各站各小時。原本用前一晚預報的全天雨量來估；改成用「隔天 6–23 時，預報陣風達 50 km/h 以上的小時數」之後，兩種驗證方式都變準。</p>
+  <div class="grid2">
+    <div class="card" id="cardMethods"><h3>各種做法的誤差（每站每小時 WAPE）</h3>
+      <div class="legend"><span><i style="background:var(--cds-chart-muted)"></i>留一個颱風（9 天）</span><span><i data-draw="sw0"></i>照時間順序，2026 年（4 天）</span></div>
+      <div class="chart" data-draw="methods" data-source="ty_methods" role="img" aria-label="五種颱風日做法的誤差，強風版最低"></div></div>
+    <div class="card" id="cardDays"><h3>每個颱風日：預測 ÷ 實際（1.0 = 猜中）</h3>
+      <div class="legend"><span><i style="background:var(--cds-chart-muted)"></i>雨量版</span><span><i data-draw="sw0"></i>強風版</span><span>括號內是預報強風小時數</span></div>
+      <div class="chart" data-draw="days" data-source="ty_ratio" role="img" aria-label="9 個颱風停班日的預測除以實際，雨量版與強風版"></div>
+      <p class="muted">2024 年的颱風在兩版完全一樣：那時訓練資料只有 2023 年卡努 1 天，學不出強風或雨量的影響。</p></div>
+  </div>
+  <div class="grid2" style="margin-top:var(--cds-gap-md)">
+    <div class="card" id="cardRain"><h3>雨量預報不準，是主因嗎？</h3>
+      <p class="muted">只看全網每天的總量。如果天氣完全猜對（用實際雨量）會準很多，就代表問題出在預報；結果並沒有。</p>
+      <table data-source="rain_test" data-row-key="version"><thead><tr><th class="txt" data-field="version">用的雨量</th><th data-field="loto_9days">留一個颱風</th><th data-field="time_2026">2026 年</th></tr></thead><tbody data-draw="rainBody"></tbody></table></div>
+    <div class="card" id="cardSplit"><h3>剩下的誤差在哪裡（2026 年，強風版）</h3>
+      <p class="muted">把誤差拆成四塊（百分點）。最大的一塊是「人在各車站之間怎麼分配」，天氣資料解釋不了。</p>
+      <div data-draw="split" data-source="ty_split" role="img" aria-label="颱風日誤差拆成四塊"></div>
+      <div data-draw="splitLegend" class="legend"></div></div>
+  </div>
+  <p class="take">颱風日仍有約 <b data-draw="num" data-source="ty_methods" data-field="time_2026" data-where="method=強風版（新）" data-fmt="pct0">—</b> 的誤差，而且樣本只有 9 天、5 個颱風。強風時數是看過這些颱風之後才選的，2026 年的數字可能偏樂觀；留一個颱風的結果比較可信。</p>
+
+  <h2 id="surge">二、暴增預警：前一晚能不能知道哪一站會擠爆</h2>
+  <p>「暴增」指一站一天的進站達到平常的 1.3 倍、而且多 3,000 人以上；模型預測會多 15%、多 1,500 人以上就算「有預警」。新版本加了三樣事先就知道的資訊：連假第一天（改用週六當基準）、「這一站去年同一個場合多了幾倍」（春節初一、跨年、國定假日…），以及大稻埕煙火的日期。</p>
+  <div class="grid2">
+    <div class="card" id="cardScores"><h3>整體成績（2024/7–2026/10）</h3>
+      <table data-source="surge_pct" data-row-key="metric"><thead><tr><th class="txt" data-field="metric">指標</th><th data-field="before">舊模型</th><th data-field="after">新模型</th></tr></thead><tbody data-draw="scoreBody"></tbody></table>
+      <p class="muted">暴增大小 = 預測多出的人 ÷ 實際多出的人。新模型預警多了，誤報也跟著多一些。</p></div>
+    <div class="card" id="cardOcc"><h3>針對的情境：站日誤差</h3>
+      <div class="legend"><span><i style="background:var(--cds-chart-muted)"></i>舊模型</span><span><i data-draw="sw0"></i>新模型</span></div>
+      <div class="chart" data-draw="occ" data-source="surge_occ" role="img" aria-label="四種情境舊模型與新模型的站日誤差"></div>
+      <p class="muted">跨年幾乎沒進步：訓練資料裡只有 1–2 次跨年。</p></div>
+  </div>
+
+  <div class="card" id="cardDaysTable" style="margin-top:var(--cds-gap-md)">
+    <h3>2026 年每個暴增或預警的站日</h3>
+    <p class="muted"><span data-draw="surgeCount">—</span></p>
+    <div class="btns" id="surgeFilter" role="group" aria-label="篩選">
+      <button type="button" data-f="" aria-pressed="true">全部</button>
+      <button type="button" data-f="抓到" aria-pressed="false">抓到</button>
+      <button type="button" data-f="沒抓到" aria-pressed="false">沒抓到</button>
+      <button type="button" data-f="誤報" aria-pressed="false">誤報</button>
+    </div>
+    <div class="scroll"><table data-source="surge_days" data-row-key="date,station"><thead><tr><th data-field="date">日期</th><th class="txt" data-field="station">車站</th><th class="txt" data-field="reason">事先知道的原因</th><th data-field="normal">平常</th><th data-field="pred">預測</th><th data-field="act">實際</th><th data-field="peak_hour">高峰</th><th class="txt" data-field="result">結果</th></tr></thead><tbody data-draw="surgeBody"></tbody></table></div>
+    <p class="muted">原因來自場館行事曆、大稻埕煙火與日曆；空白代表資料裡沒有原因，例如圓山、三重、紅樹林、頂埔的活動，這些是下一步要補的。</p>
+  </div>
+
+  <h2 id="periods">三、各期間的整體誤差</h2>
+  <div class="card" id="cardPeriods">
+    <table data-source="periods" data-row-key="period"><thead><tr><th class="txt" data-field="period">期間</th><th data-field="baseline_4w">過去 4 週中位數</th><th data-field="baseline_daytype">放假日改用週日</th><th data-field="model_before">模型（舊）</th><th data-field="model_after">模型（新）</th></tr></thead><tbody data-draw="periodBody"></tbody></table>
+    <p class="muted">每站每小時 WAPE。舊模型是重建後的正式版（與原報告 6.12 / 6.63 / 5.91 / 6.20% 一致，差異來自訓練的隨機性）；新模型 = 暴增特徵 + 強風版颱風模組。</p>
+  </div>
+
+  <h2 id="next">四、限制與下一步</h2>
+  <ul>
+    <li><b>只能做回放</b>：捷運開放資料延遲 1–2 個月，模型用到「昨天和上週」的人數，所以這是 2024–2026 的回放，不是真的每天預報。</li>
+    <li><b>暴增的大小仍估得偏小</b>：多出的人整體只估到四成多；誤報約一半是「比平常多、但不到 1.3 倍」。</li>
+    <li><b>數字可能偏樂觀</b>：新特徵是看過 2024–2026 的異常掃描後才加的；真正乾淨的檢驗要等 2026 年 11 月以後的資料。</li>
+    <li><b>下一步</b>：場館補上開演時間與規模；補圓山、三重、台北流行音樂中心等場地；加入出站預測與起訖分配，做到「哪一段路線會擠」。</li>
+  </ul>
+</div>
+
+<script>
+window.mpFmt = (v, f) => {
+  if (v == null || v === "" || isNaN(+v)) return "—";
+  v = +v;
+  if (f === "pct0") return Math.round(v) + "%";
+  if (f === "pct1") return v.toFixed(1) + "%";
+  if (f === "pct2") return v.toFixed(2) + "%";
+  if (f === "x2") return v.toFixed(2);
+  return Math.round(v).toLocaleString("zh-TW");
+};
+window.mpRow = (id, where) => {
+  const d = dash.data(id);
+  if (d.status !== "ok" || !Array.isArray(d.data)) return null;
+  const [k, v] = where.split("=");
+  return d.data.find((r) => String(r[k]) === v) || null;
+};
+window.mpFilter = "";
+
+dash.calc("surge_pct", {
+  inputs: ["surge_scores"],
+  title: "暴增預警成績（百分比）",
+  description: "把比例換成百分比；暴增日 WAPE 本來就是百分比，暴增站日數不列入。",
+  fn: (scores) => scores.filter((r) => r.metric !== "暴增站日數").map((r) => {
+    const pct = r.metric !== "暴增日誤差（WAPE）";
+    const f = (x) => Math.round(+x * (pct ? 1000 : 10)) / 10;
+    return { metric: r.metric, before: f(r.before), after: f(r.after) };
+  }),
+});
+dash.calc("ty_ratio", {
+  inputs: ["ty_days"],
+  title: "颱風日 預測 ÷ 實際",
+  description: "每個颱風停班日全網的預測總量除以實際總量，雨量版與強風版各一個。",
+  fn: (days) => days.map((d) => ({ date: d.date, label: d.label, wind_hours: +d.wind_hours,
+    rain: Math.round(+d.pred_rain / +d.actual * 100) / 100, wind: Math.round(+d.pred_wind / +d.actual * 100) / 100 })),
+});
+
+dash.draw("num", (el) => {
+  const r = mpRow(el.dataset.source, el.dataset.where);
+  el.textContent = r ? mpFmt(r[el.dataset.field], el.dataset.fmt) : "—";
+});
+dash.draw("sw0", (el) => { el.style.background = dash.colors[0]; });
+
+const tipOf = (el) => { const t = document.createElement("div"); t.className = "tip"; t.hidden = true; el.appendChild(t); return t; };
+const showTip = (el, tip, ev, html) => {
+  tip.replaceChildren(...html.map((s) => { const d = document.createElement("div"); d.textContent = s; return d; }));
+  tip.hidden = false;
+  const b = el.getBoundingClientRect();
+  let x = ev.clientX - b.left + 12, y = ev.clientY - b.top + 12;
+  if (x + tip.offsetWidth > b.width) x = Math.max(0, x - tip.offsetWidth - 24);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+};
+
+// grouped horizontal bars: rows -> two values
+function hbars(el, rows, key, a, b, labA, labB) {
+  el.replaceChildren();
+  const W = el.clientWidth || 320, bh = 13, gap = 10, H = rows.length * (bh * 2 + gap) + 10;
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+  const probe = svg.append("text").attr("class", "lbl");
+  const lw = Math.min(W * 0.45, d3.max(rows, (r) => probe.text(r[key]).node().getComputedTextLength()) + 10);
+  probe.remove();
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(+r[a], +r[b])) * 1.18]).range([lw, W - 4]);
+  const tip = tipOf(el);
+  rows.forEach((r, i) => {
+    const y0 = i * (bh * 2 + gap) + 4;
+    svg.append("text").attr("class", "lbl").attr("x", 0).attr("y", y0 + bh + 4).text(r[key]);
+    [[a, "var(--cds-chart-muted)", labA], [b, dash.colors[0], labB]].forEach(([f, c, lab], j) => {
+      const g = svg.append("g");
+      g.append("rect").attr("x", lw).attr("y", y0 + j * bh).attr("height", bh - 2).attr("width", Math.max(1, x(+r[f]) - lw)).style("fill", c);
+      g.append("text").attr("x", x(+r[f]) + 4).attr("y", y0 + j * bh + bh - 3).text(mpFmt(r[f], "pct1"));
+      g.on("pointermove", (ev) => showTip(el, tip, ev, [r[key], `${lab}：${mpFmt(r[f], "pct1")}`])).on("pointerleave", () => { tip.hidden = true; });
+    });
+  });
+}
+dash.draw("methods", (el) => {
+  const d = dash.data("ty_methods");
+  if (d.status !== "ok") { el.textContent = d.status === "error" ? "這張圖的資料沒有載入。" : "—"; return; }
+  hbars(el, d.data, "method", "loto_9days", "time_2026", "留一個颱風（9 天）", "2026 年（4 天）");
+});
+dash.draw("occ", (el) => {
+  const d = dash.data("surge_occ");
+  if (d.status !== "ok") { el.textContent = d.status === "error" ? "這張圖的資料沒有載入。" : "—"; return; }
+  hbars(el, d.data, "occasion", "err_before", "err_after", "舊模型", "新模型");
+});
+
+dash.draw("days", (el) => {
+  const d = dash.data("ty_ratio");
+  if (d.status !== "ok") { el.textContent = d.status === "error" ? "這張圖的資料沒有載入。" : "—"; return; }
+  el.replaceChildren();
+  const rows = d.data, W = el.clientWidth || 320, rh = 24, H = rows.length * rh + 30;
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+  const probe = svg.append("text").attr("class", "lbl");
+  const lw = d3.max(rows, (r) => probe.text(`${r.label}（${r.wind_hours}）`).node().getComputedTextLength()) + 10;
+  probe.remove();
+  const mx = Math.max(2, d3.max(rows, (r) => Math.max(r.rain, r.wind)) * 1.1);
+  const x = d3.scaleLinear().domain([0, mx]).range([lw, W - 12]);
+  svg.append("g").attr("transform", `translate(0,${H - 22})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - lw) / 70))).tickFormat((v) => v.toFixed(1)))
+    .call((g) => g.selectAll("line,path").style("stroke", "var(--cds-chart-axis)"));
+  svg.append("line").attr("x1", x(1)).attr("x2", x(1)).attr("y1", 0).attr("y2", H - 22).style("stroke", "var(--cds-chart-reference)").style("stroke-dasharray", "3 3");
+  const tip = tipOf(el);
+  rows.forEach((r, i) => {
+    const y = i * rh + 12;
+    svg.append("text").attr("class", "lbl").attr("x", 0).attr("y", y + 4).text(`${r.label}（${r.wind_hours}）`);
+    svg.append("line").attr("x1", x(r.rain)).attr("x2", x(r.wind)).attr("y1", y).attr("y2", y).style("stroke", "var(--cds-chart-grid)").style("stroke-width", 2);
+    const g = svg.append("g");
+    g.append("circle").attr("cx", x(r.rain)).attr("cy", y).attr("r", 5).style("fill", "var(--cds-chart-muted)");
+    g.append("circle").attr("cx", x(r.wind)).attr("cy", y).attr("r", 5).style("fill", dash.colors[0]);
+    g.append("rect").attr("x", lw).attr("y", y - rh / 2).attr("width", W - lw).attr("height", rh).style("fill", "transparent")
+      .on("pointermove", (ev) => showTip(el, tip, ev, [r.label, `雨量版：${r.rain.toFixed(2)}`, `強風版：${r.wind.toFixed(2)}`, `預報強風 ${r.wind_hours} 小時`]))
+      .on("pointerleave", () => { tip.hidden = true; });
+  });
+});
+
+dash.draw("split", (el) => {
+  const d = dash.data("ty_split");
+  if (d.status !== "ok") { el.textContent = d.status === "error" ? "這張圖的資料沒有載入。" : "—"; return; }
+  const tot = d3.sum(d.data, (r) => +r.points), cols = [dash.colors[0], dash.colors[1], dash.colors[2], "var(--cds-chart-muted)"];
+  const bar = document.createElement("div"); bar.className = "split";
+  d.data.forEach((r, i) => { const s = document.createElement("div"); s.style.width = (+r.points / tot * 100) + "%"; s.style.background = cols[i % 4]; s.setAttribute("aria-label", `${r.part} ${r.points}`); bar.appendChild(s); });
+  el.replaceChildren(bar);
+});
+dash.draw("splitLegend", (el) => {
+  const d = dash.data("ty_split");
+  if (d.status !== "ok") { el.textContent = "—"; return; }
+  const cols = [dash.colors[0], dash.colors[1], dash.colors[2], "var(--cds-chart-muted)"];
+  el.replaceChildren(...d.data.map((r, i) => { const s = document.createElement("span"); const k = document.createElement("i"); k.style.background = cols[i % 4];
+    const v = document.createElement("b"); v.dataset.source = "ty_split"; v.dataset.field = "points"; v.dataset.where = "part=" + r.part; v.textContent = (+r.points).toFixed(1);
+    s.append(k, r.part + " ", v, " 點"); return s; }));
+});
+
+const rowsInto = (el, id, cells) => {
+  const d = dash.data(id);
+  if (d.status !== "ok") { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement("tr"); cells(r).forEach(([v, cls]) => { const td = document.createElement("td"); if (cls) td.className = cls; td.textContent = v; tr.appendChild(td); }); return tr; }));
+};
+dash.draw("rainBody", (el) => rowsInto(el, "rain_test", (r) => [[r.version, "txt"], [mpFmt(r.loto_9days, "pct1")], [mpFmt(r.time_2026, "pct1")]]));
+dash.draw("scoreBody", (el) => rowsInto(el, "surge_pct", (r) => [[r.metric, "txt"], [mpFmt(r.before, "pct1")], [mpFmt(r.after, "pct1")]]));
+dash.draw("periodBody", (el) => rowsInto(el, "periods", (r) => [[r.period, "txt"], [mpFmt(r.baseline_4w, "pct2")], [mpFmt(r.baseline_daytype, "pct2")], [mpFmt(r.model_before, "pct2")], [mpFmt(r.model_after, "pct2")]]));
+dash.draw("surgeBody", (el) => {
+  const d = dash.data("surge_days");
+  if (d.status !== "ok") { el.replaceChildren(); return; }
+  const rows = d.data.filter((r) => !mpFilter || r.result === mpFilter);
+  el.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement("tr"); tr.dataset.key = encodeURIComponent(r.date) + "," + encodeURIComponent(r.station);
+    [[r.date.slice(5)], [r.station, "txt"], [r.reason || "—", "txt"], [mpFmt(r.normal)], [mpFmt(r.pred)], [mpFmt(r.act)], [String(r.peak_hour).padStart(2, "0") + " 時"], [r.result, "txt " + (r.result === "抓到" ? "good" : "bad")]]
+      .forEach(([v, c]) => { const td = document.createElement("td"); if (c) td.className = c; td.textContent = v; tr.appendChild(td); });
+    return tr;
+  }));
+});
+dash.draw("surgeCount", (el) => {
+  const d = dash.data("surge_days");
+  if (d.status !== "ok") { el.textContent = "—"; return; }
+  const n = (k) => d.data.filter((r) => r.result === k).length;
+  el.textContent = `共 ${d.data.length} 個站日：抓到 ${n("抓到")}、沒抓到 ${n("沒抓到")}、誤報 ${n("誤報")}。`;
+});
+document.querySelectorAll("#surgeFilter").forEach((grp) => grp.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  window.mpFilter = b.dataset.f;
+  grp.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  dash.draw("surgeBody");
+}));
+</script>
