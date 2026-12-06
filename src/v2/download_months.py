@@ -3,6 +3,7 @@ data/processed/monthly_hist/ — kept apart from the main 2024-2026 monthly file
 Usage: python src/v2/download_months.py 201707 201708 201909 ...
 Raw CSVs are deleted after aggregation (each month is ~300 MB)."""
 import io
+import ssl
 import sys
 import time
 from pathlib import Path
@@ -18,7 +19,11 @@ INDEX_URL = ("https://data.taipei/api/dataset/63f31c7e-7fc3-418b-bd82-b95158755b
 
 
 def url_index():
-    raw = urllib.request.urlopen(INDEX_URL, timeout=60).read()
+    # Python 3.13+ turns on VERIFY_X509_STRICT, which data.taipei's certificate fails ("Missing Subject Key
+    # Identifier"). The certificate is still verified; only that extra strictness flag is dropped.
+    ctx = ssl.create_default_context()
+    ctx.verify_flags &= ~getattr(ssl, "VERIFY_X509_STRICT", 0)
+    raw = urllib.request.urlopen(INDEX_URL, timeout=60, context=ctx).read()
     idx = pd.read_csv(io.BytesIO(raw), encoding="utf-8-sig")
     idx.columns = ["seq", "year", "month", "url", "note"][:len(idx.columns)]
     idx["ym"] = idx.year.astype(str) + idx.month.astype(int).map("{:02d}".format)
@@ -41,11 +46,15 @@ def main(months):
             except Exception as ex:                     # transient network errors
                 print(f"[{ym}] retry {attempt + 1}: {ex}", flush=True); time.sleep(10)
         try:
-            df = pd.read_csv(tmp, encoding="utf-8-sig")
-            df.columns = ["date", "hour", "o", "dst", "n"]
-            df["n"] = pd.to_numeric(df.n, errors="coerce").fillna(0).astype(int)
-            df.groupby(["date", "hour", "o"], as_index=False).n.sum().to_csv(DST / f"entries_{ym}.csv", index=False)
-            print(f"[{ym}] {len(df):,} OD rows -> aggregated in {time.time() - t0:.0f}s", flush=True)
+            parts, rows = [], 0                         # chunked: a month is ~300 MB of OD rows
+            for df in pd.read_csv(tmp, encoding="utf-8-sig", chunksize=2_000_000):
+                df.columns = ["date", "hour", "o", "dst", "n"]
+                df["n"] = pd.to_numeric(df.n, errors="coerce").fillna(0).astype(int)
+                parts.append(df.groupby(["date", "hour", "o"], as_index=False).n.sum())
+                rows += len(df)
+            agg = pd.concat(parts).groupby(["date", "hour", "o"], as_index=False).n.sum()
+            agg.to_csv(DST / f"entries_{ym}.csv", index=False)
+            print(f"[{ym}] {rows:,} OD rows -> aggregated in {time.time() - t0:.0f}s", flush=True)
         finally:
             if tmp.exists():
                 tmp.unlink()

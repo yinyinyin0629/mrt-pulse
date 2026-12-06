@@ -221,8 +221,10 @@ def build(ev_rule="rare", out_name="model_table.pkl", with_2023=True, wx_proxy=F
             e = pd.concat([pd.concat([pd.read_csv(f, parse_dates=["date"]) for f in h]), e], ignore_index=True)
             e = e.groupby(["date", "hour", "o"], as_index=False).n.sum()
             print("including 2023 from monthly_hist")
-        else:
-            print(f"2023 incomplete ({len(h)}/12 months) - starting at 2024")
+        else:   # silently starting at 2024 changes every reported number (6.23% -> ~6.36%): stop instead
+            raise SystemExit(f"2023 incomplete ({len(h)}/12 months in data/processed/monthly_hist/). Run\n"
+                             "  python src/v2/download_months.py 202301 202302 ... 202312\n"
+                             "or pass --no-2023 to build a 2024-only table on purpose.")
     e = e[e.hour.isin(HOURS)]
     stations = sorted(e.o.unique())
     dates = pd.date_range(e.date.min(), e.date.max(), freq="D")

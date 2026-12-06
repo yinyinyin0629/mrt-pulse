@@ -1,6 +1,6 @@
 # 颱風天的捷運人流
 
-機器學習期末專案。在前一天晚上 20:00（停班停課公告之後），預測隔天臺北捷運 120 站每一個小時的進站人數，重點是颱風停班、國定假日、大型活動這些特殊日子。
+機器學習期末專案。在前一天晚上停班停課公告之後（約 22:00；人數與颱風警報只用到 20:00 為止），預測隔天臺北捷運 120 站每一個小時的進站人數，重點是颱風停班、國定假日、大型活動這些特殊日子。
 
 > **接手的人（或 AI）請先讀 [`docs/PROCESS_LOG.md`](docs/PROCESS_LOG.md)**：裡面按時間記錄了每一步的做法、決定的理由、走不通的路、交叉檢查找到的錯誤，以及最終數字從哪裡來。
 
@@ -54,8 +54,10 @@
 v2 的完整步驟在 [`docs/PROCESS_LOG.md`](docs/PROCESS_LOG.md) 第 11 節。最短路徑：
 
 ```powershell
-python -m pip install -r requirements.txt   # 另需 xgboost；LSTM 需要 torch
-python src/v2/dataset.py --ev-rule all --wx-proxy --out model_table_allwx.pkl
+git clone -c core.longpaths=true https://github.com/eric6990kgy/mrt-pulse.git   # Windows：檔名很長，不加會 checkout 失敗
+python -m pip install -r requirements.txt   # 最終流程只需要 xgboost；catboost、torch 只有模型比較時才需要
+python src/v2/download_months.py 202301 202302 202303 202304 202305 202306 202307 202308 202309 202310 202311 202312   # 2023 年，約 10 分鐘
+python src/v2/dataset.py --ev-rule all --wx-proxy --out model_table_allwx.pkl   # 約 10 分鐘，記憶體建議 16 GB
 python src/v2/walkforward.py --table model_table_allwx.pkl --tag fixed --folds F1,F2,F3,MAIN
 python src/v2/typhoon_v2.py --apply
 python src/v2/export_site.py
@@ -67,6 +69,8 @@ v1 的步驟：在 `src/` 底下依序執行 `01_download.py` → `02_aggregate.
 ## 待辦
 
 ### 1. 颱風停班日還不準（目前誤差約 43%，只有 10 天樣本）
+
+> **2026/12/5 更新**（分支 `typhoon-wind-hours`，PROCESS_LOG 第 15 節）：雨量預報不準不是主因；改用「隔天預報陣風 ≥ 50 km/h 的小時數」，2026 年颱風停班日 43.0% → 35.3%（留一個颱風 38.6% → 34.9%，5 個颱風都改善）。第 1 項（週六基準）經檢查不是主因。尚未取代正式版本。
 
 依優先順序：
 

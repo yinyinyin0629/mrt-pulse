@@ -3,7 +3,8 @@ hourly forecast (gust, rain), then station-hour prediction = sun4 x ratio(hour) 
 
 Evaluated leave-one-typhoon-out on the 10 typhoon day-off days 2023-2026 (6 typhoons) against the frozen
 walk-forward model (results/v2/wf_fixed_*.pkl). 2023 卡努 uses observed weather as a forecast stand-in.
-Usage: python src/v2/typhoon_v2.py            # leave-one-typhoon-out comparison of 8 specs
+Usage: python src/v2/typhoon_v2.py            # leave-one-typhoon-out comparison of the specs in SPECS
+       python src/v2/typhoon_v2.py --typhoon-only   # every spec in strict time order, typhoon days only (no XGBoost needed)
        python src/v2/typhoon_v2.py --apply    # wf_fixed_* -> wf_final_* (strict time order), walkforward_final.json
 """
 from pathlib import Path
@@ -22,9 +23,14 @@ def load():
     t = g.loc[g.typhoon_off > 0, [c for c in COLS if c in g.columns]].copy()
     del g
     t["o"] = t.o.astype(str)
-    P = pd.concat([pd.read_pickle(RES / f"wf_fixed_{f}.pkl")[["o", "hour", "date", "model"]] for f in ["F1", "F2", "F3", "MAIN"]])
-    P["o"] = P.o.astype(str)
-    t = t.merge(P, on=["o", "hour", "date"], how="left")
+    files = [RES / f"wf_fixed_{f}.pkl" for f in ["F1", "F2", "F3", "MAIN"]]
+    if all(f.exists() for f in files):
+        P = pd.concat([pd.read_pickle(f)[["o", "hour", "date", "model"]] for f in files])
+        P["o"] = P.o.astype(str)
+        t = t.merge(P, on=["o", "hour", "date"], how="left")
+    else:   # the XGBoost walk-forward has not been run: the typhoon specs can still be compared on their own
+        print("wf_fixed_*.pkl not found - the XGBoost column is left empty")
+        t["model"] = np.nan
     t["base"] = t.sun4.fillna(t.base_adj).fillna(0)
     return t
 
@@ -43,6 +49,12 @@ def hourly_table(t):
     # smoothed forecast around the hour (people react to the storm over a few hours)
     for c in ("gust", "rain"):
         h[c + "3"] = h.groupby("date")[c].transform(lambda s: s.rolling(3, center=True, min_periods=1).mean())
+    # strong-wind duration: service hours (06-23) whose day-ahead gust forecast (network, volume-weighted)
+    # reaches the threshold. Day-level check 2026-12: the DURATION of strong wind explains the remaining share
+    # better than daily rain or the single max gust (people stay in when it is dangerous for long).
+    svc = h.hour.between(6, 23)
+    hrs = (h.gust.where(svc) >= GUST_TH).groupby(h.date).transform("sum")
+    h["wind_hrs"] = hrs.values
     h["ratio"] = (h.n / h.base).clip(0.02, 3)
     h["sat"] = (h.dow == 5).astype(float)
     h["late"] = h.hour.isin([0, 1, 22, 23]).astype(float)
@@ -58,8 +70,12 @@ SPECS = {   # name -> (regression features, use hour shape, use station factor)
     "全天雨量＋時段形狀": (["lr_day"], True, False),
     "全天雨量＋時段形狀＋車站係數": (["lr_day"], True, True),
     "常數＋時段形狀＋車站係數": ([], True, True),
+    "強風時數": (["wind"], False, False),
+    "強風時數＋時段形狀＋車站係數": (["wind"], True, True),
+    "全天雨量＋強風時數＋時段形狀＋車站係數": (["lr_day", "wind"], True, True),
 }
-SHRINK_H, SHRINK_S = 2.0, 3.0      # pseudo-days pulling hour shape / station factor toward 0
+SHRINK_H, SHRINK_S = 2.0, 3.0
+GUST_TH = 50.0                     # km/h; 50, 60 and 70 gave the same day-level result, 30-40 did not      # pseudo-days pulling hour shape / station factor toward 0
 
 
 def hour_shape(htr):
@@ -87,6 +103,7 @@ def design(h, feats):
     X["lg3"] = np.log1p(h.gust3)
     X["lr3"] = np.log1p(h.rain3)
     X["sat"] = h.sat
+    X["wind"] = h.wind_hrs / 6.0                         # hours of strong wind, scaled to the range of lr_day
     return X[["c"] + feats].values.astype(float)
 
 
@@ -115,7 +132,8 @@ def main():
             if use_h:   # fit the day-level regression on day totals, then add the hour shape
                 dtr = tr.groupby("date").agg(n=("n", "sum"), base=("base", "sum"), rain_day=("rain_day", "first"),
                                              gust_day=("gust_day", "first"), gust3=("gust3", "mean"),
-                                             rain3=("rain3", "mean"), sat=("sat", "first"))
+                                             rain3=("rain3", "mean"), sat=("sat", "first"),
+                                             wind_hrs=("wind_hrs", "first"))
                 dtr["ratio"] = dtr.n / dtr.base
                 r, _ = fit_ratio(dtr, te, f)
                 r = r * np.exp(te.hour.map(hour_shape(tr)).fillna(0).values)
@@ -157,7 +175,8 @@ def predict_typhoon(h_tr, t_tr, h_te, t_te, spec=FINAL):
     f, use_h, use_s = spec
     dtr = h_tr.groupby("date").agg(n=("n", "sum"), base=("base", "sum"), rain_day=("rain_day", "first"),
                                    gust_day=("gust_day", "first"), gust3=("gust3", "mean"),
-                                   rain3=("rain3", "mean"), sat=("sat", "first"))
+                                   rain3=("rain3", "mean"), sat=("sat", "first"),
+                                             wind_hrs=("wind_hrs", "first"))
     dtr["ratio"] = dtr.n / dtr.base
     r, b = fit_ratio(dtr, h_te, f)
     if use_h:
@@ -169,7 +188,7 @@ def predict_typhoon(h_tr, t_tr, h_te, t_te, spec=FINAL):
     return p.values, b
 
 
-def walkforward_apply(src_tag="fixed", dst_tag="final"):
+def walkforward_apply(src_tag="fixed", dst_tag="final", spec=FINAL):
     """Replace the XGBoost prediction on typhoon day-off rows by the typhoon module, trained only on
     typhoon days BEFORE each fold's training cut (same cuts as walkforward.py). Keeps the XGBoost value
     in column model_xgb. Writes wf_{dst_tag}_*.pkl and walkforward_{dst_tag}.json."""
@@ -182,12 +201,13 @@ def walkforward_apply(src_tag="fixed", dst_tag="final"):
     res, cols = {}, ["baseline", "baseline_adj", "model"]
     for f, cut in folds.items():
         p = pd.read_pickle(RES / f"wf_{src_tag}_{f}.pkl")
+        p["model"] = p.model.astype("float64")        # pandas 3 refuses float64 values in a float32 column
         p["model_xgb"] = p.model
         ty_dates = sorted(set(p.date[p.typhoon_off > 0]))
         if ty_dates:
             h_tr, t_tr = h[h.date <= cut], t[t.date <= cut]
             h_te, t_te = h[h.date.isin(ty_dates)], t[t.date.isin(ty_dates)]
-            pred, b = predict_typhoon(h_tr, t_tr, h_te, t_te)
+            pred, b = predict_typhoon(h_tr, t_tr, h_te, t_te, spec)
             key = pd.MultiIndex.from_frame(t_te[["o", "hour", "date"]])
             m = pd.Series(pred, index=key)
             idx = pd.MultiIndex.from_frame(p[["o", "hour", "date"]].astype({"o": str}))
@@ -209,6 +229,41 @@ def walkforward_apply(src_tag="fixed", dst_tag="final"):
         (RES / f"wf_{dst_tag}_importance.csv").write_bytes(imp.read_bytes())
 
 
+def typhoon_only(specs=None):
+    """Strict time order WITHOUT the XGBoost walk-forward: for each fold, fit every spec on typhoon days up to
+    the fold's training cut and score the typhoon day-offs inside the fold window (station-hour WAPE).
+    Same cuts as walkforward.py; this is exactly what --apply puts on the typhoon rows."""
+    folds = {"2024H2": ("2024-06-30", "2024-07-01", "2024-12-31"), "2026": ("2025-12-31", "2026-01-01", "2026-10-31")}
+    t = load()
+    h = hourly_table(t)
+    rows = {}
+    for k, spec in (specs or SPECS).items():
+        r = {}
+        for f, (cut, lo, hi) in folds.items():
+            te_dates = sorted(set(t.date[(t.date >= lo) & (t.date <= hi)]))
+            h_tr, t_tr = h[h.date <= cut], t[t.date <= cut]
+            h_te, t_te = h[h.date.isin(te_dates)], t[t.date.isin(te_dates)]
+            p, _ = predict_typhoon(h_tr, t_tr, h_te, t_te, spec)
+            r[f"{f}（{len(te_dates)}天）"] = wape(t_te.n.values, p)
+            if f == "2026":
+                x = t_te.assign(p=p)
+                for d, z in x.groupby("date"):
+                    r[d.strftime("%m/%d") + " 預測÷實際"] = float(z.p.sum() / z.n.sum())
+        rows[k] = r
+    df = pd.DataFrame(rows).T.round(2)
+    pd.set_option("display.width", 250)
+    print(df.to_string())
+    (RES / "typhoon_v2_timeorder.json").write_text(df.to_json(force_ascii=False, indent=1), encoding="utf-8")
+
+
 if __name__ == "__main__":
     import sys
-    walkforward_apply() if "--apply" in sys.argv else main()
+    # --apply [--spec NAME] [--tag DST]: NAME is a key of SPECS (default: FINAL = rain + hour shape + station factor)
+    a = sys.argv[1:]
+    opt = lambda k, d: a[a.index(k) + 1] if k in a else d
+    if "--typhoon-only" in a:
+        typhoon_only()
+    elif "--apply" in a:
+        walkforward_apply(dst_tag=opt("--tag", "final"), spec=SPECS[opt("--spec", "全天雨量＋時段形狀＋車站係數")])
+    else:
+        main()

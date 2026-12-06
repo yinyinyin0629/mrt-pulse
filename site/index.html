@@ -282,7 +282,7 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--hair);padd
         <p class="small muted" style="margin:8px 0 0" id="typeNote"></p>
       </div>
     </div>
-    <p class="take">每一段模型都比「過去四週同一天」少了兩到三成的誤差。2026 年的資料在開發時看過很多次，這段的數字可能略為樂觀；新車站剛開通、還沒有歷史資料的頭幾天，改用簡單估法。</p>
+    <p class="take">每一段模型都比「過去四週同一天」少了三到四成的誤差，比「放假日改用週日」少了兩到三成。2026 年的資料在開發時看過很多次，這段的數字可能略為樂觀；新車站剛開通、還沒有歷史資料的頭幾天，改用簡單估法。</p>
     <div class="finds" id="finds">
       <div class="card"><h3>平日放假，就像一個星期日</h3><div class="big">−57% → −1%</div><p class="small muted">通勤站在平日的國定假日，跟平常的平日比少了 57%；改跟過去 4 個星期日比，只差 1%（2023–2025 年，27 天）。</p></div>
       <div class="card"><h3>下雨主要影響週末</h3><div class="big">−2% / −7%</div><p class="small muted">隔天預報雨量 20 mm 以上：平日全網只比平常少約 2%，週末少約 7%。休閒站週末傍晚也只少約 10%。</p></div>
@@ -294,7 +294,7 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--hair);padd
 
   <footer>
     <div><b>資料</b>：臺北捷運每日分時各站 OD 流量（政府資料開放平台，2023/1–2026/10）、Open-Meteo 前一日天氣預報、行政院人事行政總處辦公日曆與停班停課公告、中央氣象署颱風警報、大巨蛋／小巨蛋／南港展覽館活動行事曆。</div>
-    <div><b>模型</b>：XGBoost，預測 log(人數+1)，依車站規模加權的絕對誤差。預測時點為前一天晚上公告停班停課之後，天氣、警報與人數資料以 20:00 為截止。</div>
+    <div><b>模型</b>：XGBoost，預測 log(人數+1)，依車站規模加權的絕對誤差。預測時點為前一天晚上停班停課公告之後（約 22:00）；人數與颱風警報只用到 20:00 為止。公告有時晚於 20:00（例如 2026/10/22 晚上 8 點多，台北、新北都還沒宣布隔天停班）。</div>
     <div><b>限制</b>：捷運人數每月公布一次、延遲約 1–2 個月，所以這是「回放」，不是每天即時的預報。</div>
   </footer>
 </div>

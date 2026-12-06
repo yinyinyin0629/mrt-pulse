@@ -7,9 +7,9 @@ import argparse
 import time
 import numpy as np
 import pandas as pd
-import lightgbm as lgb
 import xgboost as xgb
-from catboost import CatBoostRegressor
+# lightgbm / catboost are only needed for the model-comparison runs; import them where they are used so the
+# final pipeline (walkforward.py -> xgb_l1w) runs with xgboost alone
 
 from common import load, evaluate, save, day_type, OUT, CAT
 
@@ -39,6 +39,7 @@ def fit_predict(name, fit, score, feats):
     t0 = time.time()
     cats = [c for c in CAT if c in feats]
     if name in ("lgbm", "lgbm_ratio"):
+        import lightgbm as lgb
         off_fit = np.log1p(base_pred(fit, adj=True)) if name == "lgbm_ratio" else 0
         off_sc = np.log1p(base_pred(score, adj=True)) if name == "lgbm_ratio" else 0
         m = lgb.train(LGB_PARAMS, lgb.Dataset(fit[feats], fit.y - off_fit, categorical_feature=cats),
@@ -73,6 +74,7 @@ def fit_predict(name, fit, score, feats):
         p = pr if raw else np.expm1(pr)
         imp = pd.Series(m.get_score(importance_type="gain")).sort_values(ascending=False)
     elif name == "cat":
+        from catboost import CatBoostRegressor
         X = fit[feats].copy(); Xs = score[feats].copy()
         for c in cats:
             X[c] = X[c].astype(str); Xs[c] = Xs[c].astype(str)
