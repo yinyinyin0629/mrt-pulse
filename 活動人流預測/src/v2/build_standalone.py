@@ -101,6 +101,7 @@ def rows(path):
 def main():
     page = (SRC / "index.html").read_text(encoding="utf-8")
     page = re.sub(r'<meta name="dash-[^"]*"[^>]*>\s*', "", page)
+    page = re.sub(r"<!--src-note-->.*?<!--/src-note-->\s*", "", page, flags=re.S)   # notice for opening index.html directly
     data = {k: rows(p) for k, p in DATASETS.items()}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     gz = base64.b64encode(gzip.compress(blob.encode("utf-8"), compresslevel=9, mtime=0)).decode("ascii")
