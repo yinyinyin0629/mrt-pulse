@@ -1,4 +1,0 @@
-type,scored_days,days_with_attendance,wape_flat,wape_start,wape_attend,wape_oracle,wape_normal,model_days,model_period_flat,model_period_start,model_period_model,model_period_oracle
-dome_baseball_night,147,80,21.9,21.9,20.3,20.1,28.2,125,22.3,22.3,20.5,20.7
-dome_baseball_day,39,19,19.7,19.7,19.8,18.2,29.0,31,19.4,19.4,22.6,18.4
-dome_concert,50,49,24.4,24.4,24.5,25.0,37.2,50,24.4,24.4,27.0,25.0

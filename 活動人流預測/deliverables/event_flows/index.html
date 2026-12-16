@@ -1,0 +1,1735 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+:root{--color-bg:#ffffff;--color-fg:#121820;--color-fg-muted:#5c6670;--color-panel:#f3f5f7;--color-border-line:#e1e5ea;
+  --cds-chart-status-critical:#e3002c;--color-bad:#e3002c;--color-warn:#c27c00;--cds-surface-popover:#fff;--cds-border:#d5dbe1;
+  --cds-shadow-popover:0 8px 24px rgba(16,22,31,.14);--blue:#0070bd;--red:#e3002c;--green:#008659;--amber:#f8b61c;
+  --font-anthropic-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--font-anthropic-serif:var(--font-anthropic-sans)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--color-bg:#0d131b;--color-fg:#e8edf2;--color-fg-muted:#97a3af;--color-panel:#151d27;
+  --color-border-line:#243040;--cds-surface-popover:#1b2532;--cds-border:#2c394a;--cds-shadow-popover:0 8px 24px rgba(0,0,0,.5)}}
+:root[data-theme=dark]{--color-bg:#0d131b;--color-fg:#e8edf2;--color-fg-muted:#97a3af;--color-panel:#151d27;--color-border-line:#243040;--cds-surface-popover:#1b2532;--cds-border:#2c394a}
+html,body{background:var(--color-bg)}
+body{margin:0}
+.ef-wrap{padding:0!important}
+.ef{font:16px/1.6 var(--font-anthropic-sans);color:var(--color-fg);overflow-x:clip}
+.ef *{box-sizing:border-box;min-width:0}
+.ef .band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.ef .wrap{max-width:1240px;margin:0 auto}
+.ef .band.top{padding-top:clamp(24px,4vw,48px);background:linear-gradient(180deg,var(--color-panel),var(--color-bg) 420px)}
+.ef .band.how,.ef .band.more{background:var(--color-panel)}
+.ef .crumb{font-size:14px;color:var(--color-fg-muted);margin:0 0 8px}
+.ef h1{font-size:clamp(28px,4.2vw,46px);line-height:1.12;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
+.ef h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;margin:0 0 10px}
+.ef h3{font-size:17px;font-weight:700;margin:0 0 8px}
+.ef p{margin:0 0 12px}
+.ef .lead{font-size:17px;max-width:62em;color:var(--color-fg)}
+.ef .muted{color:var(--color-fg-muted);font-size:14px}
+.ef .summary{font-size:16px}
+.ef .card{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:16px;padding:clamp(14px,2vw,22px)}
+.ef .band.how .card,.ef .band.more .card{background:var(--color-bg)}
+.ef .note{border-left:4px solid var(--green);background:color-mix(in srgb,var(--green) 9%,transparent);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.ef .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5;white-space:nowrap;z-index:5}
+.ef .scroll{max-height:460px;overflow:auto}
+.ef table{width:100%;border-collapse:collapse;font-size:14px}
+.ef th,.ef td{padding:7px 10px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ef th{font-weight:700;color:var(--color-fg-muted);font-size:13px}
+.ef th.l,.ef td.l{text-align:left}
+.ef td.w{white-space:normal;text-align:left}
+.ef .hot{color:var(--red);font-weight:700}
+.ef .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--color-fg-muted);margin-top:8px}
+.ef .legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--red);vertical-align:middle;margin-right:6px}
+.ef .legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.ef .chart,.ef .map{position:relative}
+.ef .chart svg,.ef .map svg{display:block;width:100%}
+.ef .map{min-height:380px}
+.ef .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+/* controls */
+.ef button,.ef select,.ef input{font:inherit}
+.ef .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ef .chips>.muted{min-width:3em;font-size:13px}
+.ef .chips button,.ef .usebtn{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer;min-height:36px}
+.ef .chips button:hover{border-color:var(--color-fg-muted)}
+.ef .chips button[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.ef .chips button.casebtn{font-size:16px;font-weight:700;padding:9px 18px;min-height:44px;border:2px solid var(--c);color:var(--color-fg);background:var(--color-bg)}
+.ef .chips button.casebtn::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+.ef .chips button.casebtn[aria-pressed=true]{background:var(--c);color:#fff}
+.ef .chips button.casebtn[aria-pressed=true]::before{background:#fff}
+.ef .usebtn{border-color:var(--red);margin:6px 6px 0 0}
+.ef .daypick{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
+.ef .daypick label,.ef .controls label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--color-fg-muted)}
+.ef .daypick label{flex-direction:row;align-items:center;gap:8px}
+.ef input[type=date],.ef input[type=time],.ef input[type=number],.ef select{font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);min-height:44px}
+.ef .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin:0 0 12px}
+.ef .controls input[type=range]{width:min(360px,70vw)}
+.ef .hourlab{font-size:16px;color:var(--color-fg);font-weight:700}
+.ef details>summary{cursor:pointer;color:var(--color-fg-muted);font-size:14px;margin:6px 0}
+.ef details.adv{margin:0 0 12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* day: dispatch room */
+#dayCard{margin-top:22px;border-radius:20px;box-shadow:0 10px 40px rgba(16,22,31,.06)}
+.ef .daynote{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;margin:4px 0 8px}
+.ef .daytag{background:var(--color-fg);color:var(--color-bg);border-radius:999px;padding:2px 12px;font-weight:700}
+.ef .dheadline{font-size:clamp(18px,2vw,22px);font-weight:800;margin:6px 0 14px;line-height:1.35}
+.ef .tybanner{border-left-color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.ef .room{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+@media (max-width:860px){.ef .room{grid-template-columns:minmax(0,1fr)}}
+.ef .mapcard{position:relative;background:var(--color-panel);border:0;border-radius:16px;padding:14px}
+.ef .maphead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ef .clock{font-size:clamp(28px,3.4vw,40px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.ef .segtog{display:inline-flex;background:var(--color-bg);border-radius:999px;padding:3px}
+.ef .segtog button{font-size:14px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:var(--color-fg-muted);cursor:pointer;min-height:36px}
+.ef .segtog button[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
+.ef .netmap{position:relative;margin-top:6px}
+.ef .netmap svg{display:block;width:100%}
+.ef .netmap line.flow{animation:efflow 1.5s linear infinite;pointer-events:none}
+.ef .netmap line.heat{transition:stroke .4s,stroke-width .4s,stroke-opacity .4s}
+@keyframes efflow{to{stroke-dashoffset:-11.5}}
+@media (prefers-reduced-motion:reduce){.ef .netmap line.flow{animation:none}}
+.ef .player{display:flex;align-items:center;gap:12px;margin-top:8px}
+.ef .player .play{font-weight:700;font-size:15px;padding:9px 18px;min-height:44px;border-radius:999px;border:0;background:var(--color-fg);color:var(--color-bg);cursor:pointer;white-space:nowrap}
+.ef .player input{flex:1;accent-color:var(--color-fg)}
+.ef .maplegend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-fg-muted);margin-top:10px}
+.ef .maplegend .ramp{width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(47,128,209),rgb(150,160,170),rgb(248,182,28),rgb(227,0,44))}
+.ef .mapnote{margin:6px 0 0;font-size:13px}
+.ef .lamps{display:flex;flex-direction:column;gap:8px}
+.ef .lamp{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;background:var(--color-panel);border-radius:14px;padding:10px 14px;transition:background .3s}
+.ef .lamp::before{content:"";grid-row:1/5;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+.ef .lamp .lname{font-size:13px;font-weight:700;color:var(--color-fg-muted)}
+.ef .lamp .lstate{font-size:22px;font-weight:800;line-height:1.2}
+.ef .lamp.add{background:color-mix(in srgb,var(--red) 12%,var(--color-panel))}
+.ef .lamp.add .lstate{color:var(--red)}
+.ef .lamp.light .lstate{color:#2f80d1}
+.ef .lamp.keep .lstate{color:var(--color-fg-muted)}
+.ef .lamp .lsub,.ef .lamp .lans{font-size:13px;color:var(--color-fg-muted)}
+.ef .lamp .lans.diff{color:var(--red);font-weight:700}
+.ef .ghead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+.ef .lgridwrap{position:relative;overflow-x:auto;padding:4px 0}
+.ef .lgrid{display:flex;flex-direction:column;gap:4px;min-width:640px}
+.ef .grow{display:grid;grid-template-columns:96px repeat(21,1fr);gap:3px;align-items:center}
+.ef .gname{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ef .gname::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,transparent)}
+.ef .ghdr .gname::before{display:none}
+.ef .gh{font-size:12px;color:var(--color-fg-muted)}
+.ef .gc{height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;cursor:pointer;transition:transform .1s}
+.ef .gc:hover{transform:scale(1.12)}
+.ef .gc.add,.ef .glegend .c.add{background:var(--red)}
+.ef .gc.keep,.ef .glegend .c.keep{background:color-mix(in srgb,var(--color-fg-muted) 22%,transparent)}
+.ef .gc.light,.ef .glegend .c.light{background:#2f80d1}
+.ef .gc.miss,.ef .glegend .c.miss{box-shadow:inset 0 0 0 2px var(--color-fg)}
+.ef .gc.now{outline:3px solid var(--color-fg);outline-offset:1px}
+.ef .glegend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;margin:8px 0;align-items:center}
+.ef .glegend .c{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-right:6px}
+.ef .switch{display:inline-flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;user-select:none;min-height:44px}
+.ef .switch[hidden]{display:none}
+.ef .switch input{position:absolute;opacity:0;width:0;height:0}
+.ef .switch span{width:44px;height:26px;border-radius:999px;background:color-mix(in srgb,var(--color-fg-muted) 40%,transparent);position:relative;transition:background .15s}
+.ef .switch span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.ef .switch input:checked+span{background:var(--red)}
+.ef .switch input:checked+span::after{left:21px}
+.ef .switch input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.ef details.netfold{margin-top:14px;border-top:1px solid var(--color-border-line);padding-top:6px}
+.ef .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:10px 0}
+.ef .kpi{background:var(--color-panel);border:0;border-radius:14px;padding:14px}
+.ef .kpi .lab{font-size:13px;color:var(--color-fg-muted)}
+.ef .kpi .val{font-size:30px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.ef .kpi .val small{font-size:15px;margin-left:4px}
+/* how */
+.ef .steps{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.ef .steps::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:6px;border-radius:3px;background:linear-gradient(90deg,#0070bd,#008659,#e3002c,#f8b61c)}
+.ef .steps li{position:relative;padding-top:34px;display:flex;flex-direction:column;gap:6px}
+.ef .steps li::before{content:"";position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--color-panel);border:6px solid var(--c)}
+.ef .steps b{font-size:18px}
+.ef .steps span{font-size:15px;color:var(--color-fg-muted);line-height:1.6}
+@media (max-width:760px){.ef .steps{grid-template-columns:minmax(0,1fr)}.ef .steps::before{left:11px;right:auto;top:10px;bottom:10px;width:6px;height:auto;background:linear-gradient(180deg,#0070bd,#008659,#e3002c,#f8b61c)}.ef .steps li{padding:0 0 0 44px}}
+/* tool */
+.ef .toolcard{margin-top:16px}
+.ef .pcards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.ef .pcards li{display:flex;gap:14px;align-items:center;background:var(--color-panel);border-radius:14px;padding:12px 14px;margin:0}
+.ef .pcards .pbig{font-size:26px;font-weight:800;color:var(--c,var(--red));white-space:nowrap;min-width:78px}
+.ef .pcards .ptxt{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.45}
+.ef .pcards .ptxt b{font-size:16px}
+.ef .plan{margin:0;padding-left:1.2em;line-height:1.7}
+/* more */
+.ef .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.ef details.tile{background:var(--color-bg);border-radius:14px;padding:14px 16px;border:1px solid var(--color-border-line)}
+.ef details.tile[open]{grid-column:1/-1}
+.ef details.tile>summary{list-style:none;display:flex;justify-content:space-between;gap:12px;color:var(--color-fg);margin:0}
+.ef details.tile>summary::-webkit-details-marker{display:none}
+.ef details.tile>summary::after{content:"＋";font-size:20px;color:var(--color-fg-muted);line-height:1}
+.ef details.tile[open]>summary::after{content:"－"}
+.ef details.tile[open]>summary{margin-bottom:12px}
+.ef .ttext{display:flex;flex-direction:column;gap:2px}
+.ef .ttext b{font-size:16px}
+.ef .ttext span{font-size:14px;color:var(--color-fg-muted)}
+.ef details.tile .card{border:0;padding:0}
+/* limits */
+.ef .small-list{font-size:14px;color:var(--color-fg-muted);line-height:1.7;padding-left:1.2em;margin:0;max-width:70em}
+.ef .small-list b{color:var(--color-fg)}
+.ef-foot{padding:0 max(5vw,16px) 32px;max-width:1240px;margin:0 auto}
+
+/* ===== control room: one dark console palette in both themes ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--color-bg:#070b10;--color-fg:#dce8f3;--color-fg-muted:#7f93a6;--color-panel:#0e1620;
+  --color-border-line:#1c2a38;--cds-surface-popover:#101b27;--cds-border:#2a3d52;--cds-shadow-popover:0 10px 30px rgba(0,0,0,.6);--glow:#39d0ff}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--color-bg:#070b10;--color-fg:#dce8f3;--color-fg-muted:#7f93a6;--color-panel:#0e1620;--color-border-line:#1c2a38;--cds-surface-popover:#101b27;--cds-border:#2a3d52}}
+html,body{background:#070b10}
+.ef .band.top{background:radial-gradient(1200px 500px at 70% -10%,rgba(57,208,255,.10),transparent 60%),#070b10;border-bottom:1px solid #132131}
+.ef .band.how,.ef .band.more{background:#0a1119}
+.ef .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#6fd3f5;letter-spacing:.04em}
+.ef .live{width:9px;height:9px;border-radius:50%;background:#2ee59d;box-shadow:0 0 0 3px rgba(46,229,157,.18),0 0 12px #2ee59d;animation:efblink 2s ease-in-out infinite}
+@keyframes efblink{50%{opacity:.35}}
+.ef h1{font-size:clamp(30px,4.6vw,52px);letter-spacing:.02em;margin-bottom:4px;color:#f2f8ff}
+.ef .sub{font-size:clamp(17px,2vw,22px);font-weight:700;color:#8fd8f5;margin:0 0 10px}
+.ef .lead{color:#a9bccd}
+.ef .card{background:#0c141d;border-color:#1c2a38}
+#dayCard{background:linear-gradient(180deg,#0c141d,#09111a);border:1px solid #1d2d3e;box-shadow:0 0 0 1px rgba(57,208,255,.05),0 20px 60px rgba(0,0,0,.5)}
+.ef .chips button,.ef .usebtn{background:#0e1823;border-color:#22364a;color:#c9d8e6}
+.ef .chips button:hover{border-color:#39d0ff}
+.ef .chips button[aria-pressed=true]{background:#39d0ff;border-color:#39d0ff;color:#04121c}
+.ef .chips button.casebtn{background:#0e1823;color:#e9f3fb}
+.ef .chips button.casebtn[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.ef .morebtn{font-size:14px;padding:6px 14px;min-height:36px;border-radius:999px;border:1px dashed #2a4258;background:transparent;color:#8fb3cc;cursor:pointer}
+#dayChips .extra{display:none}
+#dayChips.open .extra{display:flex}
+.ef input[type=date],.ef input[type=time],.ef input[type=number],.ef select{background:#0e1823;border-color:#22364a;color:#dce8f3;color-scheme:dark}
+.ef .note{background:rgba(57,208,255,.07);border-left-color:#39d0ff;color:#c7d7e5}
+.ef .tybanner{background:rgba(0,112,189,.14);border-left-color:#0070bd}
+.ef .daytag{background:#39d0ff;color:#04121c}
+.ef .dheadline{color:#f2f8ff}
+.ef .mapcard{background:#050a0f;border:1px solid #17293a;
+  background-image:linear-gradient(rgba(57,208,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(57,208,255,.05) 1px,transparent 1px);background-size:32px 32px}
+.ef .clock{color:#7fe3ff;text-shadow:0 0 14px rgba(57,208,255,.55);font-family:"DIN Alternate","Bahnschrift","Roboto Mono",ui-monospace,monospace;letter-spacing:.04em}
+.ef .segtog{background:#0e1823;border:1px solid #22364a}
+.ef .segtog button[aria-pressed=true]{background:#39d0ff;color:#04121c}
+.ef .player .play{background:#39d0ff;color:#04121c;box-shadow:0 0 16px rgba(57,208,255,.4)}
+.ef .player input{accent-color:#39d0ff}
+.ef .lamp{background:#0c141d;border:1px solid #1a2a3a}
+.ef .lamp::before{box-shadow:0 0 10px var(--c)}
+.ef .lamp.add{background:linear-gradient(90deg,rgba(227,0,44,.22),rgba(227,0,44,.06));border-color:rgba(227,0,44,.55);animation:efalert 1.6s ease-in-out infinite}
+@keyframes efalert{50%{box-shadow:0 0 22px rgba(227,0,44,.45)}}
+.ef .lamp.add .lstate{color:#ff4d6d;text-shadow:0 0 10px rgba(255,77,109,.5)}
+.ef .lamp.light .lstate{color:#5fb2ff}
+.ef .lamp.keep .lstate{color:#8aa0b3}
+.ef .gc.keep,.ef .glegend .c.keep{background:#1a2836}
+.ef .gc.add{box-shadow:0 0 8px rgba(227,0,44,.6)}
+.ef .gc.now{outline-color:#39d0ff}
+.ef .gc.miss,.ef .glegend .c.miss{box-shadow:inset 0 0 0 2px #e8f2fb}
+.ef .kpi{background:#0e1823}
+.ef .steps li::before{background:#070b10}
+.ef details.tile{background:#0c141d;border-color:#1c2a38}
+.ef .pcards li{background:#0e1823}
+.ef .switch input:checked+span{background:#e3002c;box-shadow:0 0 12px rgba(227,0,44,.5)}
+.ef th{color:#8aa0b3}
+@media (prefers-reduced-motion:reduce){.ef .live,.ef .lamp.add{animation:none}}
+
+/* ===== metro signage elements ===== */
+.ef .code{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 6px;border-radius:7px;background:var(--c);color:#fff;font:800 14px/1 "Bahnschrift","DIN Alternate","Arial Narrow",system-ui,sans-serif;letter-spacing:.02em;vertical-align:middle}
+.ef .code.dk{color:#1a1200}
+.ef .sign{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#0f1a26;border:1px solid #1e3044;border-radius:12px;padding:10px 14px;margin-bottom:22px}
+.ef .sign-t{font-weight:800;font-size:17px;color:#f2f8ff;display:flex;align-items:baseline;gap:10px}
+.ef .sign-t small{font-size:12px;font-weight:600;color:#6f8aa3;letter-spacing:.04em}
+.ef .codes{display:flex;gap:6px;flex-wrap:wrap}
+.ef h2.sh{display:flex;align-items:center;gap:12px}
+.ef h2.sh .code{height:32px;min-width:38px;font-size:16px;border-radius:8px}
+.ef .lamp::before{display:none}
+.ef .lamp{grid-template-columns:1fr}
+.ef .lamp .lname{display:flex;align-items:center;gap:8px;color:#c9d8e6;font-size:14px}
+.ef .lamp .lname .code{height:22px;min-width:26px;font-size:12px;border-radius:6px}
+.ef .gname::before{display:none}
+.ef .gname .code{height:20px;min-width:24px;font-size:11px;border-radius:5px}
+.ef .grow{grid-template-columns:104px repeat(21,1fr)}
+
+.ef .step{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:16px;color:#e6f2fb}
+.ef .step:first-child{margin-top:0}
+.ef .stepn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#39d0ff;color:#04121c;font-weight:800;font-size:14px;box-shadow:0 0 10px rgba(57,208,255,.4)}
+.ef .step .muted{font-size:13px;font-weight:400}
+.ef .simctl.noev .evopt{display:none!important}
+#dayChips .catpanel{margin:-2px 0 4px 3.5em;padding:10px 12px;border-left:3px solid var(--c);border-radius:0 12px 12px 0;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 80%);animation:efopen .22s ease-out}
+@keyframes efopen{from{opacity:0;transform:translateY(-6px)}}
+#dayChips .catpanel button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent)}
+#dayChips .daypick{margin:2px 0}
+@media (max-width:640px){#dayChips .catpanel{margin-left:0}}
+.ef .daypick select{min-height:40px;margin:0 4px}
+.ef .simextra{margin-top:16px}
+.ef [hidden]{display:none!important}
+/* the time slider is a metro line, the thumb a train */
+.ef .player input.hr{-webkit-appearance:none;appearance:none;height:34px;background:transparent;cursor:pointer}
+.ef .player input.hr::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:
+  radial-gradient(circle,#e8f2fb 2.2px,transparent 2.6px) 0 50%/calc(100% / 20) 8px repeat-x,linear-gradient(90deg,#0070bd,#008659,#e3002c,#f8b61c)}
+.ef .player input.hr::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:56px;height:26px;margin-top:-10px;border:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='26' viewBox='0 0 56 26'><rect x='1' y='2' width='52' height='19' rx='6' fill='%23e8f2fb'/><path d='M47 2h2a6 6 0 0 1 6 6v7a6 6 0 0 1-6 6h-2z' fill='%2339d0ff'/><rect x='1' y='15' width='52' height='3' fill='%230070bd'/><rect x='6' y='6' width='8' height='6' rx='1.5' fill='%23263a4e'/><rect x='17' y='6' width='8' height='6' rx='1.5' fill='%23263a4e'/><rect x='28' y='6' width='8' height='6' rx='1.5' fill='%23263a4e'/><rect x='39' y='6' width='6' height='6' rx='1.5' fill='%23263a4e'/><circle cx='12' cy='23' r='2.4' fill='%2399aab8'/><circle cx='42' cy='23' r='2.4' fill='%2399aab8'/></svg>") center/contain no-repeat;filter:none}
+.ef .player input.hr::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#0070bd,#008659,#e3002c,#f8b61c)}
+.ef .player input.hr::-moz-range-thumb{width:56px;height:26px;border:0;border-radius:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='26' viewBox='0 0 56 26'><rect x='1' y='2' width='52' height='19' rx='6' fill='%23e8f2fb'/><path d='M47 2h2a6 6 0 0 1 6 6v7a6 6 0 0 1-6 6h-2z' fill='%2339d0ff'/><rect x='1' y='15' width='52' height='3' fill='%230070bd'/><rect x='6' y='6' width='8' height='6' rx='1.5' fill='%23263a4e'/><rect x='17' y='6' width='8' height='6' rx='1.5' fill='%23263a4e'/><rect x='28' y='6' width='8' height='6' rx='1.5' fill='%23263a4e'/><rect x='39' y='6' width='6' height='6' rx='1.5' fill='%23263a4e'/><circle cx='12' cy='23' r='2.4' fill='%2399aab8'/><circle cx='42' cy='23' r='2.4' fill='%2399aab8'/></svg>") center/contain no-repeat}
+.ef .player input.hr:focus-visible{outline:2px solid #39d0ff;outline-offset:4px;border-radius:6px}
+
+
+
+
+/* ===== control-room mystique: boot screen, scanlines, HUD frames, radar, ticker ===== */
+.ef .boot{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;animation:efgone 0s linear 3.4s forwards}
+.ef .boot .door{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(180deg,#071018,#03070b);animation:efdoor .75s cubic-bezier(.7,0,.3,1) 2.6s forwards}
+.ef .boot .door.l{left:0;--d:-102%;box-shadow:inset -2px 0 0 #2a4a62}
+.ef .boot .door.r{right:0;--d:102%;box-shadow:inset 2px 0 0 #2a4a62}
+.ef .boot .door i{position:absolute;bottom:9%;left:0;right:0;height:14px;background:repeating-linear-gradient(135deg,#ffdb00 0 12px,#1a1500 12px 24px);opacity:.85}
+.ef .boot .door.l::after,.ef .boot .door.r::after{content:"";position:absolute;top:16%;bottom:24%;width:38%;border:2px solid #1f3a50;border-radius:10px;background:linear-gradient(180deg,rgba(57,208,255,.05),rgba(57,208,255,0))}
+.ef .boot .door.l::after{right:9%}.ef .boot .door.r::after{left:9%}
+@keyframes efdoor{to{transform:translateX(var(--d))}}
+@keyframes efgone{to{visibility:hidden}}
+.ef .boot-in{position:relative;z-index:1;width:min(640px,88vw);text-align:center;animation:effade .4s ease 2.45s forwards}
+@keyframes effade{to{opacity:0;transform:scale(.97)}}
+.ef .b-badges{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.ef .b-badges span{min-width:38px;height:32px;display:inline-grid;place-items:center;border-radius:8px;font:800 15px/1 "Bahnschrift","DIN Alternate",system-ui,sans-serif;color:#fff;background:#152230;opacity:.25;animation:efbadge .25s ease forwards}
+.ef .b-badges span.dk{--fg:#1a1200}
+.ef .b-badges span:nth-child(1){animation-delay:.2s}.ef .b-badges span:nth-child(2){animation-delay:.32s}.ef .b-badges span:nth-child(3){animation-delay:.44s}
+.ef .b-badges span:nth-child(4){animation-delay:.56s}.ef .b-badges span:nth-child(5){animation-delay:.68s}.ef .b-badges span:nth-child(6){animation-delay:.8s}
+@keyframes efbadge{to{opacity:1;background:var(--c);color:var(--fg,#fff);box-shadow:0 0 18px var(--c)}}
+.ef .b-title{font:900 clamp(30px,6vw,52px)/1.1 system-ui,"Microsoft JhengHei",sans-serif;letter-spacing:.08em;background:linear-gradient(92deg,#fff,#bfefff 45%,#39d0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(57,208,255,.45))}
+.ef .b-sub{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.42em;color:#4f8fae;margin:10px 0 26px}
+.ef .b-track{position:relative;height:46px;margin:0 6px 22px}
+.ef .b-rail{position:absolute;left:0;right:0;top:30px;height:6px;border-radius:3px;background:linear-gradient(90deg,#c48c31,#e3002c,#008659,#f8b61c,#0070bd,#ffdb00);box-shadow:0 0 14px rgba(57,208,255,.35)}
+.ef .b-stops{position:absolute;left:0;right:0;top:27px;display:flex;justify-content:space-between}
+.ef .b-stops i{width:12px;height:12px;border-radius:50%;background:#0b1520;border:2px solid #9fb4c8;animation:efstop .2s ease forwards}
+.ef .b-stops i:nth-child(1){animation-delay:.35s}.ef .b-stops i:nth-child(2){animation-delay:.7s}.ef .b-stops i:nth-child(3){animation-delay:1.05s}
+.ef .b-stops i:nth-child(4){animation-delay:1.4s}.ef .b-stops i:nth-child(5){animation-delay:1.75s}.ef .b-stops i:nth-child(6){animation-delay:2.1s}
+@keyframes efstop{to{background:#fff;border-color:#fff;box-shadow:0 0 12px #39d0ff,0 0 3px #fff}}
+.ef .b-train{position:absolute;top:0;left:0;width:84px;height:28px;animation:efrun 2.1s cubic-bezier(.45,0,.25,1) .2s both;filter:drop-shadow(0 0 10px rgba(57,208,255,.6))}
+@keyframes efrun{from{left:-14%}to{left:calc(100% - 84px)}}
+.ef .b-pids p{margin:0;opacity:0;animation:efline .01s linear forwards}
+.ef .b-pids p:nth-child(1){animation-delay:.5s}.ef .b-pids p:nth-child(2){animation-delay:1s}.ef .b-pids p:nth-child(3){animation-delay:1.5s}.ef .b-pids p:nth-child(4){animation-delay:2s}
+.ef .cur{animation:efblink .8s steps(1) infinite}
+@keyframes efline{to{opacity:1}}
+@keyframes efbootout{to{opacity:0;visibility:hidden}}
+.ef::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(0,0,0,.45))}
+.ef .ticker{display:flex;align-items:center;gap:10px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 7px;font:600 12.5px/1.4 ui-monospace,Consolas,monospace;color:#8fd8f5;overflow:hidden}
+.ef .tk-tag{color:#ff4d6d;flex:none;text-shadow:0 0 8px rgba(255,77,109,.7);animation:efblink 1.6s ease-in-out infinite}
+.ef .tk-track{flex:1;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ef .tk-text{display:inline-block;padding-right:60px;animation:eftick 38s linear infinite}
+@keyframes eftick{to{transform:translateX(-100%)}}
+.ef .card,.ef details.tile{position:relative}
+.ef .card::after,.ef details.tile::after,.ef .lamp::after{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;opacity:.85;
+  background:linear-gradient(#39d0ff,#39d0ff) 0 0/14px 2px,linear-gradient(#39d0ff,#39d0ff) 0 0/2px 14px,
+    linear-gradient(#39d0ff,#39d0ff) 100% 0/14px 2px,linear-gradient(#39d0ff,#39d0ff) 100% 0/2px 14px,
+    linear-gradient(#39d0ff,#39d0ff) 0 100%/14px 2px,linear-gradient(#39d0ff,#39d0ff) 0 100%/2px 14px,
+    linear-gradient(#39d0ff,#39d0ff) 100% 100%/14px 2px,linear-gradient(#39d0ff,#39d0ff) 100% 100%/2px 14px;background-repeat:no-repeat}
+.ef .lamp{position:relative}
+.ef .lamp::after{opacity:.4}
+.ef .lamp.add::after{background-image:none}
+.ef .mapcard{overflow:hidden}
+.ef .mapcard::before{content:"";position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:0;
+  background:conic-gradient(from 0deg,rgba(57,208,255,.16),rgba(57,208,255,0) 12%,transparent 100%);border-radius:50%;animation:efradar 7s linear infinite}
+@keyframes efradar{to{rotate:360deg}}
+.ef .mapcard>*{position:relative;z-index:1}
+.ef .wrap[data-sys]::before{content:attr(data-sys);display:block;font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.22em;color:#3f7d99;margin-bottom:10px}
+.ef .wrap[data-sys]{position:relative}
+.ef h2.sh::after{content:"▌";color:#39d0ff;margin-left:2px;font-weight:400;animation:efblink 1.1s steps(1) infinite}
+.ef h1{animation:efglitch 7s infinite}
+@keyframes efglitch{0%,93%,100%{text-shadow:none;transform:none}94%{text-shadow:-2px 0 #ff2d55,2px 0 #39d0ff;transform:translateX(1px)}95%{text-shadow:2px 0 #ff2d55,-2px 0 #39d0ff;transform:translateX(-1px)}96%{text-shadow:none;transform:none}}
+.ef .band.how,.ef .band.more,.ef .band.limits{background:linear-gradient(180deg,#060b10,#081018);border-top:1px solid #10202f}
+.ef .steps li{background:rgba(10,20,30,.6);border:1px solid #143042}
+@media (prefers-reduced-motion:reduce){.ef .boot{display:none}.ef .mapcard::before,.ef .tk-text,.ef h1,.ef h2.sh::after,.ef .tk-tag{animation:none}}
+/* ===== typhoon suspension ===== */
+.ef .gc.stop,.ef .glegend .c.stop{background:repeating-linear-gradient(135deg,#3a4552 0 4px,#232c36 4px 8px);color:#c9d4de;font-weight:800}
+.ef .lamp.stop{background:linear-gradient(90deg,rgba(120,130,140,.25),rgba(120,130,140,.06));border-color:#5b6876}
+.ef .lamp.stop .lstate{color:#d8e0e8}
+.ef .netmap line.stopseg{stroke:#6b7785!important;stroke-dasharray:3 5;stroke-opacity:.9!important;stroke-width:3px!important}
+
+/* ===== MRT information display (clear sans text, like the station screens) ===== */
+.ef .pids{position:relative;margin:8px 0 16px;border-radius:10px;overflow:hidden;background:#0a0f16;border:1px solid #22344a;scroll-margin-top:70px;
+  box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.ef .pids::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#c48c31 0 16.6%,#e3002c 0 33.3%,#008659 0 50%,#f8b61c 0 66.6%,#0070bd 0 83.3%,#ffdb00 0)}
+.ef .pids-tag{display:flex;align-items:center;gap:10px;padding:8px 16px;background:#111a25;border-bottom:1px solid #1d2c3d;font:700 14px/1.2 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:#fff;letter-spacing:.06em}
+.ef .pids-tag::before{content:"調度";display:inline-grid;place-items:center;padding:3px 8px;border-radius:5px;background:#0070bd;color:#fff;font-size:13px}
+.ef .pids-tag::after{content:"DISPATCH NOTICE";margin-left:auto;font:600 11px/1 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;letter-spacing:.18em;color:#7f93a6}
+.ef .pids .dheadline{margin:0;padding:14px 18px 16px;font:700 clamp(18px,2.1vw,23px)/1.5 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:#ffffff;letter-spacing:.02em;text-shadow:none}
+.ef .b-pids{margin:0 auto;max-width:460px;border-radius:10px;overflow:hidden;background:#0a0f16;border:1px solid #22344a;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.55)}
+.ef .b-pids::before{content:"系統狀態　SYSTEM STATUS";display:block;padding:7px 14px;background:#111a25;border-top:4px solid #0070bd;border-bottom:1px solid #1d2c3d;font:700 12.5px/1.2 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;letter-spacing:.08em;color:#c9d8e6}
+.ef .b-pids p{margin:0;padding:6px 14px;display:flex;justify-content:space-between;gap:12px;font:600 15px/1.5 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:#fff;border-bottom:1px solid rgba(255,255,255,.05)}
+.ef .b-pids b{flex:none;padding:0 8px;border-radius:4px;background:#008659;color:#fff;font-size:12.5px;line-height:22px;align-self:center}
+.ef .b-pids .go{color:#ffdb00;font-weight:700;border-bottom:0}
+
+.ef .pids-tag{justify-content:flex-start}
+.ef .pids-tag::after{order:3}
+.ef .pids-day{order:2;margin-left:12px;font:600 13px/1 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:#9fb6ca;letter-spacing:.02em}
+.ef .pids-body{display:flex;align-items:stretch;gap:0}
+.ef .pids-state{flex:none;width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#1a2836;border-right:1px solid #1d2c3d}
+.ef .pids-state b{font:900 26px/1 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:#fff;letter-spacing:.06em}
+.ef .pids-state small{font:700 9.5px/1 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.75)}
+.ef .pids-state.add{background:#c8102e}.ef .pids-state.light{background:#0062a8}.ef .pids-state.keep{background:#00754f}
+.ef .pids-state.stop{background:repeating-linear-gradient(135deg,#4a5664 0 8px,#36414d 8px 16px)}
+.ef .pids .dheadline{flex:1;align-self:center}
+.ef .pids-lines{display:flex;flex-wrap:wrap;gap:6px 8px;padding:10px 14px 12px;border-top:1px solid #1d2c3d;background:#0c131c}
+.ef .pchip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:7px;background:#121c27;border:1px solid #1f2f40}
+.ef .pchip em{font:700 13px/1 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-style:normal;color:#c9d8e6}
+.ef .pchip.add{border-color:#c8102e;background:rgba(200,16,46,.14)}.ef .pchip.add em{color:#ff6b81}
+.ef .pchip.light{border-color:#0062a8;background:rgba(0,98,168,.16)}.ef .pchip.light em{color:#6fb6ff}
+.ef .pchip.stop{border-color:#5b6876}.ef .pchip.stop em{color:#d8e0e8}
+.ef .pchip .code{height:22px;min-width:26px;font-size:12px;border-radius:5px}
+.ef .pids-tag{flex-wrap:wrap;row-gap:4px}.ef .pids-tag::before,.ef .pids-t{white-space:nowrap}
+@media (max-width:640px){.ef .pids-state{width:70px}.ef .pids-state b{font-size:20px}.ef .pids-tag::after{display:none}.ef .pids-day{margin-left:0;flex-basis:100%}.ef .pids .dheadline{font-size:16.5px;padding:12px 14px}}
+/* ===== live counts next to the clock ===== */
+.ef .maphead{align-items:center}
+.ef .maphead{flex-wrap:wrap;row-gap:8px}
+.ef .segtog button{white-space:nowrap}
+.ef .herobg{perspective:1100px}
+.ef .herobg svg{transform-origin:50% 55%;transform:rotateX(58deg) rotateZ(-18deg) scale(1.15);animation:efspin 40s ease-in-out infinite alternate}
+@keyframes efspin{from{transform:rotateX(58deg) rotateZ(-26deg) scale(1.15)}to{transform:rotateX(52deg) rotateZ(14deg) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.ef .herobg svg{animation:none}}
+/* ===== tech look: route bar, live network hero, LED board, station signs ===== */
+.ef .route{position:sticky;top:0;z-index:30;background:rgba(7,11,16,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #15263a}
+.ef .route-in{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none}
+.ef .route-in::-webkit-scrollbar{display:none}
+.ef .route a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#9fb6ca;font-weight:700;font-size:14px;white-space:nowrap;padding:4px 6px;border-radius:12px;transition:color .2s}
+.ef .route a i{font-style:normal;display:inline-grid;place-items:center;width:36px;height:30px;border-radius:9px;border:2.5px solid var(--c);color:#e9f3fb;font:800 14px/1 "Bahnschrift","DIN Alternate",ui-monospace,monospace;background:#0b131c;transition:all .25s}
+.ef .route a.on{color:#fff}
+.ef .route a.on i{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent),0 0 18px var(--c)}
+.ef .route a:hover i{box-shadow:0 0 14px var(--c)}
+.ef .route b{flex:1 0 26px;height:4px;min-width:26px;border-radius:2px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 30%,#1a2a3a));opacity:.8}
+.ef .band.top{position:relative;overflow:hidden}
+.ef .band.top>.wrap{position:relative;z-index:1}
+.ef .herobg{position:absolute;top:56px;right:max(2vw,8px);width:min(560px,44vw);height:400px;opacity:.9;pointer-events:none;
+  -webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+@media (min-width:900px){.ef .band.top .sub,.ef .band.top .lead,.ef .band.top h1{max-width:min(100%,600px)}.ef .band.top .sub{max-width:560px}}
+@media (max-width:899px){.ef .herobg{opacity:.35;top:40px;width:90vw}}
+.ef .herobg svg{width:100%;height:100%}
+.ef .herobg .pulse{animation:efflow 3.2s linear infinite}
+@keyframes efflow{to{stroke-dashoffset:-120}}
+.ef .band.top::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(57,208,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(57,208,255,.045) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+.ef h1{background:linear-gradient(92deg,#ffffff 0%,#bfefff 45%,#39d0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(57,208,255,.35));font-size:clamp(36px,5.6vw,64px)}
+.ef .sign{background:linear-gradient(90deg,#0f1a26,#0c1520);box-shadow:inset 0 -3px 0 #e3002c}
+.ef .stepn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:48px;height:46px;border-radius:12px;background:#0b131c;
+  border:3px solid var(--c,#39d0ff);color:#f2f8ff;font:800 18px/1 "Bahnschrift","DIN Alternate",ui-monospace,monospace;box-shadow:0 0 16px color-mix(in srgb,var(--c,#39d0ff) 45%,transparent)}
+.ef .stepn small{font-size:9px;letter-spacing:.14em;color:#9fb6ca;margin-bottom:2px}
+.ef .step{gap:12px;font-size:19px}
+.ef .card,.ef details.tile,.ef .kpi,.ef .pcards li{transition:box-shadow .25s,border-color .25s}
+.ef details.tile:hover,.ef .pcards li:hover{border-color:#2d5a7a;box-shadow:0 0 22px rgba(57,208,255,.12)}
+.ef .kpi{border-top:3px solid #39d0ff}
+.ef h2.sh{font-size:clamp(24px,3vw,32px)}
+.ef h2.sh .code{box-shadow:0 0 16px var(--c)}
+#dayCard{scroll-margin-top:64px;position:relative}
+#dayCard::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;border-radius:14px 14px 0 0;
+  background:linear-gradient(90deg,#c48c31,#e3002c,#008659,#f8b61c,#0070bd,#ffdb00);background-size:200% 100%;animation:efrail 8s linear infinite}
+@keyframes efrail{to{background-position:200% 0}}
+.ef [id=flow],.ef [id=more],.ef [id=limits]{scroll-margin-top:70px}
+@media (prefers-reduced-motion:reduce){.ef .herobg .pulse,#dayCard::before{animation:none}}
+@media (max-width:640px){.ef .route a span{display:none}.ef .route a.on span{display:inline}}
+</style>
+
+<div class="ef" data-read lang="zh-Hant">
+  <div class="boot" aria-hidden="true">
+    <div class="door l"><i></i></div><div class="door r"><i></i></div>
+    <div class="boot-in">
+      <div class="b-badges"><span style="--c:#c48c31">BR</span><span style="--c:#e3002c">R</span><span style="--c:#008659">G</span><span style="--c:#f8b61c" class="dk">O</span><span style="--c:#0070bd">BL</span><span style="--c:#ffdb00" class="dk">Y</span></div>
+      <div class="b-title">捷運調度監控室</div>
+      <div class="b-sub">TAIPEI METRO DISPATCH CONSOLE</div>
+      <div class="b-track"><div class="b-rail"></div><div class="b-stops"><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="b-train" viewBox="0 0 120 40" aria-hidden="true"><rect x="2" y="6" width="112" height="24" rx="9" fill="#e8f2fb"/><path d="M104 6h4a10 10 0 0 1 10 10v4a10 10 0 0 1-10 10h-4z" fill="#39d0ff"/><rect x="2" y="22" width="112" height="4" fill="#0070bd"/><rect x="12" y="11" width="16" height="8" rx="2" fill="#1d3448"/><rect x="34" y="11" width="16" height="8" rx="2" fill="#1d3448"/><rect x="56" y="11" width="16" height="8" rx="2" fill="#1d3448"/><rect x="78" y="11" width="16" height="8" rx="2" fill="#1d3448"/><circle cx="24" cy="34" r="4" fill="#8aa0b3"/><circle cx="92" cy="34" r="4" fill="#8aa0b3"/><rect x="116" y="15" width="3" height="6" rx="1.5" fill="#fff6b0"/></svg></div>
+      <div class="b-pids">
+        <p>載入路網　119 站 · 260 路段 <b>OK</b></p>
+        <p>連線預測模型　前一晚預測 <b>OK</b></p>
+        <p>同步班表　6 條路線 <b>OK</b></p>
+        <p class="go">列車即將進站　請勿超越黃線<span class="cur">▌</span></p>
+      </div>
+    </div>
+  </div>
+  <script>try{if(sessionStorage.getItem("efBoot")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelector(".ef .boot").remove();else sessionStorage.setItem("efBoot","1")}catch(e){}</script>
+  <nav class="route" aria-label="章節">
+    <div class="route-in">
+      <a href="#dayCard" style="--c:#e3002c"><i>01</i><span>選日子</span></a><b style="--c:#e3002c"></b>
+      <a href="#roomAnchor" style="--c:#0070bd"><i>02</i><span>監控室</span></a><b style="--c:#0070bd"></b>
+      <a href="#flow" style="--c:#008659"><i>03</i><span>怎麼算的</span></a><b style="--c:#008659"></b>
+      <a href="#more" style="--c:#f8b61c"><i>04</i><span>完整數字</span></a><b style="--c:#f8b61c"></b>
+      <a href="#limits" style="--c:#c48c31"><i>05</i><span>限制</span></a>
+    </div>
+    <div class="ticker" aria-hidden="true"><span class="tk-tag">● LIVE</span><div class="tk-track"><span class="tk-text"></span><span class="tk-text"></span></div></div>
+  </nav>
+  <header class="band top">
+    <div class="herobg" data-draw="heroNet" data-source="segments" aria-hidden="true"></div>
+    <div class="wrap">
+<div class="sign"><span class="sign-t">特殊日調度看板<small>前一晚預測 → 路段 → 班次</small></span><span class="codes"><span class="code" style="--c:#c48c31" title="文湖線">BR</span><span class="code" style="--c:#e3002c" title="淡水信義線">R</span><span class="code" style="--c:#008659" title="松山新店線">G</span><span class="code dk" style="--c:#f8b61c" title="中和新蘆線">O</span><span class="code" style="--c:#0070bd" title="板南線">BL</span><span class="code dk" style="--c:#ffdb00" title="環狀線">Y</span></span></div>
+      <p class="crumb"><span class="live"></span>監控中　·　TAIPEI METRO DISPATCH</p>
+      <h1 id="title">捷運調度監控室</h1>
+      <p class="sub">明天哪條線、幾點要加開或少開——前一晚就知道。</p>
+      <p class="lead">預測每站每小時的人數，換算到每一段路，對照現有班次的容量，給出各線各時段的調度建議。也能在任何一天加上活動試算。</p>
+  <div class="card" id="dayCard" data-draw="dayView" data-source="model_days instances line_plan day_segments segments segment_hour segment_normal line_headway line_capacity">
+    <div class="step"><span class="stepn" style="--c:#e3002c"><small>STOP</small>01</span><b>選日子</b></div>
+    <div class="mode-day">
+      <div id="dayChips" role="group" aria-label="代表性的日子" style="display:flex;flex-direction:column;gap:6px"></div>
+      <div class="daypick">
+        <label>其他日期　2026 年<select id="dayMonth" aria-label="月"></select>月<select id="dayDay" aria-label="日"></select>日</label>
+      </div>
+    </div>
+    <div class="step"><span class="stepn" style="--c:#0070bd"><small>STOP</small>02</span><b>這天加上活動</b><span class="muted">（選填：不選 = 看這天的預測和實際答案）</span></div>
+    <div class="simctl">
+      <div class="controls">
+      <label>活動<select class="dash-select" data-draw="typeSelect" data-source="event_types" aria-label="活動類型"></select></label>
+      <label class="evopt" id="startWrap">開始時間（選填，會把人潮曲線跟著移動）<input type="time" id="startInput" aria-label="活動開始時間"></label>
+      <label class="evopt" id="attWrap">預計入場人數（選填）<input type="number" id="attInput" min="0" step="1000" placeholder="不填 = 用平均"></label>
+      <label class="evopt">同一天還有第二個活動（選填）<select class="dash-select" data-draw="type2Select" data-source="event_types" aria-label="同一天的第二個活動"></select></label>
+      </div>
+      <details class="adv evopt"><summary>進階設定（只影響加上活動的試算）</summary>
+      <div class="controls">
+      <label>前一場比平常多出的進站人數（選填，連續場次）<input type="number" id="prevInput" min="0" step="500" placeholder="不填 = 不用"></label>
+      <label>每班車載到滿載的幾 %（預設 80）<input type="number" id="pctInput" value="80" min="10" max="150" step="5"></label>
+      <label>人潮集中在幾分鐘內（預設 15）<input type="number" id="concInput" value="15" min="5" max="60" step="5"></label>
+      </div>
+    <p class="muted" data-draw="typeNote" data-source="event_types">—</p>
+      </details>
+    </div>
+    <p class="note" id="dayHint" style="margin:var(--cds-gap-md) 0"></p>
+    <div id="dayBlock"></div>
+    <div class="simextra" hidden>
+    <p class="summary" data-draw="summary">—</p>
+      <h3>建議加開的區間</h3>
+      <ul class="plan pcards" data-draw="plan" data-source="segment_hour segment_normal line_headway line_capacity"></ul>
+    <div class="card" id="timelineCard" style="margin-top:var(--cds-gap-md)"><h3>什麼時候開始變擠？哪一段多出最多人</h3>
+    <p class="muted" style="margin:0 0 6px">第一個活動最擠的幾個路段，每小時比平常多出的人（實線 = 路段，虛線 = 活動車站進站／出站）；藍色光帶 = 上面地圖現在的時間，按「播放一天」會一起走。</p>
+    <div class="chart" data-draw="timeline" data-source="timeline" role="img" aria-label="每小時多出的乘客"></div>
+    <div class="legend" data-draw="timelineLegend" data-source="timeline"></div>
+    </div>
+      <details class="adv"><summary>活動路段圖：哪一段會變擠</summary>
+    <div class="card" id="mapCard" style="margin-top:var(--cds-gap-md)"><h3>哪一段會變擠？</h3>
+      <div class="map" data-draw="map" data-source="segment_hour segments" role="img" aria-label="選定活動與時段時，比平常擠的路段"></div>
+      <div class="legend"><span><i></i>越粗 = 多出越多人；顏色越深 = 倍數越高</span><span>同一路段兩條線 = 兩個方向</span></div></div>
+      </details>
+  <p class="muted" style="margin-top:var(--cds-gap-sm)">這是過去同類活動的平均，不是預報：用 2023–2026 所有同類場次（包括所選日子之後才辦的場次，用來規劃下一場活動）；看單純一天時的「活動分析」則只用那天之前的場次。活動規模差很多，班數僅供參考。預設散場人潮集中在 15 分鐘、每班車算到滿載 80%，可在「進階設定」調整。</p>
+    </div>
+  </div>
+    </div>
+  </header>
+
+  <section class="band how">
+    <div class="wrap" data-sys="SEC-03 // METHOD">
+      <h2 id="flow" class="sh"><span class="code" style="--c:#0070bd">BL</span>怎麼算的</h2>
+      <ol class="steps">
+    <li style="--c:#0070bd"><b>前一晚預測</b><span>預測模型（XGBoost）預測每站每小時進站人數，已考慮颱風停班、假日、天氣。</span></li>
+    <li style="--c:#008659"><b>分配到路段</b><span>用 2024/9–10 的起訖資料，算「從某站出發的人會經過哪些路段」；平日、假日、颱風停班各一套。資料的時段是<b>出站</b>時間，離終點越遠的路段越早經過，會往前推到前一個小時。</span></li>
+    <li style="--c:#e3002c"><b>加上活動</b><span>大巨蛋、小巨蛋、南港展覽館等：過去同類活動在附近路段多出的人（只用更早的場次），散場集中在 15 分鐘。</span></li>
+    <li style="--c:#f8b61c"><b>跟現有班次比</b><span>每條線最擠的一段 ÷ 平常班次的容量（每班車算到滿載 80%）→ 加開／照平常／少開幾班。「加開」= 比平常日還擠、要在平常班次之外再加車；「少開」= 少開幾班也載得下、而且人數不到平常的 6 成（颱風停班日不看這個條件），最少保留：颱風停班日每 12 分鐘一班（參考 2026 年巴威颱風北捷公告），其他日子原本班距的兩倍（最疏 12 分鐘）。班表基準：上班日用平日班表；週末、國定假日和颱風停班日用週日（假日）班表，颱風停班日即使是平日也一樣。</span></li>
+      </ol>
+  <p class="muted">檢查方式：同樣的第 ②–④ 步，把預測人數換成當天<b>實際</b>的進站人數，得到「依實際人數的答案」——如果前一晚就知道真實人數，照同一套規則應該怎麼做。兩者差多少，就是預測造成的誤判。<b>這不是北捷當天真正的調度</b>：北捷實際怎麼排班沒有公開資料。</p>
+    </div>
+  </section>
+
+
+  <section class="band more">
+    <div class="wrap" data-sys="SEC-04 // DATA">
+      <h2 id="more" class="sh"><span class="code" style="--c:#008659">G</span>完整數字</h2>
+      <p class="muted">詳細數據與驗證。</p>
+  <div class="tiles">
+  <details class="fold tile" id="appSeg"><summary><span class="ttext"><b>各種日子的班次判斷正確率</b><span>2026/1–10 每一天，依預測的建議跟依實際人數的答案比</span></span></summary>
+  <div class="card" id="segAccCard">
+    <div class="scroll"><table data-source="seg_check" data-row-key="group"><thead><tr><th class="l">日子</th><th>天數</th><th>路段人數誤差<br>（預測 vs 實際）</th><th>班次判斷方向一致<br>預測／預測＋活動</th><th>需要加開<br>（線×時）</th><th>漏掉沒加開<br>預測／預測＋活動</th><th>多加開<br>預測＋活動</th></tr></thead><tbody data-draw="segAccBody"></tbody></table></div>
+    <p class="muted">「加開」= 比平常日還擠（班距依平常日校正，見限制）。「班次判斷正確率」= 每條線每個小時的判斷（加開／照平常／少開，只比方向、不比班數）跟依實際人數的答案相同的比例；颱風停班日人很少，幾乎都判成少開，所以這個比例接近 100% 不代表預測準，要看路段人數誤差。路段人數誤差 = 全部路段 × 時段的 WAPE。「線×時」= 一條線的一個小時（6 條線 × 21 個時段 = 每天 126 個）。活動的「多出的人」只用該場之前的同類活動估計，測試沒有偷看。</p>
+  </div>
+  </details>
+  <p class="muted apptype" data-draw="appTypeNote" data-source="event_types" style="grid-column:1/-1;margin:0"></p>
+  <details class="fold tile" id="appRows"><summary><span class="ttext"><b>活動加車：各路段明細</b><span>每段路取活動多出最多的那一小時；逐小時的加開建議以上方監控室為準</span></span></summary>
+  <div class="card">
+      <div class="scroll"><table data-source="segment_hour segment_normal" data-row-key="type,cls,hour,seg"><thead><tr><th class="l" data-field="from">從</th><th class="l" data-field="to">往</th><th class="l" data-field="line">路線</th><th data-field="hour">時段</th><th data-field="extra">活動多出/時</th><th data-field="extra_lo">範圍</th><th data-field="total">這天預測的全部乘客/時</th><th>使用率 這天→加活動</th><th>約加開</th><th data-field="share_up">幾成場次變擠</th></tr></thead><tbody data-draw="segBody"></tbody></table></div>
+      <p class="muted">「範圍」= 過去一半場次落在的區間。「使用率」= 乘客 ÷ 現有班次的容量；活動時以「人潮集中在幾分鐘內」換算成尖峰速率。「幾成場次變擠」= 這個路段時段比自己的平常多 20% 以上的場次比例。</p>
+    <p class="muted" data-draw="capNote" data-source="line_capacity line_headway">—</p>
+  </div>
+  </details>
+  <details class="fold tile" id="appAcc"><summary><span class="ttext"><b>各類活動的預測誤差</b><span>14 種活動，照時間順序只用之前的場次來猜</span></span></summary>
+  <p>照時間順序測試：每一場活動都只用「它之前」的同類活動，去挑會變擠的路段時段、猜它們每小時的人數，再跟實際比。數字是誤差（WAPE），越小越準。</p>
+  <div class="card" id="accCard">
+    <div class="scroll"><table data-source="check" data-row-key="type"><thead><tr><th class="l" data-field="label">活動類型</th><th data-field="days">場次</th><th data-field="scored_days">測試場次</th><th data-field="wape_forecast">只看類型</th><th data-field="wape_both">分平日假日＋開始時間</th><th data-field="wape_normal_only">照平常準備</th><th data-field="range_hit">落在範圍內</th></tr></thead><tbody data-draw="accBody"></tbody></table></div>
+    <p class="muted">「分平日假日＋開始時間」是填了日子和開始時間時的誤差（沒有開始時間資料的類型只分平日假日）。「落在範圍內」理想約 50%。場次少於 4 場的類型無法測試；少於 10 場的標「樣本少」。大巨蛋晚場棒球填入預計入場人數，誤差可再降約 1–2 個百分點；演唱會大多滿場，填人數沒有幫助。</p>
+  </div>
+  </details>
+  <details class="fold tile" id="appOd"><summary><span class="ttext"><b>人從哪裡來、往哪裡去</b><span>活動車站的旅客依另一端車站統計</span></span></summary>
+  <p>活動車站的旅客，依另一端的車站統計，跟平常比較。「到站」是走出活動車站的人（多半是去參加活動），「離站」是從活動車站進站的人（多半是散場）。</p>
+  <div class="card" id="odCard">
+    <div class="scroll"><table data-source="venue_od" data-row-key="type,station,direction,window,other"><thead><tr><th class="l" data-field="station">活動車站</th><th class="l" data-field="direction">方向</th><th class="l" data-field="window">時段</th><th class="l" data-field="other">另一端車站</th><th data-field="normal">平常</th><th data-field="event">活動日</th><th data-field="ratio">倍數</th><th data-field="extra">多出</th></tr></thead><tbody data-draw="odBody"></tbody></table></div>
+  </div>
+  </details>
+  <details class="fold tile" id="appInst"><summary><span class="ttext"><b>分析用到的活動日</b><span>每一場的日期、名稱與比較用的平常日</span></span></summary>
+  <div class="card" id="instCard">
+    <p class="muted" data-draw="instCount">—</p>
+    <details><summary>看每一場（日期、名稱、比較用的平常日）</summary>
+      <div class="scroll"><table data-source="instances" data-row-key="type,date"><thead><tr><th class="l" data-field="date">日期</th><th class="l" data-field="weekday">星期</th><th class="l" data-field="cls">日子</th><th class="l" data-field="name">活動</th><th class="l" data-field="start">開始</th><th data-field="attendance">入場人數</th><th class="l" data-field="refs">比較的平常日</th></tr></thead><tbody data-draw="instBody"></tbody></table></div>
+    </details>
+  </div>
+  </details>
+  <details class="fold tile" id="appTop"><summary><span class="ttext"><b>進站暴增前 100 名</b><span>2023–2026 一站一天人數暴增最多的 100 次與原因</span></span></summary>
+  <p>一站一天的進站人數，比平常（同類型日子、過去 4 週）多最多的 100 個站日，以及查到的原因。颱風停班日與隔天不算。</p>
+  <div class="card" id="topCard">
+    <p class="muted" data-draw="topKinds">—</p>
+    <div class="scroll"><table data-source="surge_top" data-row-key="rank"><thead><tr><th data-field="rank">#</th><th class="l" data-field="date">日期</th><th class="l" data-field="weekday">星期</th><th class="l" data-field="station">車站</th><th data-field="normal">平常</th><th data-field="actual">實際</th><th data-field="ratio">倍數</th><th data-field="peak_hour">高峰</th><th class="l" data-field="kind">類型</th><th class="l" data-field="cause">原因</th></tr></thead><tbody data-draw="topBody"></tbody></table></div>
+    <p class="muted">「未知」是還查不到原因的日子。原因來自場館行事曆、大稻埕煙火、燈會、白晝之夜、同志遊行等活動報導與日曆。</p>
+  </div>
+  </details>
+  </div>
+
+    </div>
+  </section>
+
+  <section class="band limits">
+    <div class="wrap" data-sys="SEC-05 // LIMITS">
+      <h2 id="limits" class="sh"><span class="code" style="--c:#c48c31">BR</span>限制</h2>
+  <ul class="plan small-list">
+    <li><b>樣本少</b>：2026 年只有 4 天颱風停班；颱風停班的起訖習慣只來自 2024/10 的 3 天，但每次颱風大家出門的程度差很多（以平常週日為準，7/10 是 41%，7/11 只有 12%）。颱風過後的日子沒有另外處理，照一般日的方式預測。</li>
+    <li><b>颱風日的預測</b>：來自颱風模型，只有前一晚的版本（沒有當天修正）；清晨 5 時沿用一般預測。少開的下限「每 12 分鐘一班」參考 2026 年巴威颱風北捷的公告，北捷每次會依人潮與風速調整，不是固定規則。</li>
+    <li><b>廣慈/奉天宮站</b>：2026/8/30 才通車，比起訖習慣的資料（2024/9–10）晚，所以從這站出發的人借用相鄰象山站的去向；往象山的旅客有 40% 改算到這站（依 2026/9 兩站進站人數的比例）。</li>
+    <li><b>這是回測</b>：只有 2026/1–10 的預測，頁面上都是已經發生的日子；實際要用，需要每晚產出隔天的預測。</li>
+    <li><b>班距是假設的</b>：不是北捷正式班表。假設平常班次「剛好載得下平常日」，依最近 12 個月平常日的人數校正（多數時段原本是估計值，部分來自新聞報導）。所以「加開」指的是<b>比平常日還擠</b>，不代表北捷現有容量真的不夠；換成正式班表後才能判斷平常日本身擠不擠。</li>
+    <li><b>沒有北捷的實際調度</b>：「依實際人數的答案」是同一套規則套在真實人數上，不是北捷當天真正的做法；北捷的實際班次調整沒有公開資料。</li>
+    <li><b>資料只到每小時</b>：活動散場假設集中在 15 分鐘；一般時段用整點平均，月台與閘門的擁擠沒有考慮。</li>
+    <li><b>活動規模差很多</b>：用同類活動的平均估計，所以加上活動後抓到一半該加開的時段，但也會多加開一些。同一天有兩場時只算一場的人潮，會低估：7/12 大巨蛋兩場，板南線實際要加開 20 班，只預測到 8 班。</li>
+  </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+window.efState = { type: null, type2: "", cls: "all", hour: null };
+window.efLineCode = (ln) => ({ "淡水信義線": "R", "松山新店線": "G", "中和新蘆線": "O", "板南線": "BL", "文湖線": "BR", "環狀線": "Y" })[ln] || "";
+window.efBadge = (ln) => { const b = document.createElement("span"); const c = efLineCode(ln); b.className = "code" + (c === "O" || c === "Y" ? " dk" : ""); b.style.setProperty("--c", efLineColor(ln)); b.textContent = c; return b; };
+window.efLineColor = (ln) => ({ "淡水信義線": "#e3002c", "松山新店線": "#008659", "中和新蘆線": "#f8b61c", "板南線": "#0070bd", "文湖線": "#c48c31", "環狀線": "#ffdb00" })[ln] || "#8a8a8a";
+window.efOrder = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1];   // slider order; index 21 = whole day
+window.efSmall = 10;      // fewer event days than this: "樣本少"
+window.efCLS = { all: "全部日子", work: "平日", off: "假日（週末、國定假日）" };
+window.efFmt = (v) => (v == null || v === "" || isNaN(+v)) ? "—" : Math.round(+v).toLocaleString("zh-TW");
+window.efSvc = (h) => (+h < 5 ? +h + 24 : +h);              // service-day position: 5 .. 25
+window.efHourOf = (s) => (s >= 24 ? s - 24 : s);
+window.efHourText = (h) => (h == null ? "全天（各路段最擠的時段）" : (h < 5 ? "翌日 " : "") + String(h).padStart(2, "0") + ":00–" + String((h + 1) % 24).padStart(2, "0") + ":00");
+window.efHH = (h) => (+h < 5 ? "翌日 " : "") + String(h).padStart(2, "0") + " 時";
+window.efTypeOf = (t) => { const d = dash.data("event_types"); return d.status === "ok" ? d.data.find((r) => r.type === t) || null : null; };
+window.efNum = (id) => { const v = +document.getElementById(id)?.value; return v > 0 ? v : null; };
+window.efScale = () => {   // expected attendance / mean reported attendance of the first event type
+  const ty = efTypeOf(efState.type), v = efNum("attInput");
+  return (ty && +ty.avg_attendance > 0 && v ? v / +ty.avg_attendance : 1) * efPrevScale();
+};
+// types where the previous show's number helped in the backtest (event_flows_improve.py, "onenum"):
+// exhibitions 19-20% -> 15-16%, Dome baseball 17.6-17.9% -> 16.8-17.1%; concerts, fireworks, lantern: no help or worse
+window.efPrevOK = new Set(["tainex_public", "tainex_trade", "dome_baseball_day", "dome_baseball_night"]);
+window.efPrevAvg = () => {  // usual extra entries at the venue stations over the whole day (timeline, this type and day)
+  const d = dash.data("timeline");
+  if (d.status !== "ok") return 0;
+  return efPick(d.data, efState.type, efState.cls).filter((r) => r.kind === "station" && +r.extra > 0).reduce((a, r) => a + +r.extra, 0);
+};
+window.efPrevScale = () => { // previous show of the same series: half-way between its size and the usual size
+  const v = efNum("prevInput"), avg = efPrevAvg();
+  if (!v || !efPrevOK.has(efState.type) || !(avg > 0)) return 1;
+  return 0.5 + 0.5 * Math.max(0.2, v / avg);
+};
+window.efShift = () => {   // whole hours to move the first type's pattern: given start - usual start
+  const ty = efTypeOf(efState.type), v = document.getElementById("startInput")?.value;
+  if (!ty || !(+ty.start_median > 0) || !v) return 0;
+  const [h, m] = v.split(":").map(Number);
+  return Math.round(h + m / 60 - +ty.start_median);
+};
+window.efDay = () => {     // which timetable: the chosen kind of day, or the type's usual one
+  if (efState.cls !== "all") return efState.cls;
+  const ty = efTypeOf(efState.type);
+  return ty && +ty.days_off > +ty.days_work ? "off" : "work";
+};
+window.efPct = () => (efNum("pctInput") || 80) / 100;
+window.efConc = () => Math.min(60, efNum("concInput") || 15);
+window.efCapOf = (line) => {
+  const d = dash.data("line_capacity");
+  const r = d.status === "ok" ? d.data.find((x) => x.line === line) : null;
+  return r ? +r.capacity : 1680;
+};
+window.efHeadway = (line, day, hour) => {
+  const d = dash.data("line_headway"), s = efSvc(hour);
+  const r = d.status === "ok" ? d.data.find((x) => x.line === line && x.day === day && s >= +x.hour_from && s <= +x.hour_to) : null;
+  return r ? +r.headway_min : 5;
+};
+window.efNormalIdx = null;
+window.efTotal = (day, hour, seg) => {   // all passengers on a normal day (the kind of day given)
+  const d = dash.data("segment_normal");
+  if (d.status !== "ok") return 0;
+  if (!efNormalIdx || efNormalIdx.src !== d.data) {
+    const m = new Map(); d.data.forEach((r) => m.set(r.cls + "|" + r.hour + "|" + r.seg, +r.total));
+    efNormalIdx = { src: d.data, m };
+  }
+  return efNormalIdx.m.get(day + "|" + hour + "|" + seg) || 0;
+};
+window.efBaseIdx = null;
+window.efBase = (hour, seg) => {         // the chosen day's forecast load on a segment (main model, day_base.csv)
+  const d = dash.data("day_base");       // segments are numbered 0..259 in the same order as segments.csv
+  if (d.status === "ok") {
+    if (!efBaseIdx || efBaseIdx.src !== d.data) {
+      const m = new Map(); d.data.forEach((r) => m.set(r.date + "|" + r.hour, r.base10));
+      efBaseIdx = { src: d.data, m, cache: new Map() };
+    }
+    const k = (window.efDayState || {}).date + "|" + hour;   // efDayState is set further down
+    if (!efBaseIdx.cache.has(k)) { const s = efBaseIdx.m.get(k); efBaseIdx.cache.set(k, s == null ? null : String(s).split(" ").map((v) => +v * 10)); }
+    const a = efBaseIdx.cache.get(k);
+    if (a) return a[seg] || 0;
+  }
+  return efTotal(efDay(), hour, seg);
+};
+window.efPlanOf = (r) => {               // spare capacity of the trains already running, then extra trains
+  const day = efDay(), cap = efCapOf(r.line) * efPct(), hw = efHeadway(r.line, day, r.hour), M = efConc();
+  const T = efBase(r.hour, +r.seg), capHr = 60 / hw * cap;
+  const need = Math.max(0, Math.ceil((r.extra + T * M / 60 - capHr * M / 60) / cap));
+  return { T, hw, capHr, need, u0: T / capHr, u1: (T + r.extra * 60 / M) / capHr };
+};
+window.efPick = (rows, t, cls) => {      // rows of one type for the chosen kind of day, else all days
+  const a = rows.filter((r) => r.type === t && r.cls === cls);
+  return a.length || cls === "all" ? a : rows.filter((r) => r.type === t && r.cls === "all");
+};
+window.efRows = (tt) => {               // tt: show this type with its plain average (appendix), else the chosen event
+  const d = dash.data("segment_hour"), T = tt || efState.type;
+  if (d.status !== "ok" || !T) return null;
+  const m = new Map();
+  const add = (t, k, sh) => efPick(d.data, t, efState.cls).forEach((r) => {
+    const s = efSvc(r.hour) + sh; if (s < 5 || s > 25) return;
+    const hour = efHourOf(s), key = hour + "|" + r.seg;
+    let o = m.get(key);
+    if (!o) { o = { seg: +r.seg, hour, from: r.from, to: r.to, line: r.line, normal: 0, extra: 0, lo: 0, hi: 0, share_up: null }; m.set(key, o); }
+    o.normal += +r.normal; o.extra += +r.extra * k; o.lo += +r.extra_lo * k; o.hi += +r.extra_hi * k;
+    if (t === T) o.share_up = +r.share_up;
+  });
+  if (tt) add(tt, 1, 0);
+  else { add(efState.type, efScale(), efShift()); if (efState.type2 && efState.type2 !== efState.type) add(efState.type2, 1, 0); }
+  let rows = [...m.values()].map((o) => ({ ...o, event: o.normal + o.extra, ratio: (o.normal + o.extra) / Math.max(o.normal, 1) }));
+  rows.forEach((r) => { r.plan = efPlanOf(r); });
+  if (efState.hour == null) {          // whole day: each directed segment at its busiest extra hour
+    const best = new Map();
+    rows.forEach((r) => { if (!best.has(r.seg) || r.extra > best.get(r.seg).extra) best.set(r.seg, r); });
+    rows = [...best.values()];
+  } else rows = rows.filter((r) => r.hour === efState.hour);
+  return rows.sort((a, b) => b.extra - a.extra);
+};
+window.efAppType = () => efState.type || "dome_concert";   // appendix tables: the chosen event, else 大巨蛋演唱會
+dash.draw("appTypeNote", (el) => {
+  const ty = efTypeOf(efAppType());
+  el.textContent = `下面三張活動表目前顯示：${ty ? ty.label : ""}${efState.type ? "（上方 ② 選的活動）" : "（在上方 ② 選活動可以切換）"}`;
+});
+window.efRedraw = (names) => names.forEach((n) => dash.draw(n));
+window.efAll = ["appTypeNote", "clsSelect", "typeNote", "summary", "plan", "map", "segBody", "timeline", "timelineLegend", "odBody", "instCount", "instBody"];
+window.efTd = (tr, v, c) => { const td = document.createElement("td"); if (c) td.className = c; td.textContent = v; tr.appendChild(td); };
+window.efPctTxt = (v) => (isFinite(v) ? Math.round(v * 100) + "%" : "—");
+
+dash.draw("typeSelect", (sel) => {
+  const d = dash.data("event_types");
+  const rows = d.status === "ok" ? d.data : [];
+  sel.replaceChildren(new Option("（無）", ""), ...rows.map((r) => new Option(`${r.label}（${r.days} 天${+r.days < efSmall ? "，樣本少" : ""}）`, r.type)));
+  sel.value = efState.type || "";
+  sel.onchange = () => { efState.type = sel.value; efRedraw(efAll); };
+});
+dash.draw("clsSelect", (sel) => {
+  const ty = efTypeOf(efState.type);
+  const n = { all: ty ? +ty.days : 0, work: ty ? +ty.days_work : 0, off: ty ? +ty.days_off : 0 };
+  sel.replaceChildren(...["all", "work", "off"].map((c) => {
+    const o = new Option(`${efCLS[c]}（${n[c]} 天）`, c); o.disabled = c !== "all" && n[c] < 3; return o;
+  }));
+  if (efState.cls !== "all" && n[efState.cls] < 3) efState.cls = "all";
+  sel.value = efState.cls;
+  sel.onchange = () => { efState.cls = sel.value; efRedraw(["typeNote", "summary", "plan", "map", "segBody", "timeline", "timelineLegend"]); };
+});
+dash.draw("type2Select", (sel) => {
+  const d = dash.data("event_types");
+  const rows = d.status === "ok" ? d.data : [];
+  sel.replaceChildren(new Option("（沒有）", ""), ...rows.map((r) => new Option(r.label, r.type)));
+  sel.value = efState.type2 || "";
+  sel.onchange = () => { efState.type2 = sel.value; efRedraw(["typeNote", "summary", "plan", "map", "segBody"]); };
+});
+dash.draw("hourLabel", (el) => { el.textContent = efHourText(efState.hour); });
+dash.draw("typeNote", (el) => {
+  const ty = efTypeOf(efState.type);
+  if (!ty) { el.textContent = "—"; return; }
+  const parts = [];
+  if (+ty.days < efSmall) parts.push(`⚠ 這類活動只有 ${ty.days} 天的資料，樣本少，數字只能參考。`);
+  if (+ty.start_median > 0) {
+    const h = Math.floor(+ty.start_median), mi = Math.round((+ty.start_median - h) * 60), sh = efShift();
+    parts.push(`過去通常 ${h}:${String(mi).padStart(2, "0")} 開始` + (sh ? `，依填入的開始時間把人潮曲線移動 ${sh > 0 ? "晚" : "早"} ${Math.abs(sh)} 小時。` : "；填入開始時間會整條曲線跟著移動。"));
+  } else parts.push("這類活動沒有開始時間資料，填了不會移動。");
+  if (+ty.avg_attendance > 0) {
+    const s = efScale();
+    parts.push(`過去平均約 ${efFmt(ty.avg_attendance)} 人入場（${ty.attendance_days} 場有資料）` + (s !== 1 ? `，多出的人放大為平均的 ${s.toFixed(2)} 倍。` : "。"));
+  } else if (efNum("attInput")) parts.push("⚠ 這類活動沒有入場人數資料，填的「預計入場人數」不會被使用，數字照過去平均。");
+  if (efPrevOK.has(efState.type)) {
+    const ps = efPrevScale();
+    parts.push(`連續場次可填前一場活動車站全天比平常多出的進站人數（這類活動平常約多 ${efFmt(efPrevAvg())} 人）` + (ps !== 1 ? `，目前放大為 ${ps.toFixed(2)} 倍（只採一半，避免前一場剛好特別多或少）。` : "。"));
+  } else parts.push("這類活動填「前一場」沒有幫助（測試過），不會調整。");
+  parts.push(`班距用「${efDay() === "off" ? "假日" : "平日"}」。`);
+  if (efState.type2 && efState.type2 !== efState.type) parts.push(`已加上同一天的「${(efTypeOf(efState.type2) || {}).label || ""}」。`);
+  el.textContent = parts.join(" ");
+});
+
+dash.draw("summary", (el) => {
+  const ty = efTypeOf(efState.type), rows = efRows();
+  if (!efState.type) { el.textContent = "沒有選活動。"; return; }
+  if (!ty || !rows) { el.textContent = "—"; return; }
+  const r0 = rows[0], n = efState.cls === "all" ? ty.days : efState.cls === "work" ? ty.days_work : ty.days_off;
+  el.textContent = r0 ? `過去 ${n} 場「${ty.label}」的平均：最擠的是 ${r0.from} → ${r0.to}（${r0.line}，${efHH(r0.hour)}），比平常多約 ${efFmt(r0.extra)} 人。`
+                      : `過去 ${n} 場「${ty.label}」：這個時段沒有明顯比平常擠的路段。`;
+});
+
+dash.draw("plan", (el) => {
+  if (!efState.type) { const li = document.createElement("li"); li.textContent = "沒有活動，不需要加開。"; el.replaceChildren(li); return; }
+  const o = window.efSimLast;
+  if (o && o.cards) {                       // the same per-hour decision as the lamps and the grid above
+    if (!o.cards.length) { const li = document.createElement("li"); li.textContent = "現有班次的容量足夠，不需要加開（依目前的班距與滿載設定）。"; el.replaceChildren(li); return; }
+    const runs = [];
+    [...new Set(o.cards.map((c) => c.line))].forEach((ln) => {
+      o.cards.filter((c) => c.line === ln).sort((a, b) => efSvc(a.hour) - efSvc(b.hour)).forEach((c) => {
+        const L = runs[runs.length - 1];
+        if (L && L.line === ln && efSvc(c.hour) === efSvc(L.cs[L.cs.length - 1].hour) + 1) L.cs.push(c); else runs.push({ line: ln, cs: [c] });
+      });
+    });
+    const hh = (h) => (h < 5 ? "翌" : "") + String(h).padStart(2, "0");
+    runs.sort((a, b) => Math.max(...b.cs.map((c) => c.need)) - Math.max(...a.cs.map((c) => c.need)));
+    el.replaceChildren(...runs.map(({ line, cs }) => {
+      const pk = cs.reduce((a, b) => (b.need > a.need ? b : a)), s = o.S[pk.worst];
+      const li = document.createElement("li"); li.style.setProperty("--c", efLineColor(line));
+      const big = document.createElement("div"); big.className = "pbig"; big.textContent = `+${pk.need} 班`;
+      const tx = document.createElement("div"); tx.className = "ptxt";
+      const l1 = document.createElement("b"); l1.textContent = `${cs.length > 1 ? hh(cs[0].hour) + "–" + hh(cs[cs.length - 1].hour) : hh(cs[0].hour)} 時｜${line}`;
+      const l2 = document.createElement("span"); l2.textContent = cs.map((c) => `${hh(c.hour)} 時 +${c.need}`).join("、");
+      const l3 = document.createElement("span"); l3.className = "muted";
+      l3.textContent = `最擠：${s.from}→${s.to}（${hh(pk.hour)} 時），現有每 ${pk.hw} 分鐘一班，擠到 ${efPctTxt(pk.u)}${pk.ev ? `；活動人潮以 ${efConc()} 分鐘內計` : "；這天本來就擠"}`;
+      tx.append(l1, l2, l3); li.append(big, tx); return li;
+    }));
+    return;
+  }
+  const rows = efRows();
+  if (!rows) { el.replaceChildren(); return; }
+  // chain adjacent segments that need trains, per line and hour
+  const groups = new Map();
+  rows.filter((r) => r.plan.need > 0).forEach((r) => {
+    const k = r.line + "|" + r.hour; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r);
+  });
+  const items = [];
+  groups.forEach((rs) => {
+    const next = new Map(rs.map((r) => [r.from, r])), tos = new Set(rs.map((r) => r.to)), used = new Set();
+    rs.filter((r) => !tos.has(r.from)).concat(rs).forEach((start) => {
+      if (used.has(start)) return;
+      const chain = []; let r = start;
+      while (r && !used.has(r)) { used.add(r); chain.push(r); r = next.get(r.to); }
+      const worst = chain.reduce((a, b) => (b.plan.need > a.plan.need ? b : a));
+      items.push({ chain, worst, need: worst.plan.need });
+    });
+  });
+  items.sort((a, b) => b.need - a.need);
+  if (!items.length) {
+    const li = document.createElement("li");
+    li.textContent = rows.length ? "現有班次的容量足夠，不需要加開（依目前的班距與滿載設定）。" : "這個時段沒有明顯比平常擠的路段。";
+    el.replaceChildren(li); return;
+  }
+  el.replaceChildren(...items.slice(0, 8).map(({ chain, worst, need }) => {
+    const li = document.createElement("li");
+    const st = [chain[0].from, ...chain.map((r) => r.to)].join(" → ");
+    li.style.setProperty("--c", efLineColor(worst.line));
+    const big = document.createElement("div"); big.className = "pbig"; big.textContent = `+${need} 班`;
+    const tx = document.createElement("div"); tx.className = "ptxt";
+    const l1 = document.createElement("b"); l1.textContent = `${efHH(worst.hour)}｜${worst.line}`;
+    const l2 = document.createElement("span"); l2.textContent = st;
+    const l3 = document.createElement("span"); l3.className = "muted"; l3.textContent = `最擠：${worst.from}→${worst.to}，現有每 ${worst.plan.hw} 分鐘一班，擠到 ${efPctTxt(worst.plan.u1)}`;
+    tx.append(l1, l2, l3); li.append(big, tx);
+    return li;
+  }));
+});
+dash.draw("capNote", (el) => {
+  const c = dash.data("line_capacity"), h = dash.data("line_headway");
+  if (c.status !== "ok" || h.status !== "ok") { el.textContent = "—"; return; }
+  const est = h.data.filter((r) => String(r.basis).startsWith("估計")).length, cal = h.data.filter((r) => +r.calibrated === 1).length;
+  el.textContent = "算法：（現有乘客 × 集中時間/60 ＋ 活動多出的人 − 現有班次在集中時間內的容量）÷ 每班車容量。每班車滿載：" +
+    c.data.map((r) => `${r.line} ${efFmt(r.capacity)}`).join("、") + ` 人。班距表逐小時展開共 ${h.data.length} 筆（6 條線 × 平日／假日 × 每個營運小時）：${est} 筆是估計值、其餘來自新聞報導；其中 ${cal} 筆比平常日實際需要的還疏，已依平常日人數校正（現有班次至少載得下平常日，見 calibrate_headway.py）。`;
+});
+
+dash.draw("timeline", (el) => {
+  const d = dash.data("timeline");
+  if (d.status !== "ok" || !efState.type) { el.textContent = "—"; return; }
+  const rows = efPick(d.data, efState.type, efState.cls), sh = efShift(), k = efScale();
+  const names = [...new Set(rows.map((r) => r.name))];
+  const ser = names.map((n) => rows.filter((r) => r.name === n).map((r) => ({ s: efSvc(r.hour) + sh, v: +r.extra * k, lo: +r.extra_lo * k, hi: +r.extra_hi * k }))
+    .filter((p) => p.s >= 5 && p.s <= 25).sort((a, b) => a.s - b.s));
+  // the busiest segment before the size and start-time settings, so a change is visible (the axis rescales)
+  const base0 = (sh || k !== 1) && names.length ? rows.filter((r) => r.name === names[0]).map((r) => ({ s: efSvc(r.hour), v: +r.extra }))
+    .sort((a, b) => a.s - b.s) : [];
+  el.replaceChildren();
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, style) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([a, v]) => e.setAttribute(a, v)); Object.assign(e.style, style || {}); return e; };
+  const W = Math.max(300, el.clientWidth || 600), H = 260, L = 52, R = 10, T = 10, B = 28;
+  const vals = ser.flat().flatMap((p) => [p.v, p.hi, p.lo]).concat(base0.map((p) => p.v));
+  const ymax = Math.max(100, ...vals), ymin = Math.min(0, ...ser.flat().map((p) => p.v));
+  const x = (s) => L + (s - 5) / 20 * (W - L - R), y = (v) => T + (ymax - v) / (ymax - ymin) * (H - T - B);
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, height: H }); el.appendChild(svg);
+  const step = Math.pow(10, Math.floor(Math.log10(ymax))) * (ymax / Math.pow(10, Math.floor(Math.log10(ymax))) > 4 ? 2 : 1);
+  for (let v = 0; v <= ymax; v += step) {
+    svg.appendChild(mk("line", { x1: L, x2: W - R, y1: y(v), y2: y(v) }, { stroke: "var(--color-border-line)", strokeWidth: 1 }));
+    const t = mk("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, { fill: "var(--color-fg-muted)", fontSize: "11px" }); t.textContent = efFmt(v); svg.appendChild(t);
+  }
+  for (let s = 5; s <= 25; s += 2) {
+    const t = mk("text", { x: x(s), y: H - 8, "text-anchor": "middle" }, { fill: "var(--color-fg-muted)", fontSize: "11px" });
+    t.textContent = s >= 24 ? "翌" + (s - 24) : String(s); svg.appendChild(t);
+  }
+  if (efState.hour != null) {
+    const s = efSvc(efState.hour);
+    svg.appendChild(mk("rect", { x: x(s - 0.5), y: T, width: x(1) - x(0), height: H - T - B }, { fill: "var(--color-fg-muted)", fillOpacity: 0.08 }));
+  }
+  // the room's clock: a band that moves with 播放一天 (efTimelineCursor)
+  const cur = mk("rect", { y: T, width: x(1) - x(0), height: H - T - B, class: "tcur" }, { fill: "#39d0ff", fillOpacity: 0.16, display: "none" });
+  const curL = mk("line", { y1: T, y2: H - B, class: "tcurl" }, { stroke: "#39d0ff", strokeWidth: 2, display: "none", filter: "drop-shadow(0 0 4px #39d0ff)" });
+  svg.append(cur, curL);
+  el._cur = { cur, curL, x };
+  if (window.efRoomNow != null) efTimelineCursor(efRoomNow);
+  const col = (i) => (dash.colors && dash.colors[i]) || ["#2f6fdb", "#d9480f", "#2b8a3e", "#ae3ec9", "#e8590c"][i % 5];
+  ser.forEach((pts, i) => {
+    if (!pts.length) return;
+    if (i === 0) svg.appendChild(mk("path", { d: "M" + pts.map((p) => `${x(p.s)},${y(p.hi)}`).join("L") + "L" + pts.slice().reverse().map((p) => `${x(p.s)},${y(p.lo)}`).join("L") + "Z" }, { fill: col(0), fillOpacity: 0.15 }));
+    svg.appendChild(mk("path", { d: "M" + pts.map((p) => `${x(p.s)},${y(p.v)}`).join("L") }, { fill: "none", stroke: col(i), strokeWidth: 2, strokeDasharray: names[i].includes("進站") ? "5 3" : "" }));
+  });
+  if (base0.length) svg.appendChild(mk("path", { d: "M" + base0.map((p) => `${x(p.s)},${y(p.v)}`).join("L") },
+    { fill: "none", stroke: "var(--color-fg-muted)", strokeWidth: 2, strokeDasharray: "2 4" }));
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; el.appendChild(tip);
+  const guide = mk("line", { x1: 0, x2: 0, y1: T, y2: H - B }, { stroke: "var(--color-fg-muted)", strokeWidth: 1, display: "none" }); svg.appendChild(guide);
+  svg.addEventListener("pointermove", (ev) => {
+    const b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) * W / b.width;
+    const s = Math.max(5, Math.min(25, Math.round(5 + (px - L) / (W - L - R) * 20)));
+    guide.setAttribute("x1", x(s)); guide.setAttribute("x2", x(s)); guide.style.display = "";
+    const lines = [efHH(efHourOf(s))].concat(names.map((n, i) => { const p = ser[i].find((q) => q.s === s); return `${n}：多 ${p ? efFmt(p.v) : "0"}`; }));
+    const b0 = base0.find((q) => q.s === s); if (base0.length) lines.push(`（調整前 ${names[0]}：多 ${b0 ? efFmt(b0.v) : "0"}）`);
+    tip.replaceChildren(...lines.map((t) => { const e = document.createElement("div"); e.textContent = t; return e; }));
+    tip.hidden = false;
+    let lx = ev.clientX - el.getBoundingClientRect().left + 12; if (lx + tip.offsetWidth > el.clientWidth) lx -= tip.offsetWidth + 24;
+    tip.style.left = Math.max(0, lx) + "px"; tip.style.top = (ev.clientY - el.getBoundingClientRect().top + 12) + "px";
+  });
+  svg.addEventListener("pointerleave", () => { tip.hidden = true; guide.style.display = "none"; });
+});
+dash.draw("timelineLegend", (el) => {
+  const d = dash.data("timeline");
+  if (d.status !== "ok" || !efState.type) { el.replaceChildren(); return; }
+  const names = [...new Set(efPick(d.data, efState.type, efState.cls).map((r) => r.name))];
+  const col = (i) => (dash.colors && dash.colors[i]) || ["#2f6fdb", "#d9480f", "#2b8a3e", "#ae3ec9", "#e8590c"][i % 5];
+  const items = names.map((n, i) => { const s = document.createElement("span"); const b = document.createElement("b"); b.style.background = col(i); s.append(b, n + (n.includes("進站") ? "（虛線）" : "")); return s; });
+  if (efShift() || efScale() !== 1) { const s = document.createElement("span"); s.textContent = `灰色點線 = ${names[0] || ""} 調整前（沒填人數、開始時間時）`; items.push(s); }
+  el.replaceChildren(...items);
+});
+
+dash.draw("map", (el) => {
+  const sg = dash.data("segments"), rows = efRows();
+  if (sg.status !== "ok" || !rows) { el.textContent = sg.status === "error" ? "路網資料沒有載入。" : "—"; return; }
+  el.replaceChildren();
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, style) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); Object.assign(e.style, style || {}); return e; };
+  const W = Math.max(300, el.clientWidth || 600), H = Math.round(W * 1.05);
+  const S = sg.data.map((r) => ({ ...r, fx: +r.fx, fy: +r.fy, tx: +r.tx, ty: +r.ty, seg: +r.seg }));
+  const xs = S.flatMap((r) => [r.fx, r.tx]), ys = S.flatMap((r) => [r.fy, r.ty]);
+  const k = Math.cos(25.05 * Math.PI / 180);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sc = Math.min((W - 20) / ((x1 - x0) * k), (H - 20) / (y1 - y0));
+  const px = (x) => 10 + (x - x0) * k * sc, py = (y) => 10 + (y1 - y) * sc;
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, height: H });
+  el.appendChild(svg);
+  S.filter((r) => r.seg < S.length / 2).forEach((r) => svg.appendChild(mk("line",
+    { x1: px(r.fx), y1: py(r.fy), x2: px(r.tx), y2: py(r.ty) },
+    { stroke: r.color, strokeOpacity: 0.35, strokeWidth: 2.5, strokeLinecap: "round" })));
+  const bySeg = new Map(S.map((r) => [r.seg, r]));
+  const mx = Math.max(1, ...rows.map((r) => r.extra));
+  const wid = (v) => 1.5 + 9.5 * Math.sqrt(Math.max(0, v) / mx);
+  const op = (q) => (q <= 1.15 ? 0.35 : q <= 2 ? 0.35 + 0.35 * (q - 1.15) / 0.85 : q <= 4 ? 0.7 + 0.3 * (q - 2) / 2 : 1);
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; el.appendChild(tip);
+  rows.slice().reverse().forEach((r) => {
+    const s = bySeg.get(r.seg); if (!s) return;
+    const ax = px(s.fx), ay = py(s.fy), bx = px(s.tx), by = py(s.ty);
+    const len = Math.hypot(bx - ax, by - ay) || 1, off = 3.5, ox = -(by - ay) / len * off, oy = (bx - ax) / len * off;
+    const ln = mk("line", { x1: ax + ox, y1: ay + oy, x2: bx + ox, y2: by + oy },
+      { stroke: "var(--cds-chart-status-critical)", strokeOpacity: op(r.ratio), strokeWidth: wid(r.extra), strokeLinecap: "round" });
+    ln.addEventListener("pointermove", (ev) => {
+      const lines = [`${r.from} → ${r.to}（${r.line}）`, `${efHH(r.hour)}：活動多出 ${efFmt(r.extra)} 人（範圍 ${efFmt(r.lo)}–${efFmt(r.hi)}）`,
+        `平常全部乘客 ${efFmt(r.plan.T)} 人/時，使用率 ${efPctTxt(r.plan.u0)} → ${efPctTxt(r.plan.u1)}，約加開 ${r.plan.need} 班`];
+      tip.replaceChildren(...lines.map((t) => { const d = document.createElement("div"); d.textContent = t; return d; }));
+      tip.hidden = false;
+      const b = el.getBoundingClientRect(); let x = ev.clientX - b.left + 12; if (x + tip.offsetWidth > b.width) x -= tip.offsetWidth + 24;
+      tip.style.left = Math.max(0, x) + "px"; tip.style.top = (ev.clientY - b.top + 12) + "px";
+    });
+    ln.addEventListener("pointerleave", () => { tip.hidden = true; });
+    svg.appendChild(ln);
+  });
+  const pts = new Map();
+  S.forEach((r) => { pts.set(r.from, [px(r.fx), py(r.fy)]); pts.set(r.to, [px(r.tx), py(r.ty)]); });
+  [...new Set(rows.slice(0, 8).flatMap((r) => [r.from, r.to]))].filter((n) => pts.has(n)).forEach((n) => {
+    const t = mk("text", { x: pts.get(n)[0] + 5, y: pts.get(n)[1] - 4 },
+      { fill: "var(--color-fg)", fontSize: "11px", paintOrder: "stroke", stroke: "var(--color-bg)", strokeWidth: 3 });
+    t.textContent = n; svg.appendChild(t);
+  });
+});
+
+dash.draw("segBody", (el) => {
+  const rows = efRows(efState.type ? null : efAppType());
+  if (!rows) { el.replaceChildren(); return; }
+  el.replaceChildren(...rows.slice(0, 60).map((r) => {
+    const tr = document.createElement("tr"); tr.dataset.key = [efAppType(), efState.cls, r.hour, r.seg].map(encodeURIComponent).join(",");
+    [[r.from, "l"], [r.to, "l"], [r.line, "l"], [efHH(r.hour)], [efFmt(r.extra)], [`${efFmt(r.lo)}–${efFmt(r.hi)}`], [efFmt(r.plan.T)],
+     [`${efPctTxt(r.plan.u0)} → ${efPctTxt(r.plan.u1)}`, r.plan.u1 > 1 ? "hot" : ""], [r.plan.need ? r.plan.need + " 班" : "不用", r.plan.need ? "hot" : ""],
+     [r.share_up == null ? "—" : Math.round(r.share_up * 100) + "%"]].forEach(([v, c]) => efTd(tr, v, c));
+    return tr;
+  }));
+});
+
+dash.draw("accBody", (el) => {
+  const d = dash.data("check");
+  if (d.status !== "ok") { el.replaceChildren(); return; }
+  const pct = (v) => (v == null || v === "" || isNaN(+v) ? "—" : (+v).toFixed(1) + "%");
+  el.replaceChildren(...d.data.map((r) => {
+    const tr = document.createElement("tr"); tr.dataset.key = encodeURIComponent(r.type);
+    const best = r.wape_both != null && r.wape_both !== "" ? r.wape_both : r.wape_daycls;
+    [[r.label + (+r.days < efSmall ? "（樣本少）" : ""), "l"], [r.days], [r.scored_days], [pct(r.wape_forecast)], [pct(best)], [pct(r.wape_normal_only)], [pct(r.range_hit)]]
+      .forEach(([v, c]) => efTd(tr, v, c));
+    return tr;
+  }));
+});
+
+window.efSegName = { normal: "一般日", event: "有大型活動", holiday: "國定假日", typhoon: "颱風停班", all: "全部" };
+window.efSegOrder = ["normal", "holiday", "typhoon", "event", "all"];
+dash.draw("segAccBody", (el) => {
+  const d = dash.data("seg_check");
+  if (d.status !== "ok") { el.replaceChildren(); return; }
+  const p1 = (v) => (+v).toFixed(1) + "%", p0 = (v) => Math.round(+v) + "%", n0 = (v) => efFmt(v);
+  el.replaceChildren(...d.data.slice().sort((a, b) => efSegOrder.indexOf(a.group) - efSegOrder.indexOf(b.group)).map((r) => {
+    const tr = document.createElement("tr"); tr.dataset.key = r.group;
+    [[efSegName[r.group] || r.group, "l"], [n0(r.days)], [p1(r.wape_model_ev)],
+     [`${p0(r.agree_model)}／${p0(r.agree_model_ev)}`], [n0(r.add_needed)],
+     [`${n0(r.miss_add_model)}／${n0(r.miss_add_model_ev)}`], [n0(r.false_add_model_ev)]].forEach(([v, c]) => efTd(tr, v, c));
+    return tr;
+  }));
+});
+
+
+dash.draw("odBody", (el) => {
+  const d = dash.data("venue_od");
+  if (d.status !== "ok") { el.replaceChildren(); return; }
+  const rows = d.data.filter((r) => r.type === efAppType()).sort((a, b) => +b.extra - +a.extra).slice(0, 80);
+  el.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement("tr"); tr.dataset.key = [r.type, r.station, r.direction, r.window, r.other].map(encodeURIComponent).join(",");
+    [[r.station, "l"], [r.direction, "l"], [r.window + " 時", "l"], [r.other, "l"], [efFmt(r.normal)], [efFmt(r.event)],
+     ["×" + (+r.ratio).toFixed(1), +r.ratio >= 2 ? "hot" : ""], [efFmt(r.extra)]].forEach(([v, c]) => efTd(tr, v, c));
+    return tr;
+  }));
+});
+
+dash.draw("instCount", (el) => {
+  const d = dash.data("instances");
+  if (d.status !== "ok") { el.textContent = "—"; return; }
+  const rows = d.data.filter((r) => r.type === efAppType());
+  el.textContent = `${(efTypeOf(efAppType()) || {}).label || ""}：共 ${rows.length} 個活動日。每一天都跟它之前 2–4 個同類型的平常日（同星期幾；平日放假則用星期日）比較，平常日不能有活動、假日或颱風。`;
+});
+dash.draw("instBody", (el) => {
+  const d = dash.data("instances");
+  if (d.status !== "ok") { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.filter((r) => r.type === efAppType()).map((r) => {
+    const tr = document.createElement("tr"); tr.dataset.key = [r.type, r.date].map(encodeURIComponent).join(",");
+    [[r.date, "l"], [r.weekday, "l"], [r.cls === "off" ? "假日" : "平日", "l"], [r.name, "w"], [r.start || "—", "l"], [efFmt(r.attendance)], [r.refs, "l"]].forEach(([v, c]) => efTd(tr, v, c));
+    return tr;
+  }));
+});
+
+dash.draw("topKinds", (el) => {
+  const d = dash.data("surge_top");
+  if (d.status !== "ok") { el.textContent = "—"; return; }
+  const c = new Map();
+  d.data.forEach((r) => c.set(r.kind, (c.get(r.kind) || 0) + 1));
+  el.textContent = "類型：" + [...c].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join("、") + "。";
+});
+dash.draw("topBody", (el) => {
+  const d = dash.data("surge_top");
+  if (d.status !== "ok") { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.map((r) => {
+    const tr = document.createElement("tr"); tr.dataset.key = encodeURIComponent(r.rank);
+    [[r.rank], [r.date, "l"], [r.weekday, "l"], [r.station, "l"], [efFmt(r.normal)], [efFmt(r.actual)], ["×" + (+r.ratio).toFixed(2)],
+     [String(r.peak_hour).padStart(2, "0") + " 時"], [r.kind, "l"], [r.cause || "—", "w"]].forEach(([v, c]) => efTd(tr, v, c));
+    return tr;
+  }));
+});
+
+// ---------- one day: forecast -> segments -> trains (model_days.csv from model_days.py, line_plan.csv from forecast_segments.py) ----------
+window.efDayState = { date: "2026-07-20" };     // 週一: the special-day lists start closed
+// representative days; the ordinary ones are days without a venue event, as close to their usual level as possible
+window.efDayChips = [
+  // one per weekday: no venue event and actual = 100 % of usual; every Saturday had a venue event, so 4/18 (a
+  // college basketball final at the Arena, actual 97 % of usual) is used
+  ["一般", [["2026-07-20", "週一"], ["2026-08-18", "週二"], ["2026-10-28", "週三"], ["2026-10-29", "週四"],
+            ["2026-01-16", "週五"], ["2026-04-18", "週六"], ["2026-03-01", "週日"]]],
+  ["節日", [["2026-02-16", "除夕"], ["2026-02-17", "春節初一"], ["2026-02-28", "228"], ["2026-04-06", "清明補假"], ["2026-05-01", "勞動節"],
+            ["2026-06-19", "端午節"], ["2026-09-25", "中秋節"], ["2026-09-28", "教師節"], ["2026-10-10", "國慶日"], ["2026-10-26", "光復節補假"]]],
+  ["颱風", [["2026-07-10", "巴威颱風"], ["2026-07-11", "巴威颱風第二天"], ["2026-10-23", "薔琵颱風"], ["2026-10-24", "薔琵颱風第二天"]]],
+  ["活動", [["2026-03-21", "大巨蛋｜TWICE"], ["2026-01-01", "大巨蛋｜蔡依林"], ["2026-02-25", "大巨蛋｜台日棒球"], ["2026-01-23", "小巨蛋｜王心凌"],
+            ["2026-07-25", "大稻埕煙火"], ["2026-01-30", "南港展覽館｜電玩展"], ["2026-10-31", "同志遊行＋白晝之夜"]]]];
+// the three kinds of special day: a button each, its days open below it
+window.efDayCats = [["颱風", "颱風停班", "#0070bd"], ["節日", "國定假日", "#008659"]];   // event days: pick the date, or add an event in ②
+window.efCases = [
+  { date: "2026-10-23", label: "颱風停班", color: "#0070bd",
+    hint: "薔琵颱風（週五）：以週日班表為準，格子是每小時可少開幾班，最少保留每 12 分鐘一班；高架段預計停駛。" },
+  { date: "2026-09-28", label: "國定假日", color: "#008659",
+    hint: "教師節（週一）：國定假日照週日（假日）班表；這天人數是平常週日的 86%，照假日班表就夠，不用加開、也不必再少開。" },
+  { date: "2026-03-21", label: "大型活動", color: "#e3002c",
+    hint: "TWICE 大巨蛋（週六）：全網人數只比平常週六多約 13%，散場人潮要靠活動分析才看得到；關掉「加上活動分析」，紅色加開格幾乎都會消失。" }];
+window.efDayType = { typhoon: "颱風停班停課", holiday: "國定假日", nye: "跨年夜", makeup: "補班日", normal: "一般日" };
+window.efUseInstance = (r) => {          // fill the planner with one event of the chosen day
+  efState.type = r.type; efState.cls = r.cls || "all"; efState.type2 = "";
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v == null ? "" : v; };
+  set("startInput", r.start ? String(r.start).padStart(5, "0") : ""); set("attInput", r.attendance ? Math.round(+r.attendance) : ""); set("prevInput", "");
+  efRedraw(["typeSelect", "type2Select", ...efAll, "hourLabel"]);
+  document.querySelector("#dayCard .simctl")?.scrollIntoView({ behavior: "smooth", block: "center" });
+};
+window.efPlanIdx = null;
+window.efPlanOfDay = (date) => {
+  const d = dash.data("line_plan");
+  if (d.status !== "ok") return null;
+  if (!efPlanIdx || efPlanIdx.src !== d.data) {
+    const m = new Map(); d.data.forEach((r) => { if (!m.has(r.date)) m.set(r.date, []); m.get(r.date).push(r); });
+    efPlanIdx = { src: d.data, m };
+  }
+  return efPlanIdx.m.get(date) || [];
+};
+window.efActText = (rows, key, concKey) => {   // consecutive hours with the same action -> "22 時 加開 3 班（活動人潮，15 分鐘內）"
+  const parts = []; let cur = null;
+  rows.forEach((r) => {
+    const a = +r[key], k = a > 0 ? "add" : a < 0 ? "light" : "keep", c = concKey ? +r[concKey] : 0;
+    if (cur && cur.k === k && (k !== "add" || (cur.n === a && cur.c === c))) { cur.to = r; return; }
+    cur = { k, n: a, c, from: r, to: r }; parts.push(cur);
+  });
+  const hh = (r) => (+r.hour < 5 ? "翌" : "") + String(r.hour).padStart(2, "0");
+  const span = (p) => hh(p.from) + (p.from === p.to ? "" : "–" + hh(p.to)) + " 時";
+  const adds = parts.filter((p) => p.k === "add"), lights = parts.filter((p) => p.k === "light");
+  const out = [];
+  if (adds.length) out.push(adds.map((p) => `${span(p)} 加開 ${p.n} 班${p.c ? "（活動人潮，15 分鐘內）" : "／時"}`).join("、"));
+  if (lights.length) {
+    const n = lights.reduce((a, p) => a + rows.indexOf(p.to) - rows.indexOf(p.from) + 1, 0);
+    const ns = lights.flatMap((p) => rows.slice(rows.indexOf(p.from), rows.indexOf(p.to) + 1).map((r) => -r[key]));
+    const rg = Math.min(...ns) === Math.max(...ns) ? `${Math.min(...ns)}` : `${Math.min(...ns)}–${Math.max(...ns)}`;
+    const rgOf = (p) => { const v = rows.slice(rows.indexOf(p.from), rows.indexOf(p.to) + 1).map((r) => -r[key]); const lo = Math.min(...v), hi = Math.max(...v); return lo === hi ? `${lo}` : `${lo}–${hi}`; };
+    out.push(n >= rows.length - 3 ? `全天可少開（每小時少 ${rg} 班）` : `少開：` + lights.map((p) => `${span(p)} 少 ${rgOf(p)} 班`).join("、"));
+  }
+  return out.length ? out.join("；") : "照平常班次";
+};
+window.efDayTemplate = `
+  <div class="daynote dnote"></div>
+  <div class="note tybanner" hidden><b>颱風模式</b>：預測 0 人的高架與平面段標為「預計停駛」。三重、中和、板橋、景美一帶的住宅區常被低估，中和新蘆線、板南線西段、松山新店線南段不要減太多。</div>
+  <div class="pids" id="roomAnchor"><span class="pids-tag"><span class="pids-t">指示</span><span class="pids-day"></span></span>
+    <div class="pids-body"><div class="pids-state"><b>—</b><small>—</small></div><p class="summary dheadline"></p></div>
+    <div class="pids-lines"></div></div>
+  <div class="room">
+    <div class="card mapcard">
+      <div class="maphead"><span class="clock">--:--</span>
+        <span class="segtog" role="group" aria-label="地圖顯示"><button type="button" data-v="pred" aria-pressed="true">依預測</button><button type="button" data-v="act" aria-pressed="false">依實際</button></span></div>
+      <div class="netmap" role="img" aria-label="各路段人數與現有班次容量的比例"></div>
+      <div class="player"><button type="button" class="play">▶ 播放一天</button><input type="range" class="hr" min="0" max="20" step="1" aria-label="時段"></div>
+      <div class="maplegend"><span class="ramp"></span><span>現有班次<b>很空</b></span><span style="margin-left:auto">載不下 → <b>要加開</b></span></div>
+      <p class="muted mapnote"></p>
+    </div>
+    <div class="lamps"></div>
+  </div>
+  <details class="netfold" open><summary>全網人數：前一晚預測、實際、平常（藍色光帶跟著播放走）</summary>
+    <div class="kpis">
+      <div class="card kpi"><div class="lab"><span class="kH">–</span>　前一晚的預測</div><div class="val" style="color:var(--cds-chart-status-critical)"><span class="kPredH">–</span><small>人</small></div><div class="muted">全天 <span class="kPred">–</span> 萬人次</div></div>
+      <div class="card kpi"><div class="lab"><span class="kH">–</span>　實際</div><div class="val"><span class="kActH">–</span><small>人</small></div><div class="muted"><span class="kErrH">–</span>；全天 <span class="kAct">–</span> 萬（<span class="kErr">–</span>）</div></div>
+      <div class="card kpi"><div class="lab"><span class="kH">–</span>　平常</div><div class="val" style="color:var(--color-fg-muted)"><span class="kBaseH">–</span><small>人</small></div><div class="muted">全天 <span class="kBase">–</span> 萬；前 4 個同類日子的中位數</div></div>
+    </div>
+    <div class="chart dchart" role="img" aria-label="每小時全網進站：實際、前一晚的預測、平常"></div>
+    <div class="legend"><span><i style="border-top-color:var(--color-fg)"></i>實際</span><span><i></i>前一晚的預測</span><span><i style="border-top:2px dashed var(--color-fg-muted)"></i>平常</span></div>
+    <p class="summary dtake" style="margin-top:var(--cds-gap-sm)">–</p>
+  </details>
+  <div class="ghead"><h3>整天一覽：各線、各時段該怎麼排</h3>
+    <label class="switch evsw" hidden><input type="checkbox" class="evon" checked><span></span>加上活動分析</label></div>
+  <div class="lgridwrap"><div class="lgrid"></div></div>
+  <div class="glegend"><span><b class="c add"></b>加開</span><span><b class="c keep"></b>照平常</span><span><b class="c light"></b>少開幾班</span><span><b class="c stop"></b>預計停駛（颱風）</span><span><b class="c keep miss"></b>跟實際答案不同</span><span class="muted">點格子跳到那個小時</span></div>
+  <p class="muted dplannote"></p>
+
+  <div class="duse"></div>`;
+window.efDayBlock = (root, date, opts) => {
+  const md = dash.data("model_days");
+  if (md.status !== "ok") { root.textContent = "沒有預測資料（model_days.csv）。"; return; }
+  const sim = !!(opts && opts.sim);
+  const D = sim ? null : md.data.find((r) => r.date === date);
+  if (!sim && !D) { root.textContent = "這天沒有資料。"; return; }
+  if (!root.dataset.ready) {
+    root.innerHTML = efDayTemplate; root.dataset.ready = "1";
+    root.querySelector(".netfold").addEventListener("toggle", () => efDayBlock(root, root.dataset.date, opts));
+  }
+  const q = (s) => root.querySelector(s);
+  const w = (v) => (+v / 1e4).toFixed(1);
+  const txt = (t, cls) => { const s = document.createElement("span"); if (cls) s.className = cls; s.textContent = t; return s; };
+  q(".netfold").hidden = sim;
+  if (sim) q(".dnote").replaceChildren(...opts.note.map((x, i) => { const s = txt(x, i === 0 ? "daytag" : ""); return s; }));
+  else {
+  const note = [];
+  const tag = document.createElement("span"); tag.className = "daytag"; tag.textContent = D.label || efDayType[D.day_type] || D.day_type; note.push(tag);
+  note.push(txt(`${D.date}（${D.dow}）`));
+  if (D.custom) note.push(txt(D.custom));
+  note.push(txt(`預報雨量 ${D.rain == null || D.rain === "" ? "–" : D.rain + " mm"}`, "muted"));
+  if (D.events) String(D.events).split("｜").forEach((e) => { const s = txt(""), b = document.createElement("b"); const [v, ...n] = e.split("："); b.textContent = v; s.append(b, " " + n.join("：")); note.push(s); });
+  q(".dnote").replaceChildren(...note);
+  q(".kPred").textContent = w(D.pred); q(".kAct").textContent = w(D.act); q(".kBase").textContent = w(D.base);
+  const err = (+D.pred / +D.act - 1) * 100;
+  q(".kErr").textContent = `預測${err >= 0 ? "多" : "少"} ${Math.abs(err).toFixed(1)}%`;
+  q(".dtake").textContent = `這天實際是平常的 ${Math.round(+D.act / +D.base * 100)}%；${D.day_type === "typhoon" ? "颱風模型" : "預測模型"}前一晚預測 ${w(D.pred)} 萬，跟實際差 ${Math.abs(err).toFixed(0)}%。`;
+
+  // hourly chart (native SVG, service order 05 .. 23, 00, 01)
+  const el = q(".dchart"); el.replaceChildren();
+  const arr = (s) => String(s || "").split(" ").map((v) => (v === "" ? null : +v));
+  const ser = [[arr(D.h_act), "var(--color-fg)", "", 2.5, "實際"], [arr(D.h_pred), "var(--cds-chart-status-critical)", "", 2, "預測"],
+               [arr(D.h_base), "var(--color-fg-muted)", "6 4", 1.5, "平常"]];
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, style) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([a, v]) => e.setAttribute(a, v)); Object.assign(e.style, style || {}); return e; };
+  const W = Math.max(300, el.clientWidth || 600), H = 240, L = 52, R = 10, T = 10, B = 28, N = 21;
+  const ymax = Math.max(1e4, ...ser.flatMap((s) => s[0].filter((v) => v != null)));
+  const step = ymax > 2e5 ? 1e5 : ymax > 1e5 ? 5e4 : ymax > 4e4 ? 2e4 : 1e4;
+  const top = Math.ceil(ymax / step) * step;
+  const x = (i) => L + i / (N - 1) * (W - L - R), y = (v) => T + (top - v) / top * (H - T - B);
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, height: H }); el.appendChild(svg);
+  for (let v = 0; v <= top; v += step) {
+    svg.appendChild(mk("line", { x1: L, x2: W - R, y1: y(v), y2: y(v) }, { stroke: "var(--color-border-line)", strokeWidth: 1 }));
+    const t = mk("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, { fill: "var(--color-fg-muted)", fontSize: "11px" }); t.textContent = v ? v / 1e4 + "萬" : "0"; svg.appendChild(t);
+  }
+  const hh = (i) => String((i + 5) % 24).padStart(2, "0");
+  for (let i = 0; i < N; i += (W < 500 ? 4 : 2)) {
+    const t = mk("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, { fill: "var(--color-fg-muted)", fontSize: "11px" }); t.textContent = hh(i); svg.appendChild(t);
+  }
+  ser.slice().reverse().forEach(([a, c, da, sw]) => {
+    const pts = a.map((v, i) => (v == null ? null : `${x(i)},${y(v)}`)).filter(Boolean);
+    if (pts.length) svg.appendChild(mk("path", { d: "M" + pts.join("L") }, { fill: "none", stroke: c, strokeWidth: sw, strokeDasharray: da, strokeLinejoin: "round" }));
+  });
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; el.appendChild(tip);
+  const guide = mk("line", { x1: 0, x2: 0, y1: T, y2: H - B }, { stroke: "var(--color-fg-muted)", strokeWidth: 1, display: "none" }); svg.appendChild(guide);
+  svg.addEventListener("pointermove", (ev) => {
+    const b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) * W / b.width;
+    const i = Math.max(0, Math.min(N - 1, Math.round((px - L) / (W - L - R) * (N - 1))));
+    guide.setAttribute("x1", x(i)); guide.setAttribute("x2", x(i)); guide.style.display = "";
+    const lines = [(i >= 19 ? "翌日 " : "") + hh(i) + " 時"].concat(ser.map(([a, , , , n]) => `${n}：${efFmt(a[i])}`));
+    tip.replaceChildren(...lines.map((t) => { const e = document.createElement("div"); e.textContent = t; return e; }));
+    tip.hidden = false;
+    let lx = ev.clientX - el.getBoundingClientRect().left + 12; if (lx + tip.offsetWidth > el.clientWidth) lx -= tip.offsetWidth + 24;
+    tip.style.left = Math.max(0, lx) + "px"; tip.style.top = (ev.clientY - el.getBoundingClientRect().top + 12) + "px";
+  });
+  svg.addEventListener("pointerleave", () => { tip.hidden = true; guide.style.display = "none"; });
+  const cur = mk("rect", { y: T, width: x(1) - x(0), height: H - T - B }, { fill: "#39d0ff", fillOpacity: 0.16, display: "none" });
+  const curL = mk("line", { y1: T, y2: H - B }, { stroke: "#39d0ff", strokeWidth: 2, display: "none", filter: "drop-shadow(0 0 4px #39d0ff)" });
+  svg.insertBefore(cur, svg.firstChild); svg.append(curL);
+  el._cur = { cur, curL, x };
+  if (root._room && root._room.hour != null) efDayCursor(root, root._room.hour);
+
+  }
+  // trains per line: a colour grid, one row per line, one cell per hour
+  const rows = sim ? opts.rows : (efPlanOfDay(date) || []);
+  const hasEv = rows.some((r) => +r.ev_pred > 0 || +r.ev_act > 0);
+  const sw = q(".evsw"), on = q(".evon");
+  sw.hidden = sim || !hasEv;
+  if (!sw.dataset.wired) { sw.dataset.wired = "1"; on.addEventListener("change", () => efDayBlock(root, root.dataset.date, opts)); }
+  root.dataset.date = date;
+  const key = hasEv && !on.checked ? "act_model_only" : "act_pred", ckey = key === "act_pred" ? "conc_pred" : null;
+  const lines = [...new Set(rows.map((r) => r.line))];
+  const grid = q(".lgrid"); grid.replaceChildren();
+  const hdr = document.createElement("div"); hdr.className = "grow ghdr";
+  hdr.appendChild(Object.assign(document.createElement("span"), { className: "gname" }));
+  efOrder.forEach((h, i) => { const c = document.createElement("span"); c.className = "gh"; c.textContent = i % 2 === 0 ? (h < 5 ? "翌" : "") + String(h).padStart(2, "0") : ""; hdr.appendChild(c); });
+  grid.appendChild(hdr);
+  const gtip = q(".gtip") || (() => { const x = document.createElement("div"); x.className = "tip gtip"; x.hidden = true; q(".lgridwrap").appendChild(x); return x; })();
+  const actTxt = (a, c) => (+a > 0 ? `加開 ${a} 班${c ? "（活動人潮，15 分鐘內）" : ""}` : +a < 0 ? `少開 ${-a} 班` : "照平常");
+  let same = 0, n = 0, addA = 0, addP = 0;
+  const headline = [];
+  lines.forEach((ln) => {
+    const rs = rows.filter((r) => r.line === ln).sort((a, b) => efSvc(a.hour) - efSvc(b.hour));
+    const row = document.createElement("div"); row.className = "grow";
+    const nm = document.createElement("span"); nm.className = "gname"; nm.append(efBadge(ln), " " + ln.replace("線", "")); row.appendChild(nm);
+    rs.forEach((r) => {
+      const P = +r[key], A = +r.act_act;
+      n++; if (Math.sign(P) === Math.sign(A)) same++; if (A > 0) { addA++; if (P > 0) addP++; }
+      const c = document.createElement("span");
+      const spc = efStopTxt(r.stop_pred, r.stop_frac_pred, P), sac = efStopTxt(r.stop_act, r.stop_frac_act, A);
+      c.className = "gc " + (spc ? "stop" : P > 0 ? "add" : P < 0 ? "light" : "keep") + (Math.sign(P) !== Math.sign(A) || !!spc !== !!sac ? " miss" : "");
+      if (spc) c.textContent = "停"; else if (P > 0) c.textContent = "+" + P; else if (P < 0) c.textContent = "−" + (-P);
+      c.addEventListener("pointerenter", (ev) => {
+        const lines_ = [`${ln}　${efHH(r.hour)}`, `依預測：${spc ? spc.big + "（" + spc.list + "），" + spc.rest : actTxt(P, ckey && +r[ckey])}`,
+          `依實際人數：${sac ? sac.big.replace("預計", "") + "（" + sac.list + "），" + sac.rest : actTxt(A, +r.conc_act)}`,
+          `最擠一段：預測 ${efFmt(r.load_pred)}／實際 ${efFmt(r.load_act)}／平常 ${efFmt(r.load_usual)} 人/時`];
+        gtip.replaceChildren(...lines_.map((x) => { const d = document.createElement("div"); d.textContent = x; return d; }));
+        gtip.hidden = false;
+        const wb = q(".lgridwrap").getBoundingClientRect(), cb = c.getBoundingClientRect();
+        let lx = cb.left - wb.left + q(".lgridwrap").scrollLeft + 18; if (lx + gtip.offsetWidth > wb.width + q(".lgridwrap").scrollLeft) lx -= gtip.offsetWidth + 30;
+        gtip.style.left = Math.max(0, lx) + "px"; gtip.style.top = (cb.top - wb.top + 26) + "px";
+      });
+      c.addEventListener("pointerleave", () => { gtip.hidden = true; });
+      c.dataset.h = r.hour; c.addEventListener("click", () => efRoomHour(root, +r.hour, true));
+      row.appendChild(c);
+    });
+    grid.appendChild(row);
+    const adds = rs.filter((r) => +r[key] > 0), lights = rs.filter((r) => +r[key] < 0);
+    if (adds.length) {                     // consecutive hours -> "14–17、21–23 時"
+      const sv = adds.map((r) => efSvc(r.hour)), spans = [];
+      sv.forEach((s) => { const L = spans[spans.length - 1]; if (L && s === L[1] + 1) L[1] = s; else spans.push([s, s]); });
+      const hh = (s) => (s >= 24 ? "翌" : "") + String(s % 24).padStart(2, "0");
+      headline.push(`${ln} ${spans.map(([a, b]) => a === b ? hh(a) : hh(a) + "–" + hh(b)).join("、")} 時要加開`);
+    }
+    else if (lights.length >= rs.length - 3) headline.push(`${ln}全天可少開`);
+  });
+  const allLight = headline.length === lines.length && headline.every((h) => h.endsWith("全天可少開"));
+  const stopLines = lines.map((ln) => {
+    const hs = rows.filter((r) => r.line === ln && r.stop_pred).map((r) => efSvc(r.hour)).sort((a, b) => a - b);
+    if (!hs.length) return null;
+    const sp = []; hs.forEach((s) => { const L = sp[sp.length - 1]; if (L && s === L[1] + 1) L[1] = s; else sp.push([s, s]); });
+    const hh = (s) => (s >= 24 ? "翌" : "") + String(s % 24).padStart(2, "0");
+    return `${ln} ${sp.map(([a, b]) => a === b ? hh(a) : hh(a) + "–" + hh(b)).join("、")} 時`;
+  }).filter(Boolean);
+  q(".dheadline").textContent = !n ? "這天沒有班次資料。"
+    : allLight ? `依前一晚的預測：6 條線全天都可以少開，每小時少開 ${Math.min(...rows.filter((r) => +r[key] < 0).map((r) => -r[key]))}–${Math.max(...rows.filter((r) => +r[key] < 0).map((r) => -r[key]))} 班（各線各時段見下方格子）。`
+    : headline.filter((h) => h.includes("加開")).length ? "依前一晚的預測：" + headline.filter((h) => h.includes("加開")).join("；") + "。"
+    : rows.some((r) => +r[key] < 0) ? "依前一晚的預測：部分時段可以少開（藍色格子裡是少開幾班），其餘照平常。" : "依前一晚的預測：照平常班次即可。";
+  if (n && stopLines.length) q(".dheadline").textContent = `依前一晚的預測：高架或平面段預計停駛——${stopLines.join("、")}；其餘路段${allLight || rows.some((r) => +r[key] < 0) ? "可以少開，最少保留每 12 分鐘一班" : "照平常"}。`;
+  let msg = n ? `依預測的建議跟依實際人數的答案，${n} 格裡有 ${same} 格相同（${Math.round(same / n * 100)}%）。` : "";
+  if (n && addA) msg += `實際需要加開 ${addA} 格，這裡抓到 ${addP} 格。`;
+  if (hasEv) msg += on.checked ? "關掉「加上活動分析」可以看只用預測模型的結果。" : "現在只用預測模型；打開開關看活動分析補了多少。";
+  msg += "「依實際人數的答案」是同一套規則套在真實人數上，不是北捷當天真正的調度。";
+  q(".dplannote").textContent = msg;
+  q(".tybanner").hidden = sim || D.day_type !== "typhoon";
+  {                                         // the board: overall state block + one chip per line for the whole day
+    const anyAdd = rows.some((r) => +r[key] > 0), anyStop = rows.some((r) => r.stop_pred), anyCut = rows.some((r) => +r[key] < 0);
+    const [lab, en, cls] = anyAdd ? ["加開", "ADD TRAINS", "add"] : anyStop ? ["停駛", "SUSPENDED", "stop"] : anyCut ? ["少開", "FEWER TRAINS", "light"] : ["照常", "NORMAL", "keep"];
+    const box = q(".pids-state"); box.className = "pids-state " + cls; box.querySelector("b").textContent = lab; box.querySelector("small").textContent = en;
+    q(".pids-day").textContent = sim ? "試算" : `${D.date}（${D.dow}）${D.label ? "　" + D.label : ""}`;
+    q(".pids-lines").replaceChildren(...lines.map((ln) => {
+      const rs = rows.filter((r) => r.line === ln), add = rs.filter((r) => +r[key] > 0), cut = rs.filter((r) => +r[key] < 0), st = rs.filter((r) => r.stop_pred);
+      const chip = document.createElement("span"); chip.className = "pchip " + (add.length ? "add" : st.length ? "stop" : cut.length ? "light" : "keep");
+      const s = document.createElement("em");
+      const cutOnly = cut.filter((r) => !r.stop_pred).length;
+      s.textContent = [add.length ? `加開 ${add.length}` : "", st.length ? `停駛 ${st.length}` : "", cutOnly ? `少開 ${cutOnly}` : ""].filter(Boolean).join("／") + (add.length || st.length || cutOnly ? " 小時" : "照常");
+      chip.append(efBadge(ln), s); return chip;
+    }));
+  }
+  if (sim) {
+    q(".dheadline").textContent = q(".dheadline").textContent.replace("依前一晚的預測", "加上活動後");
+    q(".dplannote").textContent = "試算 = 這天前一晚的預測，加上過去同類活動多出的人；活動人潮以集中 15 分鐘計。沒有「實際答案」可以對照。";
+  }
+  efRoom(root, date, rows, key, ckey, sim ? opts : null);
+
+  const use = q(".duse");
+  if (sim || !opts || !opts.use) { use.replaceChildren(); return; }
+  const inst = dash.data("instances");
+  const ir = inst.status === "ok" ? inst.data.filter((r) => r.date === D.date) : [];
+  if (!ir.length) { use.replaceChildren(); return; }
+  use.replaceChildren(txt("把這天登記的活動填進「② 這天加上活動」：", "muted"), document.createElement("br"), ...ir.map((r) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "usebtn";
+    b.textContent = `${(efTypeOf(r.type) || {}).label || r.type}：${String(r.name).slice(0, 28)}${String(r.name).length > 28 ? "…" : ""}${r.start ? "（" + r.start + "）" : ""} →`;
+    b.addEventListener("click", () => efUseInstance(r)); return b;
+  }));
+};
+
+// ---------- dispatch room: live network map + line status lamps for one hour ----------
+window.efSegIdx = null;
+window.efDaySegs = (date) => {                // {hour: {pred, act, usual}} of 260 directed segments, or null
+  const d = dash.data("day_segments");
+  if (d.status !== "ok") return null;
+  if (!efSegIdx || efSegIdx.src !== d.data) {
+    const m = new Map();
+    d.data.forEach((r) => { if (!m.has(r.date)) m.set(r.date, new Map()); m.get(r.date).set(+r.hour, r); });
+    efSegIdx = { src: d.data, m, cache: new Map() };
+  }
+  const day = efSegIdx.m.get(date);
+  if (!day) return null;
+  const out = {}, nums = (s) => String(s || "").split(" ").map(Number);
+  day.forEach((r, h) => { out[h] = { pred: nums(r.pred), act: nums(r.act), usual: nums(r.usual), pp: nums(r.pred_peak), ap: nums(r.act_peak),
+    sp: new Set(String(r.stop_pred || "").split(" ").filter(Boolean).map(Number)), sa: new Set(String(r.stop_act || "").split(" ").filter(Boolean).map(Number)) }; });
+  return out;
+};
+window.efStopTxt = (names, frac, a) => {     // typhoon day-off: suspended stretch + what the rest of the line needs
+  const n = String(names || "").split("、").filter(Boolean);
+  if (!n.length) return null;
+  const rest = +a > 0 ? `其餘加開 ${a} 班` : +a < 0 ? `其餘少開 ${-a} 班` : "其餘照平常";
+  return { big: +frac >= 0.75 ? "大部分路段預計停駛" : "部分路段預計停駛", list: `${n.slice(0, 2).join("、")} 等 ${n.length} 站`, rest };
+};
+window.efUtilColor = (u) => {                // blue (empty) -> grey -> amber -> red (cannot carry)
+  const stops = [[0, [47, 128, 209]], [0.45, [150, 160, 170]], [0.8, [248, 182, 28]], [1.0, [227, 0, 44]], [1.6, [150, 0, 30]]];
+  const x = Math.max(0, Math.min(1.6, u));
+  for (let i = 1; i < stops.length; i++) if (x <= stops[i][0]) {
+    const [a, ca] = stops[i - 1], [b, cb] = stops[i], f = (x - a) / (b - a);
+    return `rgb(${ca.map((v, k) => Math.round(v + (cb[k] - v) * f)).join(",")})`;
+  }
+  return "rgb(150,0,30)";
+};
+window.efRoom = (root, date, rows, key, ckey, simOpts) => {
+  const q = (s) => root.querySelector(s);
+  const st = root._room || (root._room = { view: "pred", hour: null, timer: null });
+  st.date = date; st.rows = rows; st.key = key; st.ckey = ckey; st.sim = !!simOpts; st.segs = simOpts ? simOpts.segs : efDaySegs(date);
+  q(".segtog").hidden = st.sim; if (st.sim) st.view = "pred";
+  if (!root.dataset.roomWired) {
+    root.dataset.roomWired = "1";
+    q(".segtog").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      st.view = b.dataset.v; q(".segtog").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      efRoomHour(root, st.hour);
+    });
+    q(".hr").addEventListener("input", (e) => { efRoomStop(root); efRoomHour(root, efOrder[+e.target.value]); });
+    q(".play").addEventListener("click", () => {
+      if (st.timer) { efRoomStop(root); return; }
+      let i = efOrder.indexOf(st.hour); if (i < 0 || i >= efOrder.length - 1) i = -1;
+      q(".play").textContent = "❚❚ 暫停";
+      st.timer = setInterval(() => { i++; if (i >= efOrder.length) { efRoomStop(root); return; } efRoomHour(root, efOrder[i]); }, 550);
+    });
+  }
+  efRoomStop(root);
+  efNetMapBuild(root);
+
+  // always start at the beginning of the service day (05), so 播放一天 runs the whole day
+  efRoomHour(root, efOrder[0]);
+};
+window.efDayCursor = (root, hour) => {        // hourly network chart + live counts follow the room's clock
+  const el = root.querySelector(".dchart"), c = el && el._cur, i = efOrder.indexOf(hour);
+  if (c && i >= 0) {
+    const w = c.x(1) - c.x(0);
+    c.cur.setAttribute("x", c.x(i) - w / 2); c.curL.setAttribute("x1", c.x(i)); c.curL.setAttribute("x2", c.x(i));
+    c.cur.style.display = c.curL.style.display = "";
+  }
+  const st = root._room, md = dash.data("model_days");
+  const D = md.status === "ok" ? md.data.find((r) => r.date === st.date) : null;
+  const at = (s) => { const v = String(s || "").split(" ")[i]; return v === "" || v == null ? null : +v; };
+  if (!D || i < 0) return;
+  const p = at(D.h_pred), a = at(D.h_act), u = at(D.h_base);
+  if (!st.sim) {                             // the three cards: this hour, the whole day underneath
+    const set = (s, v) => root.querySelectorAll(s).forEach((e) => { e.textContent = v; });
+    set(".kH", (hour < 5 ? "翌日 " : "") + String(hour).padStart(2, "0") + " 時");
+    set(".kPredH", p == null ? "–" : efFmt(p)); set(".kActH", a == null ? "–" : efFmt(a)); set(".kBaseH", u == null ? "–" : efFmt(u));
+    set(".kErrH", p != null && a > 0 ? `這小時預測比實際${p >= a ? "多" : "少"} ${Math.abs((p / a - 1) * 100).toFixed(1)}%` : "這小時沒有資料");
+  }
+};
+window.efRoomNow = null;
+window.efTimelineCursor = (hour) => {       // move the band on 「什麼時候開始變擠？」 to the room's hour
+  efRoomNow = hour;
+  const el = document.querySelector('#timelineCard [data-draw="timeline"]'), c = el && el._cur;
+  if (!c) return;
+  const s = efSvc(hour), x = c.x, w = x(1) - x(0);
+  c.cur.setAttribute("x", x(s) - w / 2); c.curL.setAttribute("x1", x(s)); c.curL.setAttribute("x2", x(s));
+  c.cur.style.display = c.curL.style.display = s >= 5 && s <= 25 ? "" : "none";
+};
+window.efRoomStop = (root) => {
+  const st = root._room; if (st && st.timer) { clearInterval(st.timer); st.timer = null; }
+  const b = root.querySelector(".play"); if (b) b.textContent = "▶ 播放一天";
+};
+window.efNetMapBuild = (root) => {
+  const el = root.querySelector(".netmap"), sg = dash.data("segments");
+  if (sg.status !== "ok") { el.textContent = "沒有路網資料。"; return; }
+  const W = Math.max(300, el.clientWidth || 560), H = Math.round(W * 0.92);
+  if (root._map && root._map.W === W) return;
+  el.replaceChildren();
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, style) => { const x = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([a, v]) => x.setAttribute(a, v)); Object.assign(x.style, style || {}); return x; };
+  const S = sg.data.map((r) => ({ ...r, fx: +r.fx, fy: +r.fy, tx: +r.tx, ty: +r.ty, seg: +r.seg }));
+  const xs = S.flatMap((r) => [r.fx, r.tx]), ys = S.flatMap((r) => [r.fy, r.ty]), k = Math.cos(25.05 * Math.PI / 180);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sc = Math.min((W - 24) / ((x1 - x0) * k), (H - 24) / (y1 - y0));
+  const px = (x) => 12 + (x - x0) * k * sc, py = (y) => 12 + (y1 - y) * sc;
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, height: H }); el.appendChild(svg);
+  S.filter((r) => r.seg < S.length / 2).forEach((r) => svg.appendChild(mk("line", { x1: px(r.fx), y1: py(r.fy), x2: px(r.tx), y2: py(r.ty) },
+    { stroke: "#3a5068", strokeOpacity: 0.35, strokeWidth: 8, strokeLinecap: "round" })));
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; el.appendChild(tip);
+  const paths = S.map((r) => {
+    const ax = px(r.fx), ay = py(r.fy), bx = px(r.tx), by = py(r.ty), len = Math.hypot(bx - ax, by - ay) || 1, off = 3;
+    const ox = -(by - ay) / len * off, oy = (bx - ax) / len * off;
+    const halo = mk("line", { x1: ax + ox, y1: ay + oy, x2: bx + ox, y2: by + oy, class: "halo" }, { strokeLinecap: "round" });
+    const heat = mk("line", { x1: ax + ox, y1: ay + oy, x2: bx + ox, y2: by + oy, class: "heat" }, { strokeLinecap: "round" });
+    svg.appendChild(halo); svg.appendChild(heat); heat._halo = halo;
+    const ln = mk("line", { x1: ax + ox, y1: ay + oy, x2: bx + ox, y2: by + oy, class: "flow" }, { strokeLinecap: "round", stroke: "#fff", strokeWidth: 1.6 });
+    ln._heat = heat;
+    heat.addEventListener("pointermove", (ev) => {
+      const st = root._room, h = st.hour, v = ln._v || {};
+      const lines = [`${r.from} → ${r.to}（${r.line}）　${efHH(h)}${v.stop ? "　預計停駛（兩端車站預測 0 人）" : ""}`,
+        st.sim ? `這天預測 ${efFmt(v.base)} ＋ 活動多 ${efFmt(v.pred - v.base)} ＝ ${efFmt(v.pred)} 人/時` : `依預測 ${efFmt(v.pred)}／實際 ${efFmt(v.act)}／平常 ${efFmt(v.usual)} 人/時`,
+        (v.peak > 0 ? `活動人潮集中在 15 分鐘內，尖峰換算每小時多 ${efFmt(v.peak)} 人` : ""),
+        `現有班次載得下 ${efFmt(v.cap)} 人/時 → ${st.view === "act" ? "實際" : "預測"}用掉 ${efPctTxt(v.u)}`].filter(Boolean);
+      tip.replaceChildren(...lines.map((x) => { const d = document.createElement("div"); d.textContent = x; return d; }));
+      tip.hidden = false;
+      const b = el.getBoundingClientRect(); let lx = ev.clientX - b.left + 12; if (lx + tip.offsetWidth > b.width) lx -= tip.offsetWidth + 24;
+      tip.style.left = Math.max(0, lx) + "px"; tip.style.top = (ev.clientY - b.top + 12) + "px";
+    });
+    heat.addEventListener("pointerleave", () => { tip.hidden = true; });
+    svg.appendChild(ln); return ln;
+  });
+  // station dots, transit-map style: interchanges get a bigger ring
+  const deg = new Map(); S.forEach((r) => { [r.from, r.to].forEach((n) => { if (!deg.has(n)) deg.set(n, new Set()); deg.get(n).add(r.line); }); });
+  const dots = mk("g", {}, { pointerEvents: "none" });
+  deg.forEach((ls, n) => {
+    const [cx, cy] = (S.find((r) => r.from === n) ? [px(S.find((r) => r.from === n).fx), py(S.find((r) => r.from === n).fy)] : [px(S.find((r) => r.to === n).tx), py(S.find((r) => r.to === n).ty)]);
+    dots.appendChild(mk("circle", { cx, cy, r: ls.size > 1 ? 4.2 : 2.4 }, { fill: "#070b10", stroke: ls.size > 1 ? "#e8f2fb" : "#9fb4c8", strokeWidth: ls.size > 1 ? 1.8 : 1.2 }));
+  });
+  root._dots = dots;
+  // a few station names for orientation
+  const pts = new Map(); S.forEach((r) => { pts.set(r.from, [px(r.fx), py(r.fy)]); pts.set(r.to, [px(r.tx), py(r.ty)]); });
+  ["台北車站", "國父紀念館", "市政府", "南港展覽館", "西門", "淡水", "動物園", "板橋", "忠孝復興", "台北小巨蛋", "新店", "蘆洲"].filter((n) => pts.has(n)).forEach((n) => {
+    const t = mk("text", { x: pts.get(n)[0] + 6, y: pts.get(n)[1] - 5 }, { fill: "#9fb4c8", fontSize: "11px", paintOrder: "stroke", stroke: "#070b10", strokeWidth: 3, pointerEvents: "none" });
+    t.textContent = n; svg.appendChild(t);
+  });
+  svg.appendChild(dots);
+  root._map = { W, paths, S };
+};
+window.efRoomHour = (root, hour, scroll) => {
+  const st = root._room, q = (s) => root.querySelector(s);
+  if (!st) return;
+  st.hour = hour;
+  q(".clock").textContent = (hour < 5 ? "翌日 " : "") + String(hour).padStart(2, "0") + ":00";
+  q(".hr").value = efOrder.indexOf(hour);
+  efTimelineCursor(hour);
+  efDayCursor(root, hour);
+  root.querySelectorAll(".gc").forEach((c) => c.classList.toggle("now", +c.dataset.h === hour));
+  // capacity per line for this hour, from the day's plan
+  const capOf = new Map();
+  st.rows.filter((r) => +r.hour === hour).forEach((r) => capOf.set(r.line, +r.sched * +r.cap * 0.8));
+  const m = root._map, segs = st.segs && st.segs[hour];
+  q(".mapnote").textContent = segs ? "線條越粗 = 人越多；流動的點 = 行進方向。滑鼠移到路段上看人數。"
+    : "這一天沒有逐路段的資料（路網動畫只提供上面列出的日子），右邊的各線狀態仍可參考。";
+  if (m) m.paths.forEach((ln, i) => {
+    const r = m.S[i], v = segs ? { pred: segs.pred[i], act: segs.act[i], usual: segs.usual[i], pp: segs.pp[i] || 0, ap: segs.ap[i] || 0, base: segs.base ? segs.base[i] : null } : {};
+    const load = segs ? (st.view === "act" ? v.act : v.pred) : 0, cap = capOf.get(r.line) || 1;
+    // an event's extra crowd arrives within 15 minutes: judge the segment by that peak rate (same rule as the lamps)
+    v.peak = segs ? (st.view === "act" ? v.ap : v.pp) : 0;
+    v.cap = cap; v.u = (load + v.peak) / cap; v.load = load; v.on = !!segs;
+    v.stop = !!(segs && (st.view === "act" ? segs.sa : segs.sp) && (st.view === "act" ? segs.sa : segs.sp).has(i)); ln._v = v;
+    ln._heat.classList.toggle("stopseg", v.stop);
+    if (v.stop) { ln._heat.style.strokeOpacity = 0.9; ln._heat._halo.style.strokeOpacity = 0; ln.style.strokeOpacity = 0; return; }
+    const hz = ln._heat;
+    const hl = hz._halo;
+    if (!segs) { ln.style.strokeOpacity = 0; hz.style.strokeOpacity = 0; hl.style.strokeOpacity = 0; return; }
+    hz.style.stroke = efUtilColor(v.u); hl.style.stroke = efUtilColor(v.u);
+    if (v.u > 0.8) { hz.parentNode.appendChild(hl); hz.parentNode.appendChild(hz); hz.parentNode.appendChild(ln); }   // busy segments on top
+    hz.style.strokeOpacity = load > 50 ? 0.9 : 0;
+    hz.style.strokeWidth = (2 + 7 * Math.sqrt(Math.min(load, 45000) / 45000)).toFixed(1);
+    hl.style.strokeOpacity = load > 50 ? (v.u > 1 ? 0.45 : v.u > 0.8 ? 0.3 : 0.14) : 0;
+    hl.style.strokeWidth = (+hz.style.strokeWidth * (v.u > 1 ? 3.2 : 2.4)).toFixed(1);
+    ln.style.strokeOpacity = load > 300 ? 0.75 : 0;          // moving dots = direction of travel
+    ln.style.strokeDasharray = "1.5 10";
+    ln.style.animationDuration = (v.u > 1 ? 0.7 : v.u > 0.6 ? 1.2 : 2.4) + "s";
+  });
+  if (root._dots && root._dots.parentNode) root._dots.parentNode.appendChild(root._dots);
+  root.querySelectorAll(".netmap text").forEach((x) => x.parentNode.appendChild(x));
+  // status lamps
+  const lines = [...new Set(st.rows.map((r) => r.line))];
+  {                                         // the LIVE ticker under the route bar
+    const md = dash.data("model_days"), D = md.status === "ok" && !st.sim ? md.data.find((r) => r.date === st.date) : null;
+    const items = lines.map((ln) => {
+      const r = st.rows.find((x) => x.line === ln && +x.hour === hour); if (!r) return null;
+      const P = +r[st.key], sp = efStopTxt(r.stop_pred, r.stop_frac_pred, P);
+      return `${ln}　${sp ? sp.big : P > 0 ? "加開 " + P + " 班" : P < 0 ? "少開 " + -P + " 班" : "照平常"}`;
+    }).filter(Boolean);
+    const head = `${st.sim ? "試算" : (D ? D.date + "（" + D.dow + "）" + (D.label ? " " + D.label : "") : "")}　${(hour < 5 ? "翌日 " : "") + String(hour).padStart(2, "0")}:00`;
+    const s = [head, ...items].join("　◆　");
+    document.querySelectorAll(".ef .tk-text").forEach((e) => { e.textContent = s; });
+  }
+  const txt = (a, c) => (+a > 0 ? `加開 ${a} 班` : +a < 0 ? `少開 ${-a} 班` : "照平常");
+  q(".lamps").replaceChildren(...lines.map((ln) => {
+    const r = st.rows.find((x) => x.line === ln && +x.hour === hour);
+    const card = document.createElement("div"); card.className = "lamp"; card.style.setProperty("--c", efLineColor(ln));
+    if (!r) { card.textContent = ln; return card; }
+    const P = +r[st.key], A = +r.act_act;
+    const sp = efStopTxt(r.stop_pred, r.stop_frac_pred, P), sa = efStopTxt(r.stop_act, r.stop_frac_act, A);
+    card.classList.add(sp ? "stop" : P > 0 ? "add" : P < 0 ? "light" : "keep");
+    const h = document.createElement("div"); h.className = "lname"; h.append(efBadge(ln), " " + ln);
+    const big = document.createElement("div"); big.className = "lstate"; big.textContent = sp ? sp.big : txt(P);
+    const sub = document.createElement("div"); sub.className = "lsub";
+    sub.textContent = sp ? `停駛：${sp.list}；${sp.rest}（高架或平面段，預測 0 人）`
+      : (P > 0 && st.ckey && +r[st.ckey] ? `活動人潮集中在 ${st.sim ? efConc() : 15} 分鐘內；` : "") + `最擠一段 ${efFmt(r.load_pred)} 人/時（平常 ${efFmt(r.load_usual)}）`;
+    const ans = document.createElement("div"); ans.className = "lans" + (Math.sign(P) !== Math.sign(A) || !!sp !== !!sa ? " diff" : ""); ans.hidden = st.sim;
+    ans.textContent = `依實際人數：${sa ? sa.big.replace("預計", "") + "，" + sa.rest : txt(A)}`;
+    card.append(h, big, sub, ans); return card;
+  }));
+};
+
+// ---------- the chosen day + the chosen event(s): the day's forecast (main model) plus the event's extra ----------
+window.efMode = "day";
+window.efDayKind = (D) => (D && (D.dow === "六" || D.dow === "日" || D.day_type === "holiday" || D.day_type === "typhoon") ? "off" : "work");   // typhoon day-off: Sunday timetable
+window.efSimBuild = (D) => {
+  const sg = dash.data("segments");
+  if (sg.status !== "ok") return null;
+  const S = sg.data.map((r) => ({ seg: +r.seg, line: r.line }));
+  const day = efDay(), M = efConc(), pct = efPct(), boost = 60 / M - 1;
+  const X = new Map();
+  const d = dash.data("segment_hour");
+  if (d.status === "ok" && efState.type) {
+    const add = (t, k, sh) => efPick(d.data, t, efState.cls).forEach((r) => {
+      const s = efSvc(r.hour) + sh; if (s < 5 || s > 25) return;
+      const key = efHourOf(s) + "|" + r.seg; X.set(key, (X.get(key) || 0) + +r.extra * k);
+    });
+    add(efState.type, efScale(), efShift());
+    if (efState.type2 && efState.type2 !== efState.type) add(efState.type2, 1, 0);
+  }
+  const segs = {}, rows = [];
+  efOrder.forEach((h) => {
+    const pred = [], usual = [], pp = [], base = [];
+    S.forEach((r) => { const B = efBase(h, r.seg), x = Math.max(0, X.get(h + "|" + r.seg) || 0);
+      base.push(B); pred.push(B + x); usual.push(efTotal(day, h, r.seg)); pp.push(x * boost); });
+    segs[h] = { pred, act: pred, usual, pp, ap: pp, base };
+  });
+  // same rule as line_plan.csv (forecast_segments.py): the busiest segment of the line decides;
+  // 平常 (for 少開) = the day's own usual from line_plan.csv: 4 previous clean same weekdays
+  const usualOf = new Map((D ? efPlanOfDay(D.date) || [] : []).map((r) => [r.line + "|" + r.hour, +r.load_usual]));
+  const cards = [];
+  [...new Set(S.map((r) => r.line))].forEach((ln) => {
+    const c = efCapOf(ln), cap = c * pct;
+    efOrder.forEach((h) => {
+      const hw = efHeadway(ln, day, h), sched = 60 / hw;
+      const hwl = D && D.day_type === "typhoon" ? 12 : Math.min(hw * 2, 12), light = 60 / hwl;   // floor, same as line_plan
+      let v = -1, B = 0, x = 0, vi = -1;
+      const over = [];
+      S.forEach((r, i) => {
+        if (r.line !== ln) return;
+        const e = segs[h].pred[i] + segs[h].pp[i];
+        if (e > sched * cap) over.push({ i, e });
+        if (e > v) { v = e; B = segs[h].base[i]; x = segs[h].pred[i] - B; vi = i; }
+      });
+      const ref = usualOf.has(ln + "|" + h) ? usualOf.get(ln + "|" + h) : Infinity;
+      const need = Math.ceil(v / cap), conc = x > 0;
+      const add = conc ? Math.ceil((v - sched * cap) * M / 60 / cap) : need - Math.floor(sched);
+      const cut = Math.floor(sched - Math.max(need, Math.ceil(light)));
+      const okLight = cut >= 1 && (v <= 0.6 * ref || (D && D.day_type === "typhoon")) && ![5, 0, 1].includes(h);   // typhoon: no 60 % condition
+      const a = need > sched ? Math.max(add, 1) : okLight ? -cut : 0;
+      if (a > 0) cards.push({ line: ln, hour: h, need: a, hw, worst: vi, u: v / (sched * cap), ev: x > 0, over: over.map((o) => o.i) });
+      rows.push({ line: ln, hour: h, sched, cap: c, load_pred: Math.round(B + x), load_usual: isFinite(ref) ? Math.round(ref) : null, load_act: Math.round(B + x),
+                  act_pred: a, act_act: a, act_model_only: a, conc_pred: conc && a > 0 ? 1 : 0, conc_act: 0, ev_pred: Math.round(x), ev_act: 0 });
+    });
+  });
+  const ty = efTypeOf(efState.type), ty2 = efState.type2 && efState.type2 !== efState.type ? efTypeOf(efState.type2) : null;
+  const st = document.getElementById("startInput")?.value;
+  const note = [D ? (D.label || efDayType[D.day_type] || D.day_type) : "", D ? `${D.date}（${D.dow}）` : ""];
+  if (ty) note.push("＋ " + ty.label + (st ? `　${st} 開始` : ""));
+  if (ty2) note.push("＋ " + ty2.label);
+  const o = { sim: true, rows, segs, note, cards, S: sg.data };
+  window.efSimLast = o;
+  return o;
+};
+{ const _r = window.efRedraw; window.efRedraw = (names) => { _r(names); if (!names.includes("hourLabel") || names.length > 1) dash.draw("dayView"); }; }
+dash.draw("dayView", (card) => {
+  const d = dash.data("model_days");
+  const $ = (id) => document.getElementById(id);
+  if (d.status !== "ok" || !d.data.length) return;
+  const byDate = new Map(d.data.map((r) => [r.date, r]));
+  if (!card.dataset.ready) {             // controls are wired once
+    card.dataset.ready = "1";
+    const mkRow = (g, items, cls) => {
+      const row = document.createElement("div"); row.className = "chips " + (cls || ""); row.style.alignItems = "center";
+      if (g) { const lab = document.createElement("span"); lab.className = "muted"; lab.style.minWidth = "3.5em"; lab.textContent = g; row.appendChild(lab); }
+      items.filter(([k]) => byDate.has(k)).forEach(([k, l]) => {
+        const b = document.createElement("button"); b.type = "button"; b.dataset.d = k; b.textContent = l; b.setAttribute("aria-pressed", "false"); row.appendChild(b);
+      });
+      return row;
+    };
+    const grp = new Map(efDayChips);
+    const cats = document.createElement("div"); cats.className = "chips cats"; cats.style.alignItems = "center";
+    const lab = document.createElement("span"); lab.className = "muted"; lab.style.minWidth = "3.5em"; lab.textContent = "特殊日"; cats.appendChild(lab);
+    const panels = efDayCats.map(([g, label, c]) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "casebtn catbtn"; b.style.setProperty("--c", c);
+      b.dataset.cat = g; b.textContent = label + " ▾"; b.setAttribute("aria-expanded", "false"); cats.appendChild(b);
+      const pn = mkRow("", grp.get(g) || [], "catpanel"); pn.dataset.cat = g; pn.style.setProperty("--c", c); pn.hidden = true;
+      return pn;
+    });
+    cats.addEventListener("click", (e) => {
+      const b = e.target.closest(".catbtn"); if (!b) return;
+      card._openCat(b.getAttribute("aria-expanded") === "true" ? null : b.dataset.cat);
+    });
+    card._openCat = (g) => {
+      cats.querySelectorAll(".catbtn").forEach((b) => { const o = b.dataset.cat === g; b.setAttribute("aria-expanded", String(o)); b.textContent = b.textContent.replace(/[▾▴]$/, o ? "▴" : "▾"); });
+      panels.forEach((p) => { p.hidden = p.dataset.cat !== g; });
+    };
+    $("dayChips").replaceChildren(mkRow("平常日", grp.get("一般") || []), $("dayChips").parentNode.querySelector(".daypick"), cats, ...panels);
+    {                                        // open the kind of the day shown at start
+      const g = efDayCats.map((c) => c[0]).find((g) => (grp.get(g) || []).some(([k]) => k === efDayState.date));
+      card._openCat(g || null);
+    }
+    $("dayChips").addEventListener("click", (e) => { const b = e.target.closest("button[data-d]"); if (b) { efDayState.date = b.dataset.d; dash.draw("dayView"); } });
+    const mo = $("dayMonth"), dy = $("dayDay");
+    const months = [...new Set(d.data.map((r) => +r.date.slice(5, 7)))];
+    mo.replaceChildren(...months.map((m) => new Option(String(m), String(m))));
+    const fillDays = () => {
+      const m = String(mo.value).padStart(2, "0"), keep = dy.value;
+      dy.replaceChildren(...d.data.filter((r) => r.date.slice(5, 7) === m).map((r) => new Option(String(+r.date.slice(8)), String(+r.date.slice(8)))));
+      if ([...dy.options].some((o) => o.value === keep)) dy.value = keep;
+    };
+    const pick = () => { const v = `2026-${String(mo.value).padStart(2, "0")}-${String(dy.value).padStart(2, "0")}`; if (byDate.has(v)) { efDayState.date = v; dash.draw("dayView"); } };
+    mo.addEventListener("change", () => { fillDays(); pick(); });
+    dy.addEventListener("change", pick);
+    card._fillDays = fillDays;
+    let lw = window.innerWidth;
+    window.addEventListener("resize", () => { if (Math.abs(window.innerWidth - lw) > 40) { lw = window.innerWidth; const b = $("dayBlock"); if (b) b._map = null; dash.draw("dayView"); } });
+    document.getElementById("tryPlan")?.addEventListener("toggle", () => efRedraw(["map", "timeline"]));
+  }
+  if (!byDate.has(efDayState.date)) efDayState.date = d.data[0].date;
+  const D = byDate.get(efDayState.date), kind = efDayKind(D);
+  if (card._lastDate !== efDayState.date) { card._lastDate = efDayState.date; dash.draw("segBody"); }   // its "這天預測" column
+  if (efState.cls !== kind) {             // the event's past occasions: same kind of day (weekday / day off)
+    efState.cls = kind;
+    ["typeNote", "summary", "plan", "map", "segBody", "timeline", "timelineLegend"].forEach((n) => dash.draw(n));
+  }
+  $("dayMonth").value = String(+efDayState.date.slice(5, 7)); card._fillDays(); $("dayDay").value = String(+efDayState.date.slice(8));
+  $("dayChips").querySelectorAll("button[data-d]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === efDayState.date)));
+  {                                        // the category of the shown day lights up
+    const grp = new Map(efDayChips);
+    $("dayChips").querySelectorAll(".catbtn").forEach((b) => b.setAttribute("aria-pressed", String((grp.get(b.dataset.cat) || []).some(([k]) => k === efDayState.date))));
+  }
+  efMode = efState.type ? "sim" : "day";
+  if (!efState.type) window.efSimLast = null;
+  card.querySelector(".simctl").classList.toggle("noev", !efState.type);
+  {                                        // only the fields the chosen event can use
+    const ty = efTypeOf(efState.type), hasStart = !!ty && +ty.start_median > 0, hasAtt = !!ty && +ty.avg_attendance > 0;
+    $("startWrap").hidden = !hasStart; $("attWrap").hidden = !hasAtt;
+    if (!hasStart && $("startInput").value) $("startInput").value = "";
+    if (!hasAtt && $("attInput").value) $("attInput").value = "";
+    if (hasAtt) $("attInput").placeholder = `不填 = 過去平均 ${Math.round(+ty.avg_attendance).toLocaleString()} 人`;
+  }
+  card.querySelectorAll(".simextra").forEach((x) => { x.hidden = !efState.type; });
+  if (efMode === "sim") {
+    const o = efSimBuild(D);
+    $("dayHint").textContent = `${D.date}（${D.dow}）這天的前一晚預測，加上所選活動過去同類場次（${kind === "off" ? "假日" : "平日"}）多出的人。顏色、狀態燈、整天一覽用的規則跟看單純一天時相同；這是假設的情境，所以沒有實際答案可以對照。`;
+    if (o) efDayBlock($("dayBlock"), efDayState.date, o);
+    dash.draw("plan");
+    {                                        // the timeline sits right under the map, so it plays along
+      const tc = $("timelineCard"), room = $("dayBlock").querySelector(".room");
+      if (tc && room && room.nextElementSibling !== tc) { room.after(tc); dash.draw("timeline"); dash.draw("timelineLegend"); }
+      if (tc) tc.hidden = false;
+    }
+    return;
+  }
+  if ($("timelineCard")) $("timelineCard").hidden = true;
+  const cs = efCases.find((c) => c.date === efDayState.date);
+  $("dayHint").textContent = cs ? cs.hint : "下面的色塊：紅 = 加開、灰 = 照平常、藍 = 少開幾班（格子裡的數字）；有白框的格子是預測跟實際答案不同的地方。";
+  efDayBlock($("dayBlock"), efDayState.date, { use: true });
+});
+
+document.querySelectorAll("#hourRange").forEach((r) => r.addEventListener("input", () => {
+  const i = +r.value; efState.hour = i >= 21 ? null : efOrder[i];
+  efRedraw(["hourLabel", "summary", "plan", "map", "segBody", "timeline"]);
+}));
+document.querySelectorAll("#attInput, #startInput, #prevInput").forEach((c) => c.addEventListener("input", () => efRedraw(["typeNote", "summary", "plan", "map", "segBody", "timeline", "timelineLegend"])));
+document.querySelectorAll("#pctInput, #concInput").forEach((c) => c.addEventListener("input", () => efRedraw(["plan", "map", "segBody"])));
+
+// ---------- hero: the network itself, with light pulses running along each line ----------
+dash.draw("heroNet", (el) => {
+  const sg = dash.data("segments");
+  if (sg.status !== "ok" || el.dataset.done) return;
+  el.dataset.done = "1";
+  const S = sg.data.filter((r) => +r.seg < sg.data.length / 2).map((r) => ({ ...r, fx: +r.fx, fy: +r.fy, tx: +r.tx, ty: +r.ty }));
+  const xs = S.flatMap((r) => [r.fx, r.tx]), ys = S.flatMap((r) => [r.fy, r.ty]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const W = 600, H = 600, k = Math.min(W / (x1 - x0), H / (y1 - y0)) * 0.92;
+  const X = (v) => (v - x0) * k + (W - (x1 - x0) * k) / 2, Y = (v) => (y1 - v) * k + (H - (y1 - y0) * k) / 2;
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, a) => { const e = document.createElementNS(NS, tag); Object.entries(a).forEach(([n, v]) => e.setAttribute(n, v)); return e; };
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid meet" });
+  const g1 = mk("g", { "stroke-linecap": "round" }), g2 = mk("g", { "stroke-linecap": "round" }), g3 = mk("g", {});
+  const st = new Map();
+  S.forEach((r, i) => {
+    const a = { x1: X(r.fx), y1: Y(r.fy), x2: X(r.tx), y2: Y(r.ty) };
+    g1.appendChild(mk("line", { ...a, stroke: r.color, "stroke-width": 3.2, opacity: 0.35 }));
+    const p = mk("line", { ...a, stroke: r.color, "stroke-width": 2.4, "stroke-dasharray": "6 114", class: "pulse",
+      style: `animation-delay:${-(i * 0.37) % 3.2}s;filter:drop-shadow(0 0 4px ${r.color})` });
+    g2.appendChild(p);
+    [[r.fx, r.fy], [r.tx, r.ty]].forEach(([u, v]) => st.set(u + "," + v, [X(u), Y(v)]));
+  });
+  st.forEach(([cx, cy]) => g3.appendChild(mk("circle", { cx, cy, r: 2.2, fill: "#dff4ff", opacity: 0.7 })));
+  svg.append(g1, g2, g3); el.replaceChildren(svg);
+});
+// ---------- route bar: light up the chapter in view ----------
+{
+  const links = [...document.querySelectorAll(".ef .route a")];
+  const upd = () => {
+    const y = 120; let k = 0;
+    links.map((a) => document.querySelector(a.getAttribute("href"))).forEach((t, i) => { if (t && t.getBoundingClientRect().top < y) k = i; });
+    links.forEach((a, i) => a.classList.toggle("on", i === k));
+  };
+  window.addEventListener("scroll", upd, { passive: true }); upd();
+}
+
+</script>
