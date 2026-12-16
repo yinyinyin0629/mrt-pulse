@@ -1,0 +1,10 @@
+﻿table model_table_all.pkl: 2023-01-10 .. 2026-10-31, features 50
+== F1: fit 1,340,976 rows (from 2023-01-10), score 2024-07-01..2024-12-31 459,585 rows
+  xgb_l1w: 211s
+  F1: baseline 9.68  model 6.29  network-day 2.3  {'holiday': 14.73, 'normal': 5.7, 'nye': 20.9, 'typhoon_after': 7.76, 'typhoon_off': 64.24}
+== F2: fit 1,800,561 rows (from 2023-01-10), score 2025-01-01..2025-06-30 452,067 rows
+  xgb_l1w: 283s
+  F2: baseline 11.2  model 6.86  network-day 2.83  {'holiday': 15.62, 'makeup_workday': 9.71, 'normal': 6.44}
+== F3: fit 2,252,628 rows (from 2023-01-10), score 2025-07-01..2025-12-31 459,039 rows
+  xgb_l1w: 349s
+  F3: baseline 8.4  model 5.94  network-day 2.32  {'holiday': 13.66, 'normal': 5.66, 'nye': 11.87}

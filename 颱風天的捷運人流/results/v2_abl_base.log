@@ -1,0 +1,17 @@
+﻿features (17): ['o', 'hour', 'dow', 'month', 'months_open', 'lag7', 'lag14', 'lag21', 'lag28', 'med4', 'mean4', 'lag1d', 'sun4', 'wk4', 'st_weekend_ratio', 'st_am_share', 'st_daily_mean']
+== val: fit 1,806,777 rows, score 452,319 rows
+  xgb: 105s
+  lgbm_ratio: 53s
+== test: fit 2,259,096 rows, score 309,162 rows
+  xgb: 126s
+  lgbm_ratio: 60s
+
+[val] station-hour WAPE / by day type
+  b0           11.03  {'holiday': 60.9, 'normal': 7.85}
+  xgb          10.74  {'holiday': 38.95, 'normal': 8.94}
+  lgbm_ratio    7.89  {'holiday': 24.2, 'normal': 6.85}
+
+[test] station-hour WAPE / by day type
+  b0           11.87  {'holiday': 51.11, 'normal': 7.65, 'typhoon_after': 23.23, 'typhoon_off': 351.26}
+  xgb          12.65  {'holiday': 43.24, 'normal': 8.97, 'typhoon_after': 24.36, 'typhoon_off': 314.46}
+  lgbm_ratio    9.25  {'holiday': 15.54, 'normal': 7.45, 'typhoon_after': 15.78, 'typhoon_off': 186.41}

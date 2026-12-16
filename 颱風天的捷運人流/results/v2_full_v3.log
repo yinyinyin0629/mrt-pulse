@@ -1,0 +1,29 @@
+﻿features (47): ['o', 'hour', 'dow', 'month', 'months_open', 'lag7', 'lag14', 'lag21', 'lag28', 'med4', 'mean4', 'lag1d', 'sun4', 'wk4', 'st_weekend_ratio', 'st_am_share', 'st_daily_mean', 'is_workday', 'is_makeup_workday', 'holiday_type', 'holiday_block_len', 'holiday_block_pos', 'pre_long_holiday', 'post_long_holiday', 'typhoon_off', 'typhoon_off_tpe', 'typhoon_off_ntpc', 'typhoon_day_idx', 'typhoon_p1', 'sea_warning', 'land_warning', 'nye', 'labor_day', 'weekday_off', 'cny', 'chuxi', 'long_weekend', 'zhongyuan', 'vac_mismatch', 'base_adj', 'warn_gust', 'zone', 'fc_precip_mm', 'fc_precip_prev1h', 'fc_precip_day', 'fc_wet_hours_day', 'fc_precip_max_hour']
+== val: fit 1,806,777 rows, score 452,319 rows
+  lgbm: 68s
+  lgbm_ratio: 75s
+  xgb: 165s
+  cat: 699s
+== test: fit 2,259,096 rows, score 309,162 rows
+  lgbm: 52s
+  lgbm_ratio: 52s
+  xgb: 158s
+  cat: 760s
+
+[val] station-hour WAPE / by day type
+  b0           11.03  {'holiday': 60.9, 'normal': 7.85}
+  b0adj         8.89  {'holiday': 25.29, 'normal': 7.85}
+  b1            8.79  {'holiday': 22.45, 'normal': 7.92}
+  lgbm          6.75  {'holiday': 13.07, 'normal': 6.35}
+  lgbm_ratio    6.69  {'holiday': 13.23, 'normal': 6.27}
+  xgb           6.49  {'holiday': 12.96, 'normal': 6.07}
+  cat           7.13  {'holiday': 15.88, 'normal': 6.58}
+
+[test] station-hour WAPE / by day type
+  b0           11.87  {'holiday': 51.11, 'normal': 7.65, 'typhoon_after': 23.23, 'typhoon_off': 351.26}
+  b0adj         9.69  {'holiday': 16.6, 'normal': 7.65, 'typhoon_after': 10.98, 'typhoon_off': 234.57}
+  b1            8.33  {'holiday': 17.38, 'normal': 7.64, 'typhoon_after': 10.96, 'typhoon_off': 49.88}
+  lgbm          6.96  {'holiday': 11.89, 'normal': 6.34, 'typhoon_after': 10.43, 'typhoon_off': 52.93}
+  lgbm_ratio    6.84  {'holiday': 12.03, 'normal': 6.21, 'typhoon_after': 10.41, 'typhoon_off': 52.9}
+  xgb           6.77  {'holiday': 11.69, 'normal': 6.14, 'typhoon_after': 10.63, 'typhoon_off': 53.21}
+  cat           7.13  {'holiday': 12.28, 'normal': 6.53, 'typhoon_after': 10.2, 'typhoon_off': 51.1}

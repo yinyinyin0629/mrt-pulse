@@ -1,0 +1,110 @@
+{
+ "features": [
+  "o",
+  "hour",
+  "dow",
+  "month",
+  "year",
+  "months_open",
+  "lag7",
+  "lag14",
+  "lag21",
+  "lag28",
+  "med4",
+  "mean4",
+  "lag1d",
+  "st_weekend_ratio",
+  "st_am_share",
+  "st_daily_mean"
+ ],
+ "results": {
+  "val": {
+   "b0": {
+    "station_hour_wape": 11.59,
+    "station_day_wape": 7.96,
+    "network_day_wape": 6.34,
+    "by_day_type": {
+     "normal": 11.59
+    },
+    "days_by_type": {
+     "normal": 181
+    },
+    "by_station_type": {
+     "commute": 12.98,
+     "mixed": 11.53,
+     "leisure": 11.1
+    }
+   },
+   "lgbm": {
+    "station_hour_wape": 18.35,
+    "station_day_wape": 14.52,
+    "network_day_wape": 13.55,
+    "by_day_type": {
+     "normal": 18.35
+    },
+    "days_by_type": {
+     "normal": 181
+    },
+    "by_station_type": {
+     "commute": 23.61,
+     "mixed": 18.82,
+     "leisure": 14.9
+    }
+   }
+  },
+  "test": {
+   "b0": {
+    "station_hour_wape": 12.17,
+    "station_day_wape": 8.95,
+    "network_day_wape": 7.12,
+    "by_day_type": {
+     "normal": 12.17
+    },
+    "days_by_type": {
+     "normal": 123
+    },
+    "by_station_type": {
+     "commute": 12.03,
+     "mixed": 12.0,
+     "leisure": 12.38
+    }
+   },
+   "lgbm": {
+    "station_hour_wape": 14.44,
+    "station_day_wape": 11.78,
+    "network_day_wape": 10.78,
+    "by_day_type": {
+     "normal": 14.44
+    },
+    "days_by_type": {
+     "normal": 123
+    },
+    "by_station_type": {
+     "commute": 15.9,
+     "mixed": 14.16,
+     "leisure": 14.19
+    }
+   }
+  }
+ },
+ "importance": {
+  "lgbm": {
+   "med4": 64505705.7,
+   "mean4": 15309392.1,
+   "lag1d": 3815332.0,
+   "lag7": 229315.5,
+   "dow": 221651.7,
+   "month": 145475.4,
+   "months_open": 118034.2,
+   "o": 102252.5,
+   "hour": 98845.9,
+   "lag28": 63420.6,
+   "lag21": 52993.4,
+   "lag14": 42549.8,
+   "st_daily_mean": 32379.3,
+   "year": 22547.9,
+   "st_weekend_ratio": 7661.4,
+   "st_am_share": 5039.8
+  }
+ }
+}

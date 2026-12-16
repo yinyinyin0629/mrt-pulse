@@ -1,0 +1,7 @@
+﻿including 2023 from monthly_hist
+event features: 2,426 station-days from 6 file(s)
+rows 3,499,923  cols 82  calendar=True  weather=True  -> model_table_all.pkl
+split
+train    2738904
+val       452319
+test      308700

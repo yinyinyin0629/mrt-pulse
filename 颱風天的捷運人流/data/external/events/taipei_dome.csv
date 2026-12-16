@@ -1,0 +1,284 @@
+date,venue,station,event_type,event_name,start_time,est_attendance,source_url,verified,note
+2024-03-02,taipei_dome,國父紀念館,baseball,Yomiuri Giants 90th anniversary Taiwan series: 讀賣巨人 vs 中信兄弟,17:05,37890.0,https://www.taiwannews.com.tw/zh/news/5106256,1,"record crowd 37,890"
+2024-03-03,taipei_dome,國父紀念館,baseball,Yomiuri Giants 90th anniversary Taiwan series: 讀賣巨人 vs 樂天桃猿,17:05,30890.0,https://www.taiwannews.com.tw/zh/news/5106256,1,"attendance = 68,780 two-day total minus 37,890"
+2024-03-16,taipei_dome,國父紀念館,baseball,CPBL preseason warm-up #8: 中信兄弟 @ 味全龍,17:05,19898.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=G&gameSno=8,1,scheduled first pitch; attendance from CPBL box score
+2024-03-17,taipei_dome,國父紀念館,baseball,CPBL preseason warm-up #11: 富邦悍將 @ 中信兄弟,17:05,16330.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=G&gameSno=11,1,scheduled first pitch; attendance from CPBL box score
+2024-03-30,taipei_dome,國父紀念館,baseball,CPBL regular season #1: 樂天桃猿 @ 味全龍,17:05,28618.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=1,1,scheduled first pitch; attendance from CPBL box score
+2024-03-31,taipei_dome,國父紀念館,baseball,CPBL regular season #2: 中信兄弟 @ 味全龍,17:05,20158.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=2,1,scheduled first pitch; attendance from CPBL box score
+2024-04-03,taipei_dome,國父紀念館,baseball,CPBL regular season #7: 台鋼雄鷹 @ 中信兄弟,18:35,18072.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=7,1,scheduled first pitch; attendance from CPBL box score
+2024-04-04,taipei_dome,國父紀念館,baseball,CPBL regular season #10: 台鋼雄鷹 @ 中信兄弟,17:05,25942.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=10,1,scheduled first pitch; attendance from CPBL box score
+2024-04-05,taipei_dome,國父紀念館,baseball,CPBL regular season #11: 中信兄弟 @ 樂天桃猿,17:05,13706.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=11,1,scheduled first pitch; attendance from CPBL box score
+2024-04-06,taipei_dome,國父紀念館,baseball,CPBL regular season #14: 中信兄弟 @ 樂天桃猿,17:05,13682.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=14,1,scheduled first pitch; attendance from CPBL box score
+2024-04-07,taipei_dome,國父紀念館,baseball,CPBL regular season #17: 中信兄弟 @ 樂天桃猿,14:05,12013.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=17,1,scheduled first pitch; attendance from CPBL box score
+2024-04-13,taipei_dome,國父紀念館,other,T1 League basketball: 新北中信特攻 vs 臺北戰神 (攻戰大巨蛋),,15600.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,first pro basketball in Dome
+2024-04-14,taipei_dome,國父紀念館,other,T1 League basketball: 臺北戰神 vs 新北中信特攻 (攻戰大巨蛋),,15600.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,
+2024-05-24,taipei_dome,國父紀念館,baseball,CPBL regular season #113: 台鋼雄鷹 @ 富邦悍將,18:35,14946.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=113,1,scheduled first pitch; attendance from CPBL box score
+2024-05-25,taipei_dome,國父紀念館,baseball,CPBL regular season #116: 台鋼雄鷹 @ 富邦悍將,17:05,19588.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=116,1,scheduled first pitch; attendance from CPBL box score
+2024-05-26,taipei_dome,國父紀念館,baseball,CPBL regular season #119: 台鋼雄鷹 @ 富邦悍將,17:05,16148.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=119,1,scheduled first pitch; attendance from CPBL box score
+2024-05-31,taipei_dome,國父紀念館,baseball,CPBL regular season #128: 中信兄弟 @ 味全龍,18:35,16156.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=128,1,scheduled first pitch; attendance from CPBL box score
+2024-06-01,taipei_dome,國父紀念館,baseball,CPBL regular season #131: 中信兄弟 @ 味全龍,17:05,29688.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=131,1,scheduled first pitch; attendance from CPBL box score
+2024-06-02,taipei_dome,國父紀念館,baseball,CPBL regular season #134: 中信兄弟 @ 味全龍,17:05,16818.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=134,1,scheduled first pitch; attendance from CPBL box score
+2024-06-14,taipei_dome,國父紀念館,baseball,CPBL regular season #159: 樂天桃猿 @ 中信兄弟,18:35,16103.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=159,1,scheduled first pitch; attendance from CPBL box score
+2024-06-15,taipei_dome,國父紀念館,baseball,CPBL regular season #162: 統一7-ELEVEn獅 @ 中信兄弟,17:05,32988.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=162,1,scheduled first pitch; attendance from CPBL box score
+2024-06-16,taipei_dome,國父紀念館,baseball,CPBL regular season #165: 統一7-ELEVEn獅 @ 中信兄弟,17:05,20533.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=165,1,scheduled first pitch; attendance from CPBL box score
+2024-06-22,taipei_dome,國父紀念館,baseball,CPBL regular season #175: 中信兄弟 @ 台鋼雄鷹,17:05,20193.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=175,1,scheduled first pitch; attendance from CPBL box score
+2024-06-23,taipei_dome,國父紀念館,baseball,CPBL regular season #178: 中信兄弟 @ 台鋼雄鷹,17:05,16574.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=178,1,scheduled first pitch; attendance from CPBL box score
+2024-07-05,taipei_dome,國父紀念館,baseball,CPBL regular season #181: 中信兄弟 @ 統一7-ELEVEn獅,18:35,15770.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=181,1,scheduled first pitch; attendance from CPBL box score
+2024-07-06,taipei_dome,國父紀念館,baseball,CPBL regular season #184: 中信兄弟 @ 統一7-ELEVEn獅,17:05,20091.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=184,1,scheduled first pitch; attendance from CPBL box score
+2024-07-07,taipei_dome,國父紀念館,baseball,CPBL regular season #187: 中信兄弟 @ 統一7-ELEVEn獅,17:05,14150.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=187,1,scheduled first pitch; attendance from CPBL box score
+2024-07-20,taipei_dome,國父紀念館,baseball,CPBL All-Star Game #1: 中華隊 @ 明星隊,17:35,33688.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=B&gameSno=1,1,scheduled first pitch; attendance from CPBL box score
+2024-07-21,taipei_dome,國父紀念館,baseball,CPBL All-Star Game #2: 明星隊 @ 中華隊,16:05,28666.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=B&gameSno=2,1,scheduled first pitch; attendance from CPBL box score
+2024-07-26,taipei_dome,國父紀念館,baseball,CPBL regular season #219: 台鋼雄鷹 @ 富邦悍將,18:35,15068.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=219,1,scheduled first pitch; attendance from CPBL box score
+2024-07-27,taipei_dome,國父紀念館,baseball,CPBL regular season #222: 台鋼雄鷹 @ 富邦悍將,17:05,21000.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=222,1,scheduled first pitch; attendance from CPBL box score
+2024-07-28,taipei_dome,國父紀念館,baseball,CPBL regular season #225: 台鋼雄鷹 @ 富邦悍將,17:05,19384.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=225,1,scheduled first pitch; attendance from CPBL box score
+2024-08-02,taipei_dome,國父紀念館,baseball,CPBL regular season #234: 富邦悍將 @ 中信兄弟,18:35,18974.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=234,1,scheduled first pitch; attendance from CPBL box score
+2024-08-03,taipei_dome,國父紀念館,baseball,CPBL regular season #237: 富邦悍將 @ 中信兄弟,17:05,34506.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=237,1,scheduled first pitch; attendance from CPBL box score
+2024-08-04,taipei_dome,國父紀念館,baseball,CPBL regular season #240: 富邦悍將 @ 中信兄弟,17:05,21201.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=240,1,scheduled first pitch; attendance from CPBL box score
+2024-08-09,taipei_dome,國父紀念館,baseball,CPBL regular season #249: 中信兄弟 @ 台鋼雄鷹,18:35,12227.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=249,1,scheduled first pitch; attendance from CPBL box score
+2024-08-10,taipei_dome,國父紀念館,baseball,CPBL regular season #252: 中信兄弟 @ 台鋼雄鷹,17:05,18710.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=252,1,scheduled first pitch; attendance from CPBL box score
+2024-08-11,taipei_dome,國父紀念館,baseball,CPBL regular season #253: 中信兄弟 @ 台鋼雄鷹,14:05,17383.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=253,1,scheduled first pitch; attendance from CPBL box score
+2024-09-14,taipei_dome,國父紀念館,baseball,CPBL regular season #324: 中信兄弟 @ 味全龍,17:05,28176.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=324,1,scheduled first pitch; attendance from CPBL box score
+2024-09-15,taipei_dome,國父紀念館,baseball,CPBL regular season #327: 中信兄弟 @ 味全龍,17:05,14085.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=327,1,scheduled first pitch; attendance from CPBL box score
+2024-09-16,taipei_dome,國父紀念館,baseball,CPBL regular season #330: 中信兄弟 @ 味全龍,18:35,17864.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=330,1,scheduled first pitch; attendance from CPBL box score
+2024-09-17,taipei_dome,國父紀念館,baseball,CPBL regular season #333: 台鋼雄鷹 @ 味全龍,17:05,13967.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=333,1,scheduled first pitch; attendance from CPBL box score
+2024-09-21,taipei_dome,國父紀念館,baseball,CPBL regular season #340: 味全龍 @ 中信兄弟,17:05,40000.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=340,1,scheduled first pitch; attendance from CPBL box score
+2024-09-22,taipei_dome,國父紀念館,baseball,CPBL regular season #343: 味全龍 @ 中信兄弟,17:05,40000.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=343,1,scheduled first pitch; attendance from CPBL box score
+2024-09-28,taipei_dome,國父紀念館,baseball,CPBL regular season #355: 台鋼雄鷹 @ 統一7-ELEVEn獅,17:05,28018.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=355,1,scheduled first pitch; attendance from CPBL box score
+2024-09-29,taipei_dome,國父紀念館,baseball,CPBL regular season #360: 富邦悍將 @ 味全龍,17:05,23689.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=A&gameSno=360,1,scheduled first pitch; attendance from CPBL box score
+2024-10-05,taipei_dome,國父紀念館,other,中華民國113年國慶晚會 (National Day gala),,20000.0,https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=E44F9EBF432B0EE4,1,
+2024-10-12,taipei_dome,國父紀念館,baseball,CPBL playoff (季後挑戰賽) #1: 樂天桃猿 @ 統一7-ELEVEn獅,17:05,15209.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=E&gameSno=1,1,scheduled first pitch; attendance from CPBL box score
+2024-10-19,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #1: 統一7-ELEVEn獅 @ 中信兄弟,17:05,40000.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=C&gameSno=1,1,scheduled first pitch; attendance from CPBL box score
+2024-10-20,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #2: 統一7-ELEVEn獅 @ 中信兄弟,17:05,37596.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=C&gameSno=2,1,scheduled first pitch; attendance from CPBL box score
+2024-10-22,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #3: 中信兄弟 @ 統一7-ELEVEn獅,18:35,25029.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=C&gameSno=3,1,scheduled first pitch; attendance from CPBL box score
+2024-11-02,taipei_dome,國父紀念館,baseball,CPBL international exchange game #1: 捷克 @ 中華隊,17:00,20012.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=X&gameSno=1,1,scheduled first pitch; attendance from CPBL box score
+2024-11-03,taipei_dome,國父紀念館,baseball,CPBL international exchange game #2: 中華隊 @ 捷克,17:00,15077.0,https://www.cpbl.com.tw/box/index?year=2024&kindCode=X&gameSno=2,1,scheduled first pitch; attendance from CPBL box score
+2024-11-13,taipei_dome,國父紀念館,baseball,WBSC Premier12 2024 Group B: Korea vs Chinese Taipei,18:30,39000.0,https://en.wikipedia.org/wiki/2024_WBSC_Premier12,1,"other Group B games that day were at Tianmu, not the Dome"
+2024-11-14,taipei_dome,國父紀念館,baseball,WBSC Premier12 2024 Group B: Chinese Taipei vs Dominican Rep.,18:30,25000.0,https://en.wikipedia.org/wiki/2024_WBSC_Premier12,1,"other Group B games that day were at Tianmu, not the Dome"
+2024-11-15,taipei_dome,國父紀念館,baseball,WBSC Premier12 2024 Group B: Korea vs Japan,18:00,20028.0,https://en.wikipedia.org/wiki/2024_WBSC_Premier12,1,"other Group B games that day were at Tianmu, not the Dome"
+2024-11-16,taipei_dome,國父紀念館,baseball,WBSC Premier12 2024 Group B: Japan vs Chinese Taipei,18:00,34882.0,https://en.wikipedia.org/wiki/2024_WBSC_Premier12,1,"other Group B games that day were at Tianmu, not the Dome"
+2024-11-17,taipei_dome,國父紀念館,baseball,WBSC Premier12 2024 Group B: Chinese Taipei vs Australia,18:30,34166.0,https://en.wikipedia.org/wiki/2024_WBSC_Premier12,1,"other Group B games that day were at Tianmu, not the Dome"
+2024-11-18,taipei_dome,國父紀念館,baseball,WBSC Premier12 2024 Group B: Cuba vs Chinese Taipei,18:30,30924.0,https://en.wikipedia.org/wiki/2024_WBSC_Premier12,1,"other Group B games that day were at Tianmu, not the Dome"
+2024-12-05,taipei_dome,國父紀念館,concert,周杰倫 Jay Chou 嘉年華 Carnival World Tour,,37500.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 150,000 / 4 shows"
+2024-12-06,taipei_dome,國父紀念館,concert,周杰倫 Jay Chou 嘉年華 Carnival World Tour,,37500.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 150,000 / 4 shows"
+2024-12-07,taipei_dome,國父紀念館,concert,周杰倫 Jay Chou 嘉年華 Carnival World Tour,,37500.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 150,000 / 4 shows"
+2024-12-08,taipei_dome,國父紀念館,concert,周杰倫 Jay Chou 嘉年華 Carnival World Tour,,37500.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 150,000 / 4 shows"
+2024-12-21,taipei_dome,國父紀念館,concert,張惠妹 A-Mei ASMR MAXXX World Tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"12/31 = New Year's Eve show; attendance = reported total 200,000 / 5 shows"
+2024-12-22,taipei_dome,國父紀念館,concert,張惠妹 A-Mei ASMR MAXXX World Tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"12/31 = New Year's Eve show; attendance = reported total 200,000 / 5 shows"
+2024-12-28,taipei_dome,國父紀念館,concert,張惠妹 A-Mei ASMR MAXXX World Tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"12/31 = New Year's Eve show; attendance = reported total 200,000 / 5 shows"
+2024-12-29,taipei_dome,國父紀念館,concert,張惠妹 A-Mei ASMR MAXXX World Tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"12/31 = New Year's Eve show; attendance = reported total 200,000 / 5 shows"
+2024-12-31,taipei_dome,國父紀念館,concert,張惠妹 A-Mei ASMR MAXXX World Tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"12/31 = New Year's Eve show; attendance = reported total 200,000 / 5 shows"
+2025-01-24,taipei_dome,國父紀念館,other,鴻海運動嘉年華 Foxconn sports carnival (corporate),,35000.0,https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7%E9%81%8B%E5%8B%95%E5%98%89%E5%B9%B4%E8%8F%AF%E9%BB%83%E4%BB%81%E5%8B%B3%E9%80%A3%E7%B7%9A%E5%90%8C%E6%AD%A1-%E6%8A%BD%E7%99%BE%E8%90%AC%E7%8F%BE%E9%87%91%E5%8F%8A%E9%9B%BB%E5%8B%95%E8%BB%8A-103147320.html,0,date from search-result summary of a CNA report; employees + families
+2025-02-12,taipei_dome,國父紀念館,baseball,CPBL international exchange game #1: Lotte Giants @ 中華隊,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=X&gameSno=1,1,scheduled first pitch
+2025-02-13,taipei_dome,國父紀念館,baseball,CPBL international exchange game #2: 中華隊 @ Lotte Giants,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=X&gameSno=2,1,scheduled first pitch
+2025-02-21,taipei_dome,國父紀念館,baseball,2026 WBC Qualifier (Taipei pool): South Africa vs Nicaragua (12:00) + Spain vs Chinese Taipei (19:00),12:00,50250.0,https://en.wikipedia.org/wiki/2026_World_Baseball_Classic_qualification,1,two games that day; attendance = sum of both games (evening Taiwan game ~35k)
+2025-02-22,taipei_dome,國父紀念館,baseball,2026 WBC Qualifier (Taipei pool): Spain vs Nicaragua (12:00) + Chinese Taipei vs South Africa (19:00),12:00,50883.0,https://en.wikipedia.org/wiki/2026_World_Baseball_Classic_qualification,1,two games that day; attendance = sum of both games (evening Taiwan game ~35k)
+2025-02-23,taipei_dome,國父紀念館,baseball,2026 WBC Qualifier (Taipei pool): South Africa vs Spain (12:00) + Nicaragua vs Chinese Taipei (19:00),12:00,50950.0,https://en.wikipedia.org/wiki/2026_World_Baseball_Classic_qualification,1,two games that day; attendance = sum of both games (evening Taiwan game ~35k)
+2025-02-25,taipei_dome,國父紀念館,baseball,2026 WBC Qualifier (Taipei pool): Final: Chinese Taipei vs Spain,19:00,35768.0,https://en.wikipedia.org/wiki/2026_World_Baseball_Classic_qualification,1,
+2025-03-01,taipei_dome,國父紀念館,baseball,Hokkaido Nippon-Ham Fighters 2025 Taiwan series: 火腿 vs 統一7-ELEVEn獅,,,https://www.cna.com.tw/news/aspt/202501080233.aspx,1,"reported crowds for the 2 games were 27,066 and 26,879 (per-day split unconfirmed)"
+2025-03-02,taipei_dome,國父紀念館,baseball,Hokkaido Nippon-Ham Fighters 2025 Taiwan series: 火腿 vs 中信兄弟,,,https://www.cna.com.tw/news/aspt/202501080233.aspx,1,"reported crowds for the 2 games were 27,066 and 26,879 (per-day split unconfirmed)"
+2025-03-16,taipei_dome,國父紀念館,concert,TAEYEON Concert The TENSE,,35000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,
+2025-03-22,taipei_dome,國父紀念館,baseball,CPBL preseason warm-up #23: 中信兄弟 @ 樂天桃猿,17:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=G&gameSno=23,1,scheduled first pitch
+2025-03-23,taipei_dome,國父紀念館,baseball,CPBL preseason warm-up #26: 中信兄弟 @ 富邦悍將,17:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=G&gameSno=26,1,scheduled first pitch
+2025-03-29,taipei_dome,國父紀念館,baseball,CPBL regular season #1: 統一7-ELEVEn獅 @ 中信兄弟,17:05,40000.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=1,1,scheduled first pitch; attendance from CPBL box score
+2025-03-30,taipei_dome,國父紀念館,baseball,CPBL regular season #3: 富邦悍將 @ 中信兄弟,17:05,17148.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=3,1,scheduled first pitch; attendance from CPBL box score
+2025-04-04,taipei_dome,國父紀念館,concert,Andrea Bocelli Live in Taipei Dome,,34000.0,https://www.farglorydome.com.tw/news-detail/AndreaBocelli,1,
+2025-04-11,taipei_dome,國父紀念館,baseball,CPBL regular season #28: 味全龍 @ 統一7-ELEVEn獅,18:35,9210.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=28,1,scheduled first pitch; attendance from CPBL box score
+2025-04-12,taipei_dome,國父紀念館,baseball,CPBL regular season #29: 味全龍 @ 統一7-ELEVEn獅,16:05,13742.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=29,1,scheduled first pitch; attendance from CPBL box score
+2025-04-13,taipei_dome,國父紀念館,baseball,CPBL regular season #33: 味全龍 @ 統一7-ELEVEn獅,16:05,10230.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=33,1,scheduled first pitch; attendance from CPBL box score
+2025-04-15,taipei_dome,國父紀念館,baseball,CPBL regular season #36: 樂天桃猿 @ 味全龍,18:35,10108.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=36,1,scheduled first pitch; attendance from CPBL box score
+2025-04-16,taipei_dome,國父紀念館,baseball,CPBL regular season #38: 樂天桃猿 @ 味全龍,18:35,10006.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=38,1,scheduled first pitch; attendance from CPBL box score
+2025-04-18,taipei_dome,國父紀念館,baseball,CPBL regular season #41: 富邦悍將 @ 中信兄弟,18:35,13813.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=41,1,scheduled first pitch; attendance from CPBL box score
+2025-04-19,taipei_dome,國父紀念館,baseball,CPBL regular season #45: 富邦悍將 @ 中信兄弟,17:05,31577.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=45,1,scheduled first pitch; attendance from CPBL box score
+2025-04-20,taipei_dome,國父紀念館,baseball,CPBL regular season #48: 富邦悍將 @ 中信兄弟,15:05,25872.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=48,1,scheduled first pitch; attendance from CPBL box score
+2025-04-23,taipei_dome,國父紀念館,baseball,CPBL regular season #54: 台鋼雄鷹 @ 樂天桃猿,18:35,11155.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=54,1,scheduled first pitch; attendance from CPBL box score
+2025-04-24,taipei_dome,國父紀念館,baseball,CPBL regular season #55: 台鋼雄鷹 @ 樂天桃猿,18:35,10601.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=55,1,scheduled first pitch; attendance from CPBL box score
+2025-04-25,taipei_dome,國父紀念館,baseball,CPBL regular season #57: 中信兄弟 @ 味全龍,18:35,13567.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=57,1,scheduled first pitch; attendance from CPBL box score
+2025-04-26,taipei_dome,國父紀念館,baseball,CPBL regular season #61: 中信兄弟 @ 味全龍,17:05,29156.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=61,1,scheduled first pitch; attendance from CPBL box score
+2025-04-27,taipei_dome,國父紀念館,baseball,CPBL regular season #62: 中信兄弟 @ 味全龍,15:05,31889.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=62,1,scheduled first pitch; attendance from CPBL box score
+2025-05-17,taipei_dome,國父紀念館,other,2025 World Masters Games opening ceremony,,18000.0,https://news.ebc.net.tw/news/sport/491512,1,
+2025-05-23,taipei_dome,國父紀念館,baseball,CPBL regular season #115: 台鋼雄鷹 @ 味全龍,18:35,12691.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=115,1,scheduled first pitch; attendance from CPBL box score
+2025-05-24,taipei_dome,國父紀念館,baseball,CPBL regular season #118: 台鋼雄鷹 @ 味全龍,17:05,17018.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=118,1,scheduled first pitch; attendance from CPBL box score
+2025-05-25,taipei_dome,國父紀念館,baseball,CPBL regular season #120: 台鋼雄鷹 @ 味全龍,15:05,20167.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=120,1,scheduled first pitch; attendance from CPBL box score
+2025-05-27,taipei_dome,國父紀念館,baseball,2025 World Masters Games baseball (final-stage games),,,https://zh.wikipedia.org/wiki/臺北大巨蛋,0,zh-Wikipedia lists 5/27-28 at Dome; 5/27 not confirmed by a second source
+2025-05-28,taipei_dome,國父紀念館,baseball,2025 World Masters Games baseball gold-medal game (國體OB vs 山羊兄弟),,,https://news.tvbs.com.tw/sports/2884803,1,
+2025-06-07,taipei_dome,國父紀念館,concert,林俊傑 JJ Lin JJ20 FINAL LAP World Tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 80,000 / 2 shows"
+2025-06-08,taipei_dome,國父紀念館,concert,林俊傑 JJ Lin JJ20 FINAL LAP World Tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 80,000 / 2 shows"
+2025-06-12,taipei_dome,國父紀念館,baseball,CPBL regular season #155: 味全龍 @ 富邦悍將,18:35,13091.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=155,1,scheduled first pitch; attendance from CPBL box score
+2025-06-13,taipei_dome,國父紀念館,baseball,CPBL regular season #158: 味全龍 @ 富邦悍將,18:35,17268.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=158,1,scheduled first pitch; attendance from CPBL box score
+2025-06-14,taipei_dome,國父紀念館,baseball,CPBL regular season #162: 樂天桃猿 @ 富邦悍將,17:05,30018.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=162,1,scheduled first pitch; attendance from CPBL box score
+2025-06-15,taipei_dome,國父紀念館,baseball,CPBL regular season #164: 樂天桃猿 @ 富邦悍將,16:05,34800.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=164,1,scheduled first pitch; attendance from CPBL box score
+2025-06-27,taipei_dome,國父紀念館,concert,五月天 Mayday 回到那一天 25th anniversary tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 320,000 / 8 shows"
+2025-06-28,taipei_dome,國父紀念館,concert,五月天 Mayday 回到那一天 25th anniversary tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 320,000 / 8 shows"
+2025-06-29,taipei_dome,國父紀念館,concert,五月天 Mayday 回到那一天 25th anniversary tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 320,000 / 8 shows"
+2025-07-04,taipei_dome,國父紀念館,concert,五月天 Mayday 回到那一天 25th anniversary tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 320,000 / 8 shows"
+2025-07-05,taipei_dome,國父紀念館,concert,五月天 Mayday 回到那一天 25th anniversary tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 320,000 / 8 shows"
+2025-07-06,taipei_dome,國父紀念館,concert,五月天 Mayday 回到那一天 25th anniversary tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 320,000 / 8 shows"
+2025-07-11,taipei_dome,國父紀念館,concert,五月天 Mayday 回到那一天 25th anniversary tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 320,000 / 8 shows"
+2025-07-12,taipei_dome,國父紀念館,concert,五月天 Mayday 回到那一天 25th anniversary tour,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 320,000 / 8 shows"
+2025-07-19,taipei_dome,國父紀念館,baseball,CPBL All-Star Game #1: 中華隊 @ 明星隊,18:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=B&gameSno=1,1,scheduled first pitch
+2025-07-20,taipei_dome,國父紀念館,baseball,CPBL All-Star Game #2: 明星隊 @ 中華隊,16:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=B&gameSno=2,1,scheduled first pitch
+2025-07-22,taipei_dome,國父紀念館,baseball,CPBL regular season #211: 樂天桃猿 @ 味全龍,18:35,10177.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=211,1,scheduled first pitch; attendance from CPBL box score
+2025-07-23,taipei_dome,國父紀念館,baseball,CPBL regular season #213: 樂天桃猿 @ 味全龍,18:35,10679.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=213,1,scheduled first pitch; attendance from CPBL box score
+2025-07-25,taipei_dome,國父紀念館,baseball,CPBL regular season #219: 中信兄弟 @ 統一7-ELEVEn獅,18:35,17711.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=219,1,scheduled first pitch; attendance from CPBL box score
+2025-07-26,taipei_dome,國父紀念館,baseball,CPBL regular season #220: 中信兄弟 @ 統一7-ELEVEn獅,16:05,24932.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=220,1,scheduled first pitch; attendance from CPBL box score
+2025-07-27,taipei_dome,國父紀念館,baseball,CPBL regular season #223: 中信兄弟 @ 統一7-ELEVEn獅,16:05,18725.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=223,1,scheduled first pitch; attendance from CPBL box score
+2025-07-29,taipei_dome,國父紀念館,baseball,CPBL regular season #227: 樂天桃猿 @ 富邦悍將,18:35,13856.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=227,1,scheduled first pitch; attendance from CPBL box score
+2025-07-30,taipei_dome,國父紀念館,baseball,CPBL regular season #229: 樂天桃猿 @ 富邦悍將,18:35,15012.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=229,1,scheduled first pitch; attendance from CPBL box score
+2025-08-01,taipei_dome,國父紀念館,baseball,CPBL regular season #232: 樂天桃猿 @ 中信兄弟,18:35,19596.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=232,1,scheduled first pitch; attendance from CPBL box score
+2025-08-02,taipei_dome,國父紀念館,baseball,CPBL regular season #236: 樂天桃猿 @ 中信兄弟,17:05,40000.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=236,1,scheduled first pitch; attendance from CPBL box score
+2025-08-03,taipei_dome,國父紀念館,baseball,CPBL regular season #238: 樂天桃猿 @ 中信兄弟,15:05,36808.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=238,1,scheduled first pitch; attendance from CPBL box score
+2025-08-05,taipei_dome,國父紀念館,baseball,CPBL regular season #242: 中信兄弟 @ 味全龍,18:35,12079.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=242,1,scheduled first pitch; attendance from CPBL box score
+2025-08-06,taipei_dome,國父紀念館,baseball,CPBL regular season #245: 中信兄弟 @ 味全龍,18:35,12989.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=245,1,scheduled first pitch; attendance from CPBL box score
+2025-08-08,taipei_dome,國父紀念館,baseball,CPBL regular season #247: 味全龍 @ 樂天桃猿,18:35,10156.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=247,1,scheduled first pitch; attendance from CPBL box score
+2025-08-09,taipei_dome,國父紀念館,baseball,CPBL regular season #251: 味全龍 @ 樂天桃猿,17:05,18802.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=251,1,scheduled first pitch; attendance from CPBL box score
+2025-08-10,taipei_dome,國父紀念館,baseball,CPBL regular season #254: 味全龍 @ 樂天桃猿,14:05,19671.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=254,1,scheduled first pitch; attendance from CPBL box score
+2025-08-12,taipei_dome,國父紀念館,baseball,CPBL regular season #257: 台鋼雄鷹 @ 樂天桃猿,18:35,9674.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=257,1,scheduled first pitch; attendance from CPBL box score
+2025-08-13,taipei_dome,國父紀念館,baseball,CPBL regular season #259: 台鋼雄鷹 @ 樂天桃猿,18:35,9292.0,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=259,1,scheduled first pitch; attendance from CPBL box score
+2025-08-15,taipei_dome,國父紀念館,baseball,CPBL regular season #262: 中信兄弟 @ 富邦悍將,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=262,1,scheduled first pitch
+2025-08-16,taipei_dome,國父紀念館,baseball,CPBL regular season #266: 中信兄弟 @ 富邦悍將,17:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=266,1,scheduled first pitch
+2025-08-17,taipei_dome,國父紀念館,baseball,CPBL regular season #269: 中信兄弟 @ 富邦悍將,16:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=269,1,scheduled first pitch
+2025-08-22,taipei_dome,國父紀念館,baseball,CPBL regular season #279: 台鋼雄鷹 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=279,1,scheduled first pitch
+2025-08-23,taipei_dome,國父紀念館,baseball,CPBL regular season #282: 台鋼雄鷹 @ 中信兄弟,17:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=282,1,scheduled first pitch
+2025-08-24,taipei_dome,國父紀念館,baseball,CPBL regular season #283: 台鋼雄鷹 @ 中信兄弟,15:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=283,1,scheduled first pitch
+2025-08-27,taipei_dome,國父紀念館,baseball,CPBL regular season #290: 樂天桃猿 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=290,1,scheduled first pitch
+2025-08-28,taipei_dome,國父紀念館,baseball,CPBL regular season #291: 樂天桃猿 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=291,1,scheduled first pitch
+2025-08-29,taipei_dome,國父紀念館,baseball,CPBL regular season #292: 中信兄弟 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=292,1,scheduled first pitch
+2025-08-30,taipei_dome,國父紀念館,baseball,CPBL regular season #297: 中信兄弟 @ 味全龍,17:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=297,1,scheduled first pitch
+2025-08-31,taipei_dome,國父紀念館,baseball,CPBL regular season #298: 中信兄弟 @ 味全龍,15:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=298,1,scheduled first pitch
+2025-09-02,taipei_dome,國父紀念館,baseball,CPBL regular season #302: 味全龍 @ 樂天桃猿,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=302,1,scheduled first pitch
+2025-09-03,taipei_dome,國父紀念館,baseball,CPBL regular season #304: 味全龍 @ 樂天桃猿,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=304,1,scheduled first pitch
+2025-09-05,taipei_dome,國父紀念館,baseball,CPBL regular season #309: 台鋼雄鷹 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=309,1,scheduled first pitch
+2025-09-06,taipei_dome,國父紀念館,baseball,CPBL regular season #312: 台鋼雄鷹 @ 味全龍,17:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=312,1,scheduled first pitch
+2025-09-07,taipei_dome,國父紀念館,baseball,CPBL regular season #313: 台鋼雄鷹 @ 味全龍,15:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=313,1,scheduled first pitch
+2025-09-12,taipei_dome,國父紀念館,baseball,CPBL regular season #324: 中信兄弟 @ 樂天桃猿,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=324,1,scheduled first pitch
+2025-09-13,taipei_dome,國父紀念館,baseball,CPBL regular season #327: 中信兄弟 @ 樂天桃猿,17:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=327,1,scheduled first pitch
+2025-09-14,taipei_dome,國父紀念館,baseball,CPBL regular season #328: 中信兄弟 @ 樂天桃猿,14:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=328,1,scheduled first pitch
+2025-09-18,taipei_dome,國父紀念館,baseball,CPBL regular season #336: 統一7-ELEVEn獅 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=336,1,scheduled first pitch
+2025-09-19,taipei_dome,國父紀念館,baseball,CPBL regular season #339: 統一7-ELEVEn獅 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=339,1,scheduled first pitch
+2025-09-20,taipei_dome,國父紀念館,baseball,CPBL regular season #341: 台鋼雄鷹 @ 富邦悍將,17:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=341,1,scheduled first pitch
+2025-09-21,taipei_dome,國父紀念館,baseball,CPBL regular season #344: 台鋼雄鷹 @ 富邦悍將,16:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=344,1,scheduled first pitch
+2025-09-25,taipei_dome,國父紀念館,baseball,CPBL regular season #351: 樂天桃猿 @ 台鋼雄鷹,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=351,1,scheduled first pitch
+2025-09-26,taipei_dome,國父紀念館,baseball,CPBL regular season #354: 樂天桃猿 @ 台鋼雄鷹,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=354,1,scheduled first pitch
+2025-09-27,taipei_dome,國父紀念館,baseball,CPBL regular season #355: 統一7-ELEVEn獅 @ 台鋼雄鷹,16:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=355,1,scheduled first pitch
+2025-09-28,taipei_dome,國父紀念館,baseball,CPBL regular season #358: 統一7-ELEVEn獅 @ 台鋼雄鷹,15:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=A&gameSno=358,1,scheduled first pitch
+2025-10-18,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #1: 樂天桃猿 @ 中信兄弟,17:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=C&gameSno=1,1,scheduled first pitch
+2025-10-19,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #2: 樂天桃猿 @ 中信兄弟,17:05,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=C&gameSno=2,1,scheduled first pitch
+2025-10-21,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #3: 中信兄弟 @ 樂天桃猿,18:35,,https://www.cpbl.com.tw/box/index?year=2025&kindCode=C&gameSno=3,1,scheduled first pitch
+2025-11-01,taipei_dome,國父紀念館,concert,G-DRAGON 2025 World Tour Übermensch Encore,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 80,000 / 2 shows"
+2025-11-02,taipei_dome,國父紀念館,concert,G-DRAGON 2025 World Tour Übermensch Encore,,40000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 80,000 / 2 shows"
+2025-11-14,taipei_dome,國父紀念館,concert,SUPER JUNIOR SUPER SHOW 10,,30000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 90,000 / 3 shows"
+2025-11-15,taipei_dome,國父紀念館,concert,SUPER JUNIOR SUPER SHOW 10,,30000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 90,000 / 3 shows"
+2025-11-16,taipei_dome,國父紀念館,concert,SUPER JUNIOR SUPER SHOW 10,,30000.0,https://zh.wikipedia.org/wiki/臺北大巨蛋,1,"attendance = reported total 90,000 / 3 shows"
+2025-11-22,taipei_dome,國父紀念館,concert,臺北大巨蛋 民歌大團圓 (campus folk 50th anniv.),,40000.0,https://n.yam.com/Article/20251125421006,1,7+ hour show
+2025-11-23,taipei_dome,國父紀念館,other,味全龍 2025 年度感謝祭 (fan appreciation day),14:00,,https://news.tvbs.com.tw/sports/3031734,1,part of 臺北大巨蛋拾光祭
+2025-12-06,taipei_dome,國父紀念館,concert,NCT DREAM THE DREAM SHOW 4: DREAM THE FUTURE,18:00,,https://www.livenation.com.tw/en/event/2025-nct-dream-tour-the-dream-show-4-dream-the-future-in-taipei-taipei-tickets-edp1610095,1,
+2025-12-30,taipei_dome,國父紀念館,concert,蔡依林 Jolin Tsai PLEASURE World Tour,19:30,40000.0,https://www.nownews.com/news/6754453,1,"12/31 = New Year's Eve show; attendance = reported total 120,000 / 3 shows"
+2025-12-31,taipei_dome,國父紀念館,concert,蔡依林 Jolin Tsai PLEASURE World Tour,19:30,40000.0,https://www.nownews.com/news/6754453,1,"12/31 = New Year's Eve show; attendance = reported total 120,000 / 3 shows"
+2026-01-01,taipei_dome,國父紀念館,concert,蔡依林 Jolin Tsai PLEASURE World Tour,19:30,40000.0,https://www.nownews.com/news/6754453,1,"12/31 = New Year's Eve show; attendance = reported total 120,000 / 3 shows"
+2026-01-10,taipei_dome,國父紀念館,other,第40屆 Golden Disc Awards (金唱片獎) - K-pop awards show,,33000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,listed as 演唱會 on Dome calendar
+2026-01-18,taipei_dome,國父紀念館,concert,"喬山五十 動轉未來 感恩慈善演唱會 (corporate, free tickets)",,35000.0,https://n.yam.com/Article/20260120129943,1,
+2026-01-31,taipei_dome,國父紀念館,concert,TOMORROW X TOGETHER World Tour ACT: TOMORROW,,25000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 50,000 / 2 shows"
+2026-02-01,taipei_dome,國父紀念館,concert,TOMORROW X TOGETHER World Tour ACT: TOMORROW,,25000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 50,000 / 2 shows"
+2026-02-12,taipei_dome,國父紀念館,other,鴻海運動嘉年華 2026 Foxconn sports carnival (corporate),,,https://www.mirrormedia.mg/story/20260212fin004,0,date from news coverage only
+2026-02-25,taipei_dome,國父紀念館,baseball,2026 台日棒球國際交流賽: 福岡軟銀鷹 vs 中信兄弟,19:00,17560.0,https://www.nownews.com/news/6789933,1,also on official Dome calendar
+2026-02-26,taipei_dome,國父紀念館,baseball,2026 台日棒球國際交流賽: 福岡軟銀鷹 vs 中華隊 (WBC warm-up),19:00,,https://news.tvbs.com.tw/sports/3074729,1,also on official Dome calendar
+2026-02-27,taipei_dome,國父紀念館,baseball,2026 台日棒球國際交流賽: 北海道日本火腿 vs 中華隊 (WBC warm-up),15:00,,https://news.tvbs.com.tw/sports/3074729,1,also on official Dome calendar
+2026-02-28,taipei_dome,國父紀念館,baseball,2026 台日棒球國際交流賽: 北海道日本火腿 vs CPBL team,15:00,,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,date on official Dome calendar; opponent unconfirmed
+2026-03-05,taipei_dome,國父紀念館,other,WBC 2026 public-viewing party (園區-世界棒球經典賽直播派對),,,https://www.taipeidome.com.tw/Web/Dome/Calendar,0,listed on Dome calendar as 園區 (park) event; may be outside the arena
+2026-03-06,taipei_dome,國父紀念館,other,WBC 2026 public-viewing party (園區-世界棒球經典賽直播派對),,,https://www.taipeidome.com.tw/Web/Dome/Calendar,0,listed on Dome calendar as 園區 (park) event; may be outside the arena
+2026-03-07,taipei_dome,國父紀念館,concert,i-dle World Tour Syncopation,,36000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,WBC public-viewing party also listed in the Dome park that day
+2026-03-08,taipei_dome,國父紀念館,other,WBC 2026 public-viewing party (園區-世界棒球經典賽直播派對),,,https://www.taipeidome.com.tw/Web/Dome/Calendar,0,listed on Dome calendar as 園區 (park) event; may be outside the arena
+2026-03-20,taipei_dome,國父紀念館,concert,TWICE THIS IS FOR World Tour,,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 120,000 / 3 shows"
+2026-03-21,taipei_dome,國父紀念館,concert,TWICE THIS IS FOR World Tour,,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 120,000 / 3 shows"
+2026-03-22,taipei_dome,國父紀念館,concert,TWICE THIS IS FOR World Tour,,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 120,000 / 3 shows"
+2026-03-28,taipei_dome,國父紀念館,baseball,CPBL regular season #1: 中信兄弟 @ 樂天桃猿,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=1,1,scheduled first pitch
+2026-03-29,taipei_dome,國父紀念館,baseball,CPBL regular season #3: 味全龍 @ 樂天桃猿,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=3,1,scheduled first pitch
+2026-04-09,taipei_dome,國父紀念館,concert,G.E.M. 鄧紫棋 I AM GLORIA World Tour 2.0,,37500.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 150,000 / 4 shows"
+2026-04-10,taipei_dome,國父紀念館,concert,G.E.M. 鄧紫棋 I AM GLORIA World Tour 2.0,,37500.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 150,000 / 4 shows"
+2026-04-11,taipei_dome,國父紀念館,concert,G.E.M. 鄧紫棋 I AM GLORIA World Tour 2.0,,37500.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 150,000 / 4 shows"
+2026-04-12,taipei_dome,國父紀念館,concert,G.E.M. 鄧紫棋 I AM GLORIA World Tour 2.0,,37500.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 150,000 / 4 shows"
+2026-04-25,taipei_dome,國父紀念館,concert,ONE OK ROCK DETOX Asia Tour 2026,,35000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 70,000 / 2 shows"
+2026-04-26,taipei_dome,國父紀念館,concert,ONE OK ROCK DETOX Asia Tour 2026,,35000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 70,000 / 2 shows"
+2026-05-01,taipei_dome,國父紀念館,baseball,CPBL regular season #72: 中信兄弟 @ 台鋼雄鷹,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=72,1,scheduled first pitch
+2026-05-02,taipei_dome,國父紀念館,baseball,CPBL regular season #75: 中信兄弟 @ 台鋼雄鷹,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=75,1,scheduled first pitch
+2026-05-03,taipei_dome,國父紀念館,baseball,CPBL regular season #77: 中信兄弟 @ 台鋼雄鷹,15:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=77,1,scheduled first pitch
+2026-05-05,taipei_dome,國父紀念館,baseball,CPBL regular season #81: 中信兄弟 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=81,1,scheduled first pitch
+2026-05-06,taipei_dome,國父紀念館,baseball,CPBL regular season #83: 中信兄弟 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=83,1,scheduled first pitch
+2026-05-15,taipei_dome,國父紀念館,concert,孫燕姿 Stefanie Sun 就在日落以後 tour,,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"5/16 rest day; attendance = reported total 80,000 / 2 shows"
+2026-05-17,taipei_dome,國父紀念館,concert,孫燕姿 Stefanie Sun 就在日落以後 tour,,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"5/16 rest day; attendance = reported total 80,000 / 2 shows"
+2026-05-22,taipei_dome,國父紀念館,baseball,CPBL regular season #114: 味全龍 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=114,1,scheduled first pitch
+2026-05-23,taipei_dome,國父紀念館,baseball,CPBL regular season #118: 味全龍 @ 中信兄弟,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=118,1,scheduled first pitch
+2026-05-24,taipei_dome,國父紀念館,baseball,CPBL regular season #119: 味全龍 @ 中信兄弟,15:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=119,1,scheduled first pitch
+2026-05-26,taipei_dome,國父紀念館,baseball,CPBL regular season #122: 富邦悍將 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=122,1,scheduled first pitch
+2026-05-27,taipei_dome,國父紀念館,baseball,CPBL regular season #124: 富邦悍將 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=124,1,scheduled first pitch
+2026-05-29,taipei_dome,國父紀念館,baseball,CPBL regular season #129: 中信兄弟 @ 富邦悍將,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=129,1,scheduled first pitch
+2026-05-30,taipei_dome,國父紀念館,baseball,CPBL regular season #132: 中信兄弟 @ 富邦悍將,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=132,1,scheduled first pitch
+2026-05-31,taipei_dome,國父紀念館,baseball,CPBL regular season #135: 中信兄弟 @ 富邦悍將,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=135,1,scheduled first pitch
+2026-06-02,taipei_dome,國父紀念館,baseball,CPBL regular season #137: 統一7-ELEVEn獅 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=137,1,scheduled first pitch
+2026-06-03,taipei_dome,國父紀念館,baseball,CPBL regular season #138: 統一7-ELEVEn獅 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=138,1,scheduled first pitch
+2026-06-05,taipei_dome,國父紀念館,baseball,CPBL regular season #143: 富邦悍將 @ 統一7-ELEVEn獅,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=143,1,scheduled first pitch
+2026-06-06,taipei_dome,國父紀念館,baseball,CPBL regular season #145: 富邦悍將 @ 統一7-ELEVEn獅,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=145,1,scheduled first pitch
+2026-06-07,taipei_dome,國父紀念館,baseball,CPBL regular season #148: 富邦悍將 @ 統一7-ELEVEn獅,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=148,1,scheduled first pitch
+2026-06-14,taipei_dome,國父紀念館,other,Rotary International Convention 2026 opening session,,37000.0,https://www.ettoday.net/news/20260614/3183331.htm,1,convention ran 6/13-17 (Dome + Nangang); only 6/14 confirmed at Dome
+2026-07-03,taipei_dome,國父紀念館,concert,五月天 Mayday #5525+2 回到那一天 (重回大巨蛋版),,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 280,000 / 7 shows"
+2026-07-04,taipei_dome,國父紀念館,concert,五月天 Mayday #5525+2 回到那一天 (重回大巨蛋版),,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 280,000 / 7 shows"
+2026-07-05,taipei_dome,國父紀念館,concert,五月天 Mayday #5525+2 回到那一天 (重回大巨蛋版),,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 280,000 / 7 shows"
+2026-07-08,taipei_dome,國父紀念館,concert,五月天 Mayday #5525+2 回到那一天 (重回大巨蛋版),,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 280,000 / 7 shows"
+2026-07-12,taipei_dome,國父紀念館,concert,五月天 Mayday #5525+2 回到那一天 (重回大巨蛋版),,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 280,000 / 7 shows"
+2026-07-12,taipei_dome,國父紀念館,concert,五月天 Mayday #5525+2 回到那一天 (重回大巨蛋版)（7/11 延期場 12:00）,12:00,40000.0,https://newtalk.tw/news/view/2026-07-09/1046119,1,postponed from 2026-07-11 (Typhoon 巴威 day-off); 07-12 had two shows
+2026-07-13,taipei_dome,國父紀念館,concert,五月天 Mayday #5525+2 回到那一天 (重回大巨蛋版),19:00,40000.0,https://newtalk.tw/news/view/2026-07-09/1046119,1,postponed from 2026-07-10 (Typhoon 巴威 day-off)
+2026-07-18,taipei_dome,國父紀念館,baseball,CPBL All-Star Game #1: 中華隊 @ 明星隊,18:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=B&gameSno=1,1,scheduled first pitch
+2026-07-19,taipei_dome,國父紀念館,baseball,CPBL All-Star Game #2: 明星隊 @ 中華隊,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=B&gameSno=2,1,scheduled first pitch
+2026-07-21,taipei_dome,國父紀念館,baseball,CPBL regular season #212: 樂天桃猿 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=212,1,scheduled first pitch
+2026-07-22,taipei_dome,國父紀念館,baseball,CPBL regular season #214: 樂天桃猿 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=214,1,scheduled first pitch
+2026-07-24,taipei_dome,國父紀念館,baseball,CPBL regular season #219: 富邦悍將 @ 樂天桃猿,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=219,1,scheduled first pitch
+2026-07-25,taipei_dome,國父紀念館,baseball,CPBL regular season #222: 富邦悍將 @ 樂天桃猿,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=222,1,scheduled first pitch
+2026-07-26,taipei_dome,國父紀念館,baseball,CPBL regular season #225: 富邦悍將 @ 樂天桃猿,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=225,1,scheduled first pitch
+2026-07-28,taipei_dome,國父紀念館,baseball,CPBL regular season #226: 味全龍 @ 富邦悍將,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=226,1,scheduled first pitch
+2026-07-29,taipei_dome,國父紀念館,baseball,CPBL regular season #228: 味全龍 @ 富邦悍將,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=228,1,scheduled first pitch
+2026-07-31,taipei_dome,國父紀念館,baseball,CPBL regular season #233: 中信兄弟 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=233,1,scheduled first pitch
+2026-08-01,taipei_dome,國父紀念館,baseball,CPBL regular season #237: 中信兄弟 @ 味全龍,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=237,1,scheduled first pitch
+2026-08-02,taipei_dome,國父紀念館,baseball,CPBL regular season #238: 中信兄弟 @ 味全龍,15:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=238,1,scheduled first pitch
+2026-08-11,taipei_dome,國父紀念館,concert,aespa LIVE TOUR SYNK: COMPLæXITY,,37000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,
+2026-08-14,taipei_dome,國父紀念館,baseball,CPBL regular season #263: 樂天桃猿 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=263,1,scheduled first pitch
+2026-08-15,taipei_dome,國父紀念館,baseball,CPBL regular season #266: 樂天桃猿 @ 味全龍,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=266,1,scheduled first pitch
+2026-08-16,taipei_dome,國父紀念館,baseball,CPBL regular season #268: 樂天桃猿 @ 味全龍,15:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=268,1,scheduled first pitch
+2026-08-19,taipei_dome,國父紀念館,baseball,CPBL regular season #275: 中信兄弟 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=275,1,scheduled first pitch
+2026-08-20,taipei_dome,國父紀念館,baseball,CPBL regular season #276: 中信兄弟 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=276,1,scheduled first pitch
+2026-08-21,taipei_dome,國父紀念館,baseball,CPBL regular season #278: 中信兄弟 @ 統一7-ELEVEn獅,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=278,1,scheduled first pitch
+2026-08-22,taipei_dome,國父紀念館,baseball,CPBL regular season #281: 中信兄弟 @ 統一7-ELEVEn獅,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=281,1,scheduled first pitch
+2026-08-23,taipei_dome,國父紀念館,baseball,CPBL regular season #284: 中信兄弟 @ 統一7-ELEVEn獅,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=284,1,scheduled first pitch
+2026-08-25,taipei_dome,國父紀念館,baseball,CPBL regular season #286: 樂天桃猿 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=286,1,scheduled first pitch
+2026-08-26,taipei_dome,國父紀念館,baseball,CPBL regular season #288: 樂天桃猿 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=288,1,scheduled first pitch
+2026-08-28,taipei_dome,國父紀念館,baseball,CPBL regular season #293: 統一7-ELEVEn獅 @ 樂天桃猿,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=293,1,scheduled first pitch
+2026-08-29,taipei_dome,國父紀念館,baseball,CPBL regular season #296: 統一7-ELEVEn獅 @ 樂天桃猿,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=296,1,scheduled first pitch
+2026-08-30,taipei_dome,國父紀念館,baseball,CPBL regular season #300: 統一7-ELEVEn獅 @ 樂天桃猿,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=300,1,scheduled first pitch
+2026-09-01,taipei_dome,國父紀念館,baseball,CPBL regular season #301: 統一7-ELEVEn獅 @ 富邦悍將,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=301,1,scheduled first pitch
+2026-09-02,taipei_dome,國父紀念館,baseball,CPBL regular season #303: 統一7-ELEVEn獅 @ 富邦悍將,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=303,1,scheduled first pitch
+2026-09-04,taipei_dome,國父紀念館,baseball,CPBL regular season #307: 樂天桃猿 @ 富邦悍將,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=307,1,scheduled first pitch
+2026-09-05,taipei_dome,國父紀念館,baseball,CPBL regular season #311: 樂天桃猿 @ 富邦悍將,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=311,1,scheduled first pitch
+2026-09-06,taipei_dome,國父紀念館,baseball,CPBL regular season #313: 樂天桃猿 @ 富邦悍將,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=313,1,scheduled first pitch
+2026-09-08,taipei_dome,國父紀念館,baseball,CPBL regular season #316: 富邦悍將 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=316,1,scheduled first pitch
+2026-09-09,taipei_dome,國父紀念館,baseball,CPBL regular season #318: 富邦悍將 @ 味全龍,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=318,1,scheduled first pitch
+2026-09-11,taipei_dome,國父紀念館,baseball,2026 BFA U18 Asian Baseball Championship - super round (2 games at Dome),,,https://zh.wikipedia.org/wiki/2026年亞洲青棒錦標賽,1,also on official Dome calendar
+2026-09-12,taipei_dome,國父紀念館,baseball,2026 BFA U18 Asian Baseball Championship - super round (2 games at Dome),,,https://zh.wikipedia.org/wiki/2026年亞洲青棒錦標賽,1,also on official Dome calendar
+2026-09-13,taipei_dome,國父紀念館,baseball,2026 BFA U18 Asian Baseball Championship - finals,,,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,official Dome calendar + zh-Wikipedia
+2026-09-17,taipei_dome,國父紀念館,baseball,CPBL regular season #334: 統一7-ELEVEn獅 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=334,1,scheduled first pitch
+2026-09-18,taipei_dome,國父紀念館,baseball,CPBL regular season #337: 統一7-ELEVEn獅 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=337,1,scheduled first pitch
+2026-09-19,taipei_dome,國父紀念館,baseball,CPBL regular season #341: 味全龍 @ 中信兄弟,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=341,1,scheduled first pitch
+2026-09-20,taipei_dome,國父紀念館,baseball,CPBL regular season #343: 味全龍 @ 中信兄弟,15:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=343,1,scheduled first pitch
+2026-09-24,taipei_dome,國父紀念館,baseball,CPBL regular season #346: 富邦悍將 @ 台鋼雄鷹,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=346,1,scheduled first pitch
+2026-09-25,taipei_dome,國父紀念館,baseball,CPBL regular season #349: 富邦悍將 @ 台鋼雄鷹,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=349,1,scheduled first pitch
+2026-09-26,taipei_dome,國父紀念館,baseball,CPBL regular season #352: 統一7-ELEVEn獅 @ 台鋼雄鷹,16:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=352,1,scheduled first pitch
+2026-09-27,taipei_dome,國父紀念館,baseball,CPBL regular season #355: 統一7-ELEVEn獅 @ 台鋼雄鷹,15:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=A&gameSno=355,1,scheduled first pitch
+2026-10-03,taipei_dome,國父紀念館,other,"國際佛光會 2026 世界會員代表大會 (Fo Guang Shan BLIA, religious)",,50000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,
+2026-10-09,taipei_dome,國父紀念館,concert,BIGBANG XX: COSMOS World Tour,,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 120,000 / 3 shows"
+2026-10-10,taipei_dome,國父紀念館,concert,BIGBANG XX: COSMOS World Tour,,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 120,000 / 3 shows"
+2026-10-11,taipei_dome,國父紀念館,concert,BIGBANG XX: COSMOS World Tour,,40000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,"attendance = reported total 120,000 / 3 shows"
+2026-10-17,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #1: 中信兄弟 @ 味全龍,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=C&gameSno=1,1,scheduled first pitch
+2026-10-18,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #2: 中信兄弟 @ 味全龍,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=C&gameSno=2,1,scheduled first pitch
+2026-10-20,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #3: 味全龍 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=C&gameSno=3,1,scheduled first pitch
+2026-10-21,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #4: 味全龍 @ 中信兄弟,18:35,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=C&gameSno=4,1,scheduled first pitch
+2026-10-25,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #5: 中信兄弟 @ 味全龍,17:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=C&gameSno=5,1,scheduled first pitch
+2026-10-26,taipei_dome,國父紀念館,baseball,CPBL Taiwan Series #6: 中信兄弟 @ 味全龍,15:05,,https://www.cpbl.com.tw/box/index?year=2026&kindCode=C&gameSno=6,1,scheduled first pitch
+2026-10-31,taipei_dome,國父紀念館,concert,傳說對決 GCS 2026 summer finals + 十週年演唱會 (esports + concert),,30000.0,https://www.taipeidome.com.tw/Web/Dome/Calendar,1,

@@ -1,0 +1,6 @@
+﻿table model_table_all.pkl: 2023-01-10 .. 2026-10-31, features 50
+== MAIN: fit 2,711,667 rows (from 2023-01-10), score 2026-01-01..2026-10-31 759,864 rows
+  xgb_l1w: 444s
+  MAIN: baseline 11.31  model 6.19  network-day 2.51  {'holiday': 12.47, 'normal': 5.68, 'typhoon_after': 9.98, 'typhoon_off': 53.7}
+  2026H1: baseline 10.97  model 6.09  network-day 2.39  {'holiday': 12.75, 'normal': 5.67}
+  2026H2: baseline 11.82  model 6.34  network-day 2.69  {'holiday': 11.56, 'normal': 5.7, 'typhoon_after': 9.98, 'typhoon_off': 53.7}

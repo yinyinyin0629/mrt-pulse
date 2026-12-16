@@ -1,0 +1,10 @@
+﻿date,venue,station,event_type,event_name,start_time,est_attendance,source_url,verified,note
+2023-11-18,taipei_dome,國父紀念館,baseball,Taipei Dome public test game (Home Run 台北大巨蛋預備賽): 亞錦賽中華隊 vs U23世界盃培訓隊,13:00,13000,https://www.cna.com.tw/news/aspt/202311180134.aspx,1,"first public event; free entry, about 13,000 (CNA/PTS/TVBS); closed-door test on 11/9 (some reports 11/14) excluded"
+2023-12-02,taipei_dome,國父紀念館,other,Taipei Dome opening ceremony / first pitch by 王貞治 (VIP tour),,,https://www.cna.com.tw/news/aspt/202312025003.aspx,1,"invited guests only, non-public; small crowd"
+2023-12-03,taipei_dome,國父紀念館,baseball,2023 Asian Baseball Championship: KOR vs TPE,18:00,16647,https://en.wikipedia.org/wiki/2023_Asian_Baseball_Championship,1,opening game; official crowd
+2023-12-04,taipei_dome,國父紀念館,baseball,2023 Asian Baseball Championship: THA vs PHI; PAK vs JPN 18:30,12:30,7600,https://en.wikipedia.org/wiki/2023_Asian_Baseball_Championship,1,two games; attendance = sum 1422+6178
+2023-12-05,taipei_dome,國父紀念館,baseball,2023 Asian Baseball Championship: PAK vs PHI; JPN vs THA 18:30,12:30,7420,https://en.wikipedia.org/wiki/2023_Asian_Baseball_Championship,1,two games; attendance = sum 806+6614
+2023-12-06,taipei_dome,國父紀念館,baseball,2023 Asian Baseball Championship: THA vs PAK; PHI vs JPN 18:30,12:30,11628,https://en.wikipedia.org/wiki/2023_Asian_Baseball_Championship,1,two games; attendance = sum 2004+9624
+2023-12-08,taipei_dome,國父紀念館,baseball,2023 Asian Baseball Championship: PHI vs KOR; JPN vs TPE 18:30,12:30,16307,https://en.wikipedia.org/wiki/2023_Asian_Baseball_Championship,1,two games; attendance = sum 763+15544
+2023-12-09,taipei_dome,國父紀念館,baseball,2023 Asian Baseball Championship: KOR vs JPN; PHI vs TPE 18:30,12:30,24861,https://en.wikipedia.org/wiki/2023_Asian_Baseball_Championship,1,two games; attendance = sum 8563+16298
+2023-12-10,taipei_dome,國父紀念館,baseball,2023 Asian Baseball Championship: bronze PHI vs KOR; final TPE vs JPN 18:30,12:30,24021,https://en.wikipedia.org/wiki/2023_Asian_Baseball_Championship,1,two games; attendance = sum 3008+21013

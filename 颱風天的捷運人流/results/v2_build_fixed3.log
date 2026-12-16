@@ -1,0 +1,11 @@
+﻿including 2023 from monthly_hist
+closed station-days: 810 ({'中原': 252, '板新': 252, '橋和': 252, '中和': 3, '景平': 3, '秀朗橋': 3, '十四張': 3, '西湖': 2})
+closed station-days known in advance (dropped): 737
+event features: 2,424 station-days from 6 file(s)
+med4 filled from older clean history: 16,800 rows
+weather: forecast gaps before 2023-01-01 00:00:00 filled with observations
+rows 3,484,446  cols 82  calendar=True  weather=True  -> model_table_allwx.pkl
+split
+train    2723427
+val       452319
+test      308700

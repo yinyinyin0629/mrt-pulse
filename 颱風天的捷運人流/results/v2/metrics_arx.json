@@ -1,0 +1,53 @@
+{
+ "val": {
+  "network_day_wape": 3.39,
+  "by_day_type": {
+   "holiday": 6.54,
+   "normal": 3.19
+  }
+ },
+ "test": {
+  "network_day_wape": 4.45,
+  "by_day_type": {
+   "normal": 3.94,
+   "typhoon_off": 40.87,
+   "typhoon_after": 6.27,
+   "holiday": 9.77
+  }
+ },
+ "coefficients_test_fit": {
+  "const": 10.081,
+  "is_workday": 2.182,
+  "is_makeup_workday": -2.055,
+  "pre_long_holiday": 0.009,
+  "post_long_holiday": 0.011,
+  "typhoon_off": -1.648,
+  "typhoon_p1": 0.128,
+  "nye": 0.258,
+  "labor_day": -0.185,
+  "weekday_off": 1.888,
+  "cny": -0.055,
+  "chuxi": -0.559,
+  "long_weekend": -0.07,
+  "zhongyuan": -0.111,
+  "vac_mismatch": -0.025,
+  "warn_gust": -0.0,
+  "fc_precip_day": -0.002,
+  "fc_wet_hours_day": 0.001,
+  "holiday": 0.02,
+  "hol_春節": -0.055,
+  "hol_清明兒童": -0.042,
+  "hol_端午": -0.152,
+  "hol_中秋": -0.189,
+  "hol_國慶": 0.008,
+  "ly_1": 0.078,
+  "ly_7": 0.053,
+  "ly_14": 0.031,
+  "dow_1": 0.005,
+  "dow_2": 0.013,
+  "dow_3": 0.018,
+  "dow_4": 0.085,
+  "dow_5": 2.053,
+  "dow_6": 1.901
+ }
+}

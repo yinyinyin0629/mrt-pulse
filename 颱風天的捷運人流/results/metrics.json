@@ -1,0 +1,20 @@
+{
+  "normal_oct": {
+    "base_day": 3.55,
+    "lgbm_day": 3.36,
+    "base_sh": 8.7,
+    "lgbm_sh": 9.2
+  },
+  "normal_all": {
+    "base_day": 3.68,
+    "lgbm_day": 2.82,
+    "base_sh": 10.0,
+    "lgbm_sh": 9.8
+  },
+  "holiday": {
+    "base_day": 34.43,
+    "lgbm_day": 13.6,
+    "base_sh": 76.8,
+    "lgbm_sh": 24.8
+  }
+}

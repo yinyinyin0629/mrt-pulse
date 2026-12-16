@@ -1,0 +1,46 @@
+{
+ "val": {
+  "lstm": {
+   "station_hour_wape": 7.81,
+   "station_day_wape": 4.78,
+   "network_day_wape": 3.08,
+   "by_day_type": {
+    "holiday": 17.55,
+    "normal": 7.19
+   },
+   "days_by_type": {
+    "holiday": 15,
+    "normal": 166
+   },
+   "by_station_type": {
+    "commute": 7.31,
+    "mixed": 7.58,
+    "leisure": 8.83
+   }
+  }
+ },
+ "test": {
+  "lstm": {
+   "station_hour_wape": 8.48,
+   "station_day_wape": 5.67,
+   "network_day_wape": 3.92,
+   "by_day_type": {
+    "holiday": 15.64,
+    "normal": 7.85,
+    "typhoon_after": 12.81,
+    "typhoon_off": 44.43
+   },
+   "days_by_type": {
+    "holiday": 4,
+    "normal": 111,
+    "typhoon_after": 4,
+    "typhoon_off": 4
+   },
+   "by_station_type": {
+    "commute": 7.83,
+    "mixed": 8.1,
+    "leisure": 9.66
+   }
+  }
+ }
+}

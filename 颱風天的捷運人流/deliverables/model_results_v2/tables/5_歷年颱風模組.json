@@ -1,0 +1,92 @@
+{
+ "loto": {
+  "尼莎": {
+   "rule": 50.7,
+   "gbm": 51.9,
+   "gbm_int": 67.5,
+   "actual/sun4": 0.65
+  },
+  "利奇馬": {
+   "rule": 39.8,
+   "gbm": 46.4,
+   "gbm_int": 54.9,
+   "actual/sun4": 0.47
+  },
+  "米塔": {
+   "rule": 39.6,
+   "gbm": 36.5,
+   "gbm_int": 38.4,
+   "actual/sun4": 0.41
+  },
+  "卡努": {
+   "rule": 23.8,
+   "gbm": 22.7,
+   "gbm_int": 22.0,
+   "actual/sun4": 0.36
+  },
+  "凱米": {
+   "rule": 61.3,
+   "gbm": 50.2,
+   "gbm_int": 52.2,
+   "actual/sun4": 0.26
+  },
+  "山陀兒": {
+   "rule": 24.3,
+   "gbm": 27.3,
+   "gbm_int": 42.1,
+   "actual/sun4": 0.38
+  },
+  "康芮": {
+   "rule": 213.3,
+   "gbm": 201.9,
+   "gbm_int": 222.6,
+   "actual/sun4": 0.12
+  }
+ },
+ "loto_pooled": {
+  "rule": 46.74,
+  "gbm": 46.05,
+  "gbm_int": 55.06
+ },
+ "test": {
+  "all": {
+   "rule": 53.7,
+   "gbm": 80.8,
+   "gbm_int": 90.4,
+   "xgb_l1w": 55.0,
+   "ens_xgb_lstm": 39.3
+  },
+  "2026-07-10": {
+   "rule": 33.7,
+   "gbm": 28.2,
+   "gbm_int": 47.9,
+   "xgb_l1w": 62.5,
+   "ens_xgb_lstm": 39.6,
+   "pred/actual_gbm_int": 1.05
+  },
+  "2026-07-11": {
+   "rule": 184.9,
+   "gbm": 420.5,
+   "gbm_int": 439.4,
+   "xgb_l1w": 60.1,
+   "ens_xgb_lstm": 94.0,
+   "pred/actual_gbm_int": 5.39
+  },
+  "2026-10-23": {
+   "rule": 68.4,
+   "gbm": 54.6,
+   "gbm_int": 81.3,
+   "xgb_l1w": 41.8,
+   "ens_xgb_lstm": 29.5,
+   "pred/actual_gbm_int": 1.8
+  },
+  "2026-10-24": {
+   "rule": 30.1,
+   "gbm": 51.3,
+   "gbm_int": 41.7,
+   "xgb_l1w": 53.8,
+   "ens_xgb_lstm": 29.8,
+   "pred/actual_gbm_int": 1.36
+  }
+ }
+}

@@ -1,0 +1,47 @@
+﻿features (17): ['o', 'hour', 'dow', 'month', 'year', 'doy', 'months_open', 'lag7', 'lag14', 'lag21', 'lag28', 'med4', 'mean4', 'lag1d', 'st_weekend_ratio', 'st_am_share', 'st_daily_mean']
+== val: fit 1,809,276 rows, score 452,319 rows
+  lgbm: 48s
+  lgbm_ratio: 45s
+python : C:\Users\81063\.gemini\antigravity\scratch\mrt-pulse\src\v2\common.py:59: FutureWarning: The default of observ
+ed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current
+ behavior or observed=True to adopt the future default and silence this warning.
+At line:1 char:354
++ ... ion src\v2; python train_tabular.py --groups base --models b0,lgbm,lg ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\81063\...e this warning.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  sd = df.groupby(["o", "date"])[["n", m]].sum()
+C:\Users\81063\.gemini\antigravity\scratch\mrt-pulse\src\v2\common.py:59: FutureWarning: The default of observed=False 
+is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior
+ or observed=True to adopt the future default and silence this warning.
+  sd = df.groupby(["o", "date"])[["n", m]].sum()
+C:\Users\81063\.gemini\antigravity\scratch\mrt-pulse\src\v2\common.py:59: FutureWarning: The default of observed=False 
+is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior
+ or observed=True to adopt the future default and silence this warning.
+  sd = df.groupby(["o", "date"])[["n", m]].sum()
+== test: fit 2,261,595 rows, score 309,162 rows
+  lgbm: 49s
+  lgbm_ratio: 45s
+C:\Users\81063\.gemini\antigravity\scratch\mrt-pulse\src\v2\common.py:59: FutureWarning: The default of observed=False 
+is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior
+ or observed=True to adopt the future default and silence this warning.
+  sd = df.groupby(["o", "date"])[["n", m]].sum()
+C:\Users\81063\.gemini\antigravity\scratch\mrt-pulse\src\v2\common.py:59: FutureWarning: The default of observed=False 
+is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior
+ or observed=True to adopt the future default and silence this warning.
+  sd = df.groupby(["o", "date"])[["n", m]].sum()
+C:\Users\81063\.gemini\antigravity\scratch\mrt-pulse\src\v2\common.py:59: FutureWarning: The default of observed=False 
+is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior
+ or observed=True to adopt the future default and silence this warning.
+  sd = df.groupby(["o", "date"])[["n", m]].sum()
+
+[val] station-hour WAPE / by day type
+  b0           11.59  {'normal': 11.59}
+  lgbm         14.41  {'normal': 14.41}
+  lgbm_ratio   15.35  {'normal': 15.35}
+
+[test] station-hour WAPE / by day type
+  b0           12.17  {'normal': 12.17}
+  lgbm         12.38  {'normal': 12.38}
+  lgbm_ratio   12.46  {'normal': 12.46}

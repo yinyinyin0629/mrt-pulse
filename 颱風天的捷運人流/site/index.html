@@ -1,0 +1,678 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>颱風天的捷運人流</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* The group deck's MRT-signage system as a page: each section is a "stop" on its own line colour
+   (R red → BL blue → G green → O orange), with the deck's left rail, station badge, grey cards and red takeaway bar.
+   Line colours are for rails/lines; *-ink variants are the AA-safe versions used for text. */
+:root{
+  --paper:#FDFDFB; --ink:#1A1D21; --body:#4A5260; --muted:#5F6876; --card:#F1F3F5; --hair:#DDE1E6; --edge:#8E97A3;
+  --r:#D90F33; --bl:#0B6BBF; --g:#0E8F5B; --o:#D9541E;
+  --r-ink:#C40D2E; --bl-ink:#0B6BBF; --g-ink:#0B7A4D; --o-ink:#B4441A;
+  --y:#E6B800; --y-ink:#7A5C00;
+  --take:#D90F33; --down:#2F6DB5; --up:#D9541E; --neutral:#8E97A3;
+  --sans:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#121519; --ink:#E9ECEF; --body:#B8C0CA; --muted:#8E98A4; --card:#1C2127; --hair:#2B323A; --edge:#6B7581;
+  --r:#FF4D6A; --bl:#4DA3F0; --g:#2FBF86; --o:#FF8A57;
+  --r-ink:#FF6B83; --bl-ink:#6AB3F3; --g-ink:#3FCB93; --o-ink:#FF8A57;
+  --y:#F2D58A; --y-ink:#F2D58A;
+  --take:#FF5A72; --down:#6AA8F0; --up:#FF8A57; --neutral:#6B7581; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121519; --ink:#E9ECEF; --body:#B8C0CA; --muted:#8E98A4; --card:#1C2127; --hair:#2B323A; --edge:#6B7581;
+  --r:#FF4D6A; --bl:#4DA3F0; --g:#2FBF86; --o:#FF8A57;
+  --r-ink:#FF6B83; --bl-ink:#6AB3F3; --g-ink:#3FCB93; --o-ink:#FF8A57;
+  --y:#F2D58A; --y-ink:#F2D58A;
+  --take:#FF5A72; --down:#6AA8F0; --up:#FF8A57; --neutral:#6B7581; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.2}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+
+/* cover */
+.cover .eyebrow{font-size:.85rem;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.cover h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;letter-spacing:.02em}
+.cover p{margin:10px 0 0;color:var(--body);max-width:62ch}
+.route{display:flex;align-items:center;margin-top:22px;flex-wrap:wrap;row-gap:8px}
+.route a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;padding:4px 0;min-height:44px}
+.route .seg{width:46px;height:6px;border-radius:3px;margin:0 8px}
+@media (max-width:480px){.route .seg{width:16px;margin:0 6px}}
+.chip-stop{display:inline-grid;place-items:center;width:34px;height:38px;border:3px solid var(--lc);border-radius:8px;
+  font-family:var(--mono);font-size:.62rem;line-height:1;font-weight:600;background:var(--paper);color:var(--lt)}
+.chip-stop b{font-size:.95rem;color:var(--ink)}
+
+/* section = a stop on a line */
+.stop{position:relative;padding-left:34px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.stop::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:8px;border-radius:4px;background:var(--line)}
+.stop::after{content:"";position:absolute;left:-7px;top:78px;width:22px;height:22px;border-radius:50%;border:5px solid var(--line);background:var(--paper)}
+.stop-head{display:flex;align-items:center;gap:14px}
+.badge{display:inline-grid;place-items:center;width:46px;height:52px;border:3px solid var(--line);border-radius:10px;font-family:var(--mono);line-height:1.05;flex:none}
+.badge small{font-size:.7rem;color:var(--lt);font-weight:600}
+.badge b{font-size:1.15rem}
+.kicker{font-weight:700;color:var(--body)}
+.stop h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:900}
+.lead{margin:-6px 0 0;color:var(--body);max-width:68ch}
+.take{border-left:8px solid var(--take);padding:4px 0 4px 16px;font-weight:700;font-size:1.08rem;max-width:80ch;margin:0}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;min-width:0}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.pill{border:2px solid var(--edge);background:var(--paper);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+
+/* day picker */
+.picker{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.picker label{font-weight:700}
+input[type=date],select{font-family:var(--mono);padding:8px 10px;border:2px solid var(--edge);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px;max-width:100%}
+select{font-family:var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid var(--edge);background:var(--paper);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.88rem;min-height:44px}
+.chips button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.kpi .lab{font-size:.86rem;font-weight:700;color:var(--body)}
+.kpi .val{font-family:var(--sans);font-size:2.2rem;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:1rem;font-weight:700;margin-left:4px}
+.kpi .sub{font-size:.86rem;color:var(--muted)}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;border:2px solid currentColor}
+.tag.typhoon{color:var(--r-ink)} .tag.holiday,.tag.nye,.tag.makeup{color:var(--bl-ink)} .tag.after{color:var(--o-ink)} .tag.normal{color:var(--muted)}
+.daynote{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.chartbox{position:relative;height:300px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem;color:var(--body)}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.legend i.dash{border-top-style:dashed}
+details{margin-top:10px;font-size:.88rem}
+details summary{cursor:pointer;color:var(--body);font-weight:700;min-height:32px}
+
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+@media (max-width:820px){.mapgrid,.split{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--card);border-radius:14px;padding:10px;min-width:0}
+.mapbox svg{display:block;width:100%;height:auto;max-width:100%}
+.hit{fill:transparent;cursor:pointer}
+.st{stroke:var(--paper);stroke-width:1.5;pointer-events:none}
+.st.sel{stroke:var(--ink);stroke-width:3}
+.ramp{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--body)}
+.ramp>span:not(.bar){white-space:nowrap}
+.ramp span.bar{flex:1;height:10px;border-radius:5px;min-width:40px}
+.rows{display:flex;flex-direction:column}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--hair);padding:6px 0}
+.rows div span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.rows .hd{font-size:.8rem;color:var(--muted);padding-top:0}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rank ol{margin:6px 0 0;padding-left:1.3em}
+.rank li{font-size:.92rem}
+
+/* trust */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:520px){.rank{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--hair)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tbl td:first-child{font-family:var(--sans)}
+.tblwrap{overflow-x:auto}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.finds h3{font-size:1.05rem;margin-bottom:6px}
+.finds .big{font-family:var(--sans);font-size:1.9rem;font-weight:900;color:var(--o-ink)}
+/* flow animation (Y03) */
+.flowbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.flowbar input[type=range]{flex:1;min-width:160px;accent-color:var(--y-ink)}
+.flowclock{font-size:1.6rem;font-weight:600;min-width:4.2ch}
+.flowgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.flowpane{margin:0;background:var(--card);border-radius:14px;padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.flowpane figcaption{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.flowpane figcaption b{font-size:1.05rem}
+.flowcv{position:relative;width:100%;aspect-ratio:.9;max-width:100%}
+.flowcv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flowkpi{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.flowkpi .num{font-size:1.5rem;font-weight:600}
+.flowlow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.flowtop{margin:0;padding-left:1.3em;font-size:.92rem}
+.flowtop li{padding:2px 0}
+#flowMissing{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#flowMissing[hidden]{display:none}
+@media (max-width:820px){.flowgrid,.flowlow{grid-template-columns:minmax(0,1fr)}}
+footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--hair);padding-top:18px;display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="cover">
+    <div class="eyebrow">臺北捷運 · 隔日人流預測 · 2026 回放</div>
+    <h1>颱風天的捷運人流</h1>
+    <p>前一天晚上，用天氣預報、停班停課公告、節日與場館活動，預測隔天 120 個車站每一個小時的進站人數。選一天，看模型當晚的預測和實際發生了什麼。</p>
+    <nav class="route" aria-label="頁面章節">
+      <a href="#day"><span class="chip-stop" style="--lc:var(--r);--lt:var(--r-ink)">R<b>01</b></span>選一天</a><span class="seg" style="background:var(--r)"></span>
+      <a href="#map"><span class="chip-stop" style="--lc:var(--bl);--lt:var(--bl-ink)">BL<b>02</b></span>路網地圖</a><span class="seg" style="background:var(--bl)"></span>
+      <a href="#flow"><span class="chip-stop" style="--lc:var(--y);--lt:var(--y-ink)">Y<b>03</b></span>人流動起來</a><span class="seg" style="background:var(--y)"></span>
+      <a href="#year"><span class="chip-stop" style="--lc:var(--g);--lt:var(--g-ink)">G<b>04</b></span>全年走勢</a><span class="seg" style="background:var(--g)"></span>
+      <a href="#trust"><span class="chip-stop" style="--lc:var(--o);--lt:var(--o-ink)">O<b>05</b></span>可信嗎</a>
+    </nav>
+  </header>
+
+  <!-- R 01 -->
+  <section class="stop" id="day" style="--line:var(--r);--lt:var(--r-ink)">
+    <div class="stop-head"><span class="badge"><small>R</small><b>01</b></span><span class="kicker">選一天</span></div>
+    <h2 id="dayTitle">2026 年 7 月 10 日</h2>
+    <div class="picker">
+      <label for="date">日期</label>
+      <input type="date" id="date" min="2026-01-01" max="2026-10-31" value="2026-07-10">
+      <div class="chips" id="chips" role="group" aria-label="代表性的日子"></div>
+    </div>
+    <div class="daynote" id="dayNote"></div>
+    <div class="kpis">
+      <div class="card kpi"><div class="lab">前一晚的預測</div><div class="val" style="color:var(--r-ink)"><span id="kPred">–</span><small>萬</small></div><div class="sub">全網進站人次</div></div>
+      <div class="card kpi"><div class="lab">實際</div><div class="val"><span id="kAct">–</span><small>萬</small></div><div class="sub" id="kErr">–</div></div>
+      <div class="card kpi"><div class="lab">平常（基準）</div><div class="val" style="color:var(--muted)"><span id="kBase">–</span><small>萬</small></div><div class="sub">過去 4 週同星期的中位數</div></div>
+    </div>
+    <div class="card" id="hourCard">
+      <h3 style="font-size:1.1rem">全網每小時進站</h3>
+      <div class="legend" style="margin:6px 0 8px"><span><i style="border-color:var(--ink)"></i>實際</span><span><i style="border-color:var(--r)"></i>前一晚的預測</span><span id="lgBase"><i class="dash" style="border-color:var(--muted)"></i>平常</span></div>
+      <div class="chartbox"><canvas id="hourChart" role="img" aria-label="所選日期每小時進站人數：實際、預測與平常"></canvas></div>
+    </div>
+    <p class="take" id="dayTake">–</p>
+  </section>
+
+  <!-- BL 02 -->
+  <section class="stop" id="map" style="--line:var(--bl);--lt:var(--bl-ink)">
+    <div class="stop-head"><span class="badge"><small>BL</small><b>02</b></span><span class="kicker">路網地圖</span></div>
+    <h2>哪些車站會比平常空，哪些會擠</h2>
+    <p class="lead">圓圈大小是預測的進站人數，顏色是「預測 ÷ 平常」：藍色比平常少，橘色比平常多。點一個車站，或用下面的選單，右邊會顯示那一站每小時的進站。</p>
+    <div class="picker">
+      <label for="stPick">車站</label>
+      <select id="stPick"><option value="">全網</option></select>
+    </div>
+    <div class="mapgrid">
+      <div class="mapbox"><svg id="mapSvg" role="img" aria-label="臺北捷運路網，各站預測人數與平常的比例；可用上方的車站選單選站"></svg>
+        <div class="ramp" style="padding:6px 8px 4px"><span>−50%</span><span class="bar" style="background:linear-gradient(90deg,var(--down),var(--neutral))"></span><span>平常</span><span class="bar" style="background:linear-gradient(90deg,var(--neutral),var(--up))"></span><span>+50%</span></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:14px">
+        <div><div class="small muted" id="stType">點選地圖上的車站</div><h3 id="stName" style="font-size:1.4rem">全網</h3></div>
+        <div class="rows" id="stRows"></div>
+        <div id="stChartBox" hidden>
+          <div class="legend" style="margin-bottom:6px"><span><i style="border-color:var(--ink)"></i>實際</span><span><i style="border-color:var(--bl)"></i>前一晚的預測</span></div>
+          <div class="chartbox" style="height:200px"><canvas id="stChart" role="img" aria-label="所選車站每小時進站：實際與預測"></canvas></div>
+          <button id="backNet" class="pill small" type="button" style="margin-top:8px">回到全網</button>
+        </div>
+        <div class="rank">
+          <div><div class="small" style="font-weight:700" id="rankDownH">比平常少最多</div><ol id="rankDown"></ol></div>
+          <div><div class="small" style="font-weight:700" id="rankUpH">比平常多最多</div><ol id="rankUp"></ol></div>
+        </div>
+      </div>
+    </div>
+    <p class="take" id="mapTake">–</p>
+  </section>
+
+  <!-- G 03 -->
+  <!-- Y 03 -->
+  <section class="stop" id="flow" style="--line:var(--y);--lt:var(--y-ink)">
+    <div class="stop-head"><span class="badge"><small>Y</small><b>03</b></span><span class="kicker">人流動起來</span></div>
+    <h2 id="flowTitle">同一個時段，平常和這一天的路網</h2>
+    <p class="lead">把每一組起訖都照最短路線（少換線）分配到路段上。路段越粗代表這個小時經過的人越多，每個小點約 <span id="flowPer">500</span> 人次，往行進方向移動。左邊是上週同一天，右邊是這一天，兩邊同步播放。</p>
+    <div id="flowMissing" class="card" hidden></div>
+    <div id="flowBody">
+      <div class="flowbar">
+        <button id="flowPlay" class="pill" type="button" aria-label="暫停">❚❚ 暫停</button>
+        <input id="flowHour" type="range" min="0" max="20.99" step="0.01" value="3" aria-label="時段">
+        <span id="flowClock" class="num flowclock">08:00</span>
+        <div class="chips" role="group" aria-label="播放速度" id="flowSpeed">
+          <button type="button" data-s="0.5" aria-pressed="false">慢</button>
+          <button type="button" data-s="1" aria-pressed="true">1×</button>
+          <button type="button" data-s="2.5" aria-pressed="false">快</button>
+        </div>
+      </div>
+      <div class="flowgrid">
+        <figure class="flowpane">
+          <figcaption><span class="small muted">上週同一天</span><b id="flowLName">–</b></figcaption>
+          <div class="flowcv"><canvas id="flowL" aria-label="上週同一天的路網人流動畫"></canvas></div>
+          <div class="flowkpi"><span class="num" id="flowLN">–</span><span class="small muted">這個小時進站</span></div>
+        </figure>
+        <figure class="flowpane">
+          <figcaption><span class="small muted">這一天</span><b id="flowRName">–</b></figcaption>
+          <div class="flowcv"><canvas id="flowR" aria-label="所選日期的路網人流動畫"></canvas></div>
+          <div class="flowkpi"><span class="num" id="flowRN">–</span><span class="small muted" id="flowRSub">這個小時進站</span></div>
+        </figure>
+      </div>
+      <div class="flowlow">
+        <div class="card">
+          <div class="legend" style="margin-bottom:6px"><span><i style="border-color:var(--y-ink);border-top-width:8px"></i>這一天（實際）</span><span><i class="dash" style="border-color:var(--muted)"></i>上週同一天</span><span><i style="border-color:var(--r)"></i>前一晚的預測</span></div>
+          <div class="chartbox" style="height:170px"><canvas id="flowChart" role="img" aria-label="這一天每小時全網進站，點長條可跳到該時段"></canvas></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;margin-bottom:6px">這個小時人最多的起訖</h3>
+          <ol class="flowtop" id="flowTop"></ol>
+          <p class="small muted" style="margin:8px 0 0">只算進站的那個小時；路線是推算的最短路徑，轉乘站附近會有誤差。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop" id="year" style="--line:var(--g);--lt:var(--g-ink)">
+    <div class="stop-head"><span class="badge"><small>G</small><b>04</b></span><span class="kicker">全年走勢</span></div>
+    <h2>2026 年 1–10 月，每天的全網進站</h2>
+    <p class="lead">模型只用 2023–2025 年的資料訓練，之後每天晚上用當時拿得到的資訊預測隔天。點圖上任一天，會跳回上方 R01 看那天；也可以用上方的日期選擇。</p>
+    <div class="card">
+      <div class="legend" style="margin-bottom:8px"><span><i style="border-color:var(--ink)"></i>實際</span><span><i style="border-color:var(--g)"></i>前一晚的預測</span><span><i class="dash" style="border-color:var(--muted)"></i>平常（過去 4 週中位數）</span></div>
+      <div class="chartbox" style="height:320px"><canvas id="yearChart" role="img" aria-label="2026 年每日全網進站人數：實際、預測與平常"></canvas></div>
+    </div>
+    <p class="take" id="yearTake">–</p>
+  </section>
+
+  <!-- O 04 -->
+  <section class="stop" id="trust" style="--line:var(--o);--lt:var(--o-ink)">
+    <div class="stop-head"><span class="badge"><small>O</small><b>05</b></span><span class="kicker">可信嗎</span></div>
+    <h2 id="trustTitle">換不同期間測，誤差都在 6% 左右；颱風停班日還差很多</h2>
+    <p class="lead">每個期間都只用「之前」的資料訓練，再預測之後的半年。誤差用 WAPE：每站每小時的絕對誤差加總 ÷ 實際人數加總，越低越好。例如 6% 代表每 100 人次平均估錯約 6 人次。</p>
+    <div class="split">
+      <div class="card">
+        <h3 style="font-size:1.05rem;margin-bottom:8px">各期間 WAPE（每站每小時，越低越好）</h3>
+        <div class="chartbox" style="height:260px"><canvas id="foldChart" role="img" aria-label="各期間模型與基準的誤差，數字見下方表格"></canvas></div>
+        <details><summary>看數字</summary><div class="tblwrap"><table class="tbl" id="foldTbl"></table></div></details>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.05rem;margin-bottom:8px">每站每小時 WAPE，2026 年 1–10 月</h3>
+        <div class="tblwrap"><table class="tbl" id="typeTbl"></table></div>
+        <p class="small muted" style="margin:8px 0 0" id="typeNote"></p>
+      </div>
+    </div>
+    <p class="take">每一段模型都比「過去四週同一天」少了兩到三成的誤差。2026 年的資料在開發時看過很多次，這段的數字可能略為樂觀；新車站剛開通、還沒有歷史資料的頭幾天，改用簡單估法。</p>
+    <div class="finds" id="finds">
+      <div class="card"><h3>平日放假，就像一個星期日</h3><div class="big">−57% → −1%</div><p class="small muted">通勤站在平日的國定假日，跟平常的平日比少了 57%；改跟過去 4 個星期日比，只差 1%（2023–2025 年，27 天）。</p></div>
+      <div class="card"><h3>下雨主要影響週末</h3><div class="big">−2% / −7%</div><p class="small muted">隔天預報雨量 20 mm 以上：平日全網只比平常少約 2%，週末少約 7%。休閒站週末傍晚也只少約 10%。</p></div>
+      <div class="card"><h3>颱風停班日，看前一晚的雨量預報</h3><div class="big">54% → 43%</div><p class="small muted">停班日人數只剩平常週日的 12% 到 45%。預報雨量 80 mm 以上的那幾天掉得最多。另外用雨量預報估「剩幾成」，2026 年 4 個颱風停班日的誤差從 54% 降到 43%，但仍是誤差最大的日子。</p></div>
+      <div class="card"><h3>演唱會、棒球日變準了，但散場還是低估</h3><div class="big">34% → 27%</div><p class="small muted">場館所在車站在演唱會日的誤差，從 34% 降到 27%；棒球日從 29% 降到 24%（2024 下半年到 2025 年）。晚上 8 點到 11 點的散場人潮，模型大約只估到七成。</p></div>
+    </div>
+    <p class="take">模型主要看「同一站、同一時段過去幾週的人數」，再用假日、颱風、天氣和活動修正特殊日。</p>
+  </section>
+
+  <footer>
+    <div><b>資料</b>：臺北捷運每日分時各站 OD 流量（政府資料開放平台，2023/1–2026/10）、Open-Meteo 前一日天氣預報、行政院人事行政總處辦公日曆與停班停課公告、中央氣象署颱風警報、大巨蛋／小巨蛋／南港展覽館活動行事曆。</div>
+    <div><b>模型</b>：XGBoost，預測 log(人數+1)，依車站規模加權的絕對誤差。預測時點為前一天晚上公告停班停課之後，天氣、警報與人數資料以 20:00 為截止。</div>
+    <div><b>限制</b>：捷運人數每月公布一次、延遲約 1–2 個月，所以這是「回放」，不是每天即時的預報。</div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const fmtW = (v) => (v / 1e4).toFixed(1);
+  const fmt = (v) => Math.round(v).toLocaleString("zh-TW");
+  const pct = (a, b) => (b ? (a / b - 1) * 100 : 0);
+  const HOURS = [0, 1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
+  const ORDER = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 1]; // 05..23, then 00, 01 (late night)
+  const HLAB = ORDER.map((i) => String(HOURS[i]).padStart(2, "0"));
+  const get = (f) => fetch("data/" + f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+
+  let days, stations, lines, sdays, summary;
+  try {
+    [days, stations, lines, sdays, summary] = await Promise.all(
+      ["days.json", "stations.json", "lines.json", "station_days.json", "summary.json"].map(get));
+  } catch (e) {
+    document.querySelector(".wrap").insertAdjacentHTML("afterbegin",
+      `<p class="card">資料沒有載入（${e.message}）。請確認 data/ 資料夾和網頁放在一起，並用本機伺服器開啟，直接雙擊檔案不會動。</p>`);
+    return;
+  }
+  const dayIx = Object.fromEntries(days.map((d, i) => [d.d, i]));
+  const stIx = Object.fromEntries(sdays.stations.map((s, i) => [s, i]));
+  const hourly = {};
+  const state = { date: "2026-07-10", station: null };
+
+  // ---------- chips & pickers ----------
+  const CHIPS = [["2026-02-16", "除夕"], ["2026-03-11", "一般平日"], ["2026-04-06", "清明補假"], ["2026-07-10", "巴威颱風"],
+                 ["2026-07-12", "颱風隔天＋五月天"], ["2026-10-10", "國慶日"], ["2026-10-23", "薔琵颱風"]];
+  $("chips").innerHTML = CHIPS.filter(([d]) => d in dayIx)
+    .map(([d, l]) => `<button type="button" data-d="${d}" aria-pressed="false">${l}</button>`).join("");
+  $("chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setDate(b.dataset.d); });
+  $("date").addEventListener("change", (e) => { if (e.target.value in dayIx) setDate(e.target.value); });
+  $("backNet").addEventListener("click", () => setStation(null));
+  $("stPick").insertAdjacentHTML("beforeend", sdays.stations.slice().sort((a, b) => a.localeCompare(b, "zh-TW"))
+    .map((s) => `<option value="${s}">${s}</option>`).join(""));
+  $("stPick").addEventListener("change", (e) => setStation(e.target.value || null, true));
+
+  // ---------- charts ----------
+  Chart.defaults.font.family = css("--sans");
+  const lineOpts = (yTitle) => ({
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.dataset.label} ${fmt(c.raw)}` } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: css("--muted"), maxRotation: 0, autoSkipPadding: 8 } },
+      y: { beginAtZero: true, grid: { color: css("--hair") }, ticks: { color: css("--muted"), callback: (v) => v >= 1e4 ? (v / 1e4) + "萬" : v },
+           title: { display: !!yTitle, text: yTitle, color: css("--muted") } } } });
+  const hourChart = new Chart($("hourChart"), { type: "line", data: { labels: HLAB, datasets: [] }, options: lineOpts("進站人次") });
+  const stChart = new Chart($("stChart"), { type: "line", data: { labels: HLAB, datasets: [] }, options: lineOpts("") });
+  const yearChart = new Chart($("yearChart"), { type: "line", data: { labels: days.map((d) => d.d.slice(5)), datasets: [] },
+    options: { ...lineOpts(""), onClick: (e, els) => { if (els.length) { setDate(days[els[0].index].d); $("day").scrollIntoView({ behavior: "smooth" }); } } } });
+  const foldChart = new Chart($("foldChart"), { type: "bar", data: { labels: [], datasets: [] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false,
+      plugins: { legend: { position: "bottom", labels: { color: css("--body"), boxWidth: 12 } },
+                 tooltip: { callbacks: { label: (c) => `${c.dataset.label} ${c.raw.toFixed(2)}%` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: css("--muted") },
+                     title: { display: true, text: "訓練只用該期間之前的資料", color: css("--muted") } },
+                y: { beginAtZero: true, grid: { color: css("--hair") }, ticks: { color: css("--muted"), callback: (v) => v + "%" } } } } });
+
+  function ds(label, data, color, dash, width) {
+    return { label, data, borderColor: color, backgroundColor: color, borderDash: dash || [], borderWidth: width || 2,
+             pointRadius: 0, tension: 0.25 };
+  }
+
+  // ---------- map ----------
+  const lat0 = 25.06, kx = Math.cos(lat0 * Math.PI / 180);
+  const pts = stations.filter((s) => s.lat).map((s) => [s.lon * kx, -s.lat]);
+  const allXY = pts.concat(lines.flatMap((l) => l.path.map(([lo, la]) => [lo * kx, -la])));
+  const minX = Math.min(...allXY.map((p) => p[0])), maxX = Math.max(...allXY.map((p) => p[0]));
+  const minY = Math.min(...allXY.map((p) => p[1])), maxY = Math.max(...allXY.map((p) => p[1]));
+  const W = 720, pad = 24, sc = (W - 2 * pad) / (maxX - minX), H = Math.round((maxY - minY) * sc + 2 * pad);
+  const P = (lon, lat) => [pad + (lon * kx - minX) * sc, pad + (-lat - minY) * sc];
+  const svg = $("mapSvg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const NS = "http://www.w3.org/2000/svg";
+  lines.forEach((l) => {
+    const p = document.createElementNS(NS, "polyline");
+    p.setAttribute("points", l.path.map(([lo, la]) => P(lo, la).join(",")).join(" "));
+    p.setAttribute("fill", "none"); p.setAttribute("stroke", l.color); p.setAttribute("stroke-width", "5");
+    p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round"); p.setAttribute("opacity", "0.25");
+    svg.appendChild(p);
+  });
+  const dots = {};
+  stations.filter((s) => s.lat).forEach((s) => {
+    const [x, y] = P(s.lon, s.lat);
+    const gEl = document.createElementNS(NS, "g");
+    const hit = document.createElementNS(NS, "circle");
+    hit.setAttribute("cx", x.toFixed(1)); hit.setAttribute("cy", y.toFixed(1)); hit.setAttribute("r", "12"); hit.setAttribute("class", "hit");
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("class", "st");
+    const t = document.createElementNS(NS, "title"); hit.appendChild(t);
+    hit.addEventListener("click", () => setStation(s.name, true));
+    gEl.append(c, hit); svg.appendChild(gEl); dots[s.name] = { c, t };
+  });
+  function mix(a, b, t) {
+    const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16)), pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
+    return "rgb(" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(",") + ")";
+  }
+  function ratioColor(r) {
+    const down = css("--down").slice(1), up = css("--up").slice(1), mid = css("--neutral").slice(1);
+    if (r < 1) return mix(mid, down, Math.min(1, (1 - r) / 0.5));
+    return mix(mid, up, Math.min(1, (r - 1) / 0.5));
+  }
+
+  // ---------- render ----------
+  async function loadMonth(d) {
+    const ym = d.slice(0, 7);
+    if (!hourly[ym]) hourly[ym] = await get(`hourly_${ym}.json`);
+    return hourly[ym];
+  }
+  function setDate(d) { state.date = d; render(); }
+  function setStation(s) { state.station = s; $("stPick").value = s || ""; render(); }
+
+  const TYPE_ZH = { typhoon: "颱風停班停課", holiday: "國定假日", nye: "跨年夜", makeup: "補班日", after: "颱風隔天", normal: "一般日" };
+  async function render() {
+    const i = dayIx[state.date], D = days[i];
+    const dt = new Date(D.d + "T00:00:00");
+    $("date").value = D.d;
+    $("dayTitle").textContent = `2026 年 ${dt.getMonth() + 1} 月 ${dt.getDate()} 日（${D.dow}）`;
+    document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === D.d)));
+    const notes = [`<span class="tag ${D.type}">${D.label || TYPE_ZH[D.type]}</span>`];
+    if (D.custom) notes.push(`<span class="small">${D.custom}</span>`);
+    notes.push(`<span class="small muted">預報雨量 ${D.rain == null ? "–" : D.rain + " mm"}</span>`);
+    D.events.forEach((e) => notes.push(`<span class="small"><b>${e.venue}</b> ${e.names.join("、")}</span>`));
+    $("dayNote").innerHTML = notes.join("");
+    $("kPred").textContent = fmtW(D.pred); $("kAct").textContent = fmtW(D.act); $("kBase").textContent = fmtW(D.base);
+    const err = pct(D.pred, D.act);
+    $("kErr").textContent = `預測比實際${err >= 0 ? "多" : "少"} ${Math.abs(err).toFixed(1)}%`;
+    const vsBase = pct(D.act, D.base);
+    const wkend = D.dow === "六" || D.dow === "日";
+    $("dayTake").textContent = D.type === "normal" && Math.abs(vsBase) < 8
+      ? `一般的${wkend ? "週末" : "平日"}：實際和平常只差 ${Math.abs(vsBase).toFixed(0)}%，模型的預測差 ${Math.abs(err).toFixed(1)}%。`
+      : `這天實際是平常的 ${Math.round(D.act / D.base * 100)}%（${fmtW(D.act)} 萬，平常 ${fmtW(D.base)} 萬）。模型前一晚預測 ${fmtW(D.pred)} 萬，比實際${err < 0 ? "少" : "多"} ${Math.abs(err).toFixed(0)}%。`
+        + (D.type === "typhoon" ? "颱風停班日是模型誤差最大的日子。" : "");
+
+    // network hourly chart (R01) + the selected station's hourly chart beside the map (BL02)
+    const pick = (arr) => arr ? ORDER.map((j) => (arr[j] < 0 ? null : arr[j])) : null;
+    hourChart.data.datasets = [ds("實際", pick(D.h_act), css("--ink"), [], 2.5), ds("預測", pick(D.h_pred), css("--r")),
+                               ds("平常", pick(D.h_base), css("--muted"), [6, 4], 1.5)];
+    hourChart.update();
+    $("stChartBox").hidden = !state.station;
+    if (state.station) {
+      const mo = await loadMonth(D.d), k = stIx[state.station], day = mo.days[D.d];
+      stChart.data.datasets = [ds("實際", pick(day ? day.act[k] : null), css("--ink"), [], 2.2),
+                               ds("預測", pick(day ? day.pred[k] : null), css("--bl"))];
+      stChart.update();
+    }
+
+    // map
+    const A = sdays.act[i], Pd = sdays.pred[i], B = sdays.base[i];
+    const maxP = Math.max(...Pd);
+    const ratios = sdays.stations.map((s, k) => ({ s, r: B[k] > 0 && Pd[k] >= 0 ? Pd[k] / B[k] : null, p: Pd[k], a: A[k] }));
+    ratios.forEach(({ s, r, p }) => {
+      const d = dots[s]; if (!d) return;
+      d.c.setAttribute("r", (3 + 11 * Math.sqrt(Math.max(p, 0) / maxP)).toFixed(1));
+      d.c.setAttribute("fill", r == null ? css("--neutral") : ratioColor(r));
+      d.c.classList.toggle("sel", s === state.station);
+      d.t.textContent = p < 0 ? `${s}：這天未營運` : `${s}：預測 ${fmt(p)} 人次，平常的 ${r == null ? "–" : Math.round(r * 100) + "%"}`;
+    });
+    const valid = ratios.filter((x) => x.r != null && x.p > 300);
+    const sorted = valid.slice().sort((a, b) => a.r - b.r);
+    const li = (x) => `<li>${x.s}　<span class="small muted">平常的</span> <span class="num">${Math.round(x.r * 100)}%</span></li>`;
+    $("rankDownH").textContent = sorted[0] && sorted[0].r < 1 ? "比平常少最多" : "最接近平常";
+    $("rankUpH").textContent = sorted.length && sorted[sorted.length - 1].r > 1 ? "比平常多最多" : "比平常少最少";
+    $("rankDown").innerHTML = sorted.slice(0, 5).map(li).join("");
+    $("rankUp").innerHTML = sorted.slice(-5).reverse().map(li).join("");
+    const st = state.station ? stations.find((x) => x.name === state.station) : null;
+    const hd = `<div class="hd"><span></span><span>人次</span></div>`;
+    if (st) {
+      const k = stIx[st.name];
+      $("stName").textContent = st.name; $("stType").textContent = `${st.type}站`;
+      $("stRows").innerHTML = hd + [["預測", Pd[k]], ["實際", A[k]], ["平常", B[k]]]
+        .map(([l, v]) => `<div><span>${l}</span><span>${v < 0 ? "–" : fmt(v)}</span></div>`).join("")
+        + `<div><span>預測 ÷ 平常</span><span>${B[k] > 0 && Pd[k] >= 0 ? Math.round(Pd[k] / B[k] * 100) + "%" : "–"}</span></div>`;
+    } else {
+      $("stName").textContent = "全網"; $("stType").textContent = "點選地圖上的車站";
+      $("stRows").innerHTML = hd + [["預測", D.pred], ["實際", D.act], ["平常", D.base]]
+        .map(([l, v]) => `<div><span>${l}</span><span>${fmt(v)}</span></div>`).join("");
+    }
+    const lowN = valid.filter((x) => x.r < 0.7).length, highN = valid.filter((x) => x.r > 1.3).length;
+    $("mapTake").textContent = lowN > 60 ? `${lowN} 個車站預測不到平常的七成。`
+      : highN > 0 ? `${highN} 個車站預測比平常多三成以上：${sorted.slice(-Math.min(3, highN)).reverse().map((x) => x.s).join("、")}。`
+      : `大部分車站都接近平常，差異在 ±30% 以內。`;
+    flowUpdate();
+  }
+
+  // year chart + trust section (static)
+  yearChart.data.datasets = [ds("實際", days.map((d) => d.act), css("--ink"), [], 1.8), ds("預測", days.map((d) => d.pred), css("--g"), [], 1.6),
+                             ds("平常", days.map((d) => d.base), css("--muted"), [5, 4], 1)];
+  yearChart.update();
+  const m = summary.main;
+  $("yearTake").textContent = `以每天全網總量算，模型平均差 ${m.net.toFixed(1)}%，「過去 4 週中位數」差 ${m.net_base.toFixed(1)}%。`;
+  const F = summary.folds, hasAdj = F.every((f) => f.base_adj != null);
+  foldChart.data.labels = F.map((f) => f.period);
+  foldChart.data.datasets = [
+    { label: "基準：過去 4 週中位數", data: F.map((f) => f.base), backgroundColor: css("--neutral") },
+    ...(hasAdj ? [{ label: "基準：放假日改用週日", data: F.map((f) => f.base_adj), backgroundColor: css("--muted") }] : []),
+    { label: "模型", data: F.map((f) => f.model), backgroundColor: css("--o") }];
+  foldChart.update();
+  $("foldTbl").innerHTML = `<tr><th>期間</th><th>基準</th>${hasAdj ? "<th>基準（週日）</th>" : ""}<th>模型</th></tr>` +
+    F.map((f) => `<tr><td>${f.period}</td><td>${f.base.toFixed(1)}%</td>${hasAdj ? `<td>${f.base_adj.toFixed(1)}%</td>` : ""}<td>${f.model.toFixed(1)}%</td></tr>`).join("");
+  const T = [["normal", "一般日"], ["holiday", "國定假日"], ["typhoon_off", "颱風停班"], ["typhoon_after", "颱風隔天"]];
+  $("typeTbl").innerHTML = `<tr><th>日子</th><th>天數</th><th>基準</th><th>模型</th></tr>` +
+    T.filter(([k]) => k in m.by_type).map(([k, l]) =>
+      `<tr><td>${l}</td><td>${m.days[k] ?? "–"}</td><td>${(m.by_type_base[k] ?? 0) > 100 ? "誤差為實際的 " + (m.by_type_base[k] / 100).toFixed(1) + " 倍" : (m.by_type_base[k] ?? 0).toFixed(1) + "%"}</td><td>${m.by_type[k].toFixed(1)}%</td></tr>`).join("") +
+    `<tr><td><b>全部</b></td><td>${Object.values(m.days).reduce((a, b) => a + b, 0)}</td><td>${m.base.toFixed(1)}%</td><td><b>${m.model.toFixed(1)}%</b></td></tr>`;
+  $("typeNote").textContent = `颱風停班只有 ${m.days.typhoon_off ?? "–"} 天、國定假日 ${m.days.holiday ?? "–"} 天，這兩列只能看大方向。`;
+
+  // ---------- Y03: flow animation (this day vs the same weekday a week earlier) ----------
+  // Data: flow_edges.json (stations, xy [lon,lat], segs [a,b,colour]) and flow_YYYY-MM.json
+  // (per day: load[hour][2E] = passengers per directed segment, first E = a->b; top[hour] = 5 biggest OD pairs).
+  const PER_DOT = 500, MAX_DOTS = 60, SEC_PER_HOUR = 3;
+  const FLOW_MONTHS = ["2026-08", "2026-09", "2026-10"];   // months built by src/v2/build_flows.py
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("flowPer").textContent = PER_DOT;
+  const FL = { edges: null, months: {}, L: null, R: null, maxLoad: 1, t: 3, speed: 1, playing: !reduceMotion,
+               userPaused: false, visible: false, raf: 0, last: 0, clock: 0, shownIx: -1, token: 0, Ld: null, Rd: null };
+  const shiftDay = (d, k) => new Date(Date.parse(d + "T00:00:00Z") + k * 864e5).toISOString().slice(0, 10);
+  const getEdges = async () => FL.edges || (FL.edges = await get("flow_edges.json"));
+  async function getFlowDay(d) {
+    const ym = d.slice(0, 7);
+    if (!FLOW_MONTHS.includes(ym)) return null;
+    if (!(ym in FL.months)) FL.months[ym] = get(`flow_${ym}.json`).catch(() => null);
+    const f = await FL.months[ym];
+    return f && f.days[d] ? f.days[d] : null;
+  }
+  const dayLabel = (d) => {
+    const x = days[dayIx[d]], dt = new Date(d + "T00:00:00");
+    const lab = x && x.type !== "normal" ? `　${x.label || TYPE_ZH[x.type]}` : "";
+    return `${dt.getMonth() + 1}/${dt.getDate()}（${x ? x.dow : ""}）${lab}`;
+  };
+
+  const flowChart = new Chart($("flowChart"), { type: "bar", data: { labels: HLAB, datasets: [] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.dataset.label} ${fmt(c.raw)}` } } },
+      onClick: (e, els) => { if (els.length) setFlowHour(els[0].index + 0.02); },
+      scales: { x: { grid: { display: false }, ticks: { color: css("--muted"), maxRotation: 0, autoSkipPadding: 6 } },
+                y: { beginAtZero: true, grid: { color: css("--hair") },
+                     ticks: { color: css("--muted"), callback: (v) => v >= 1e4 ? (v / 1e4) + "萬" : v } } } } });
+
+  async function flowUpdate() {
+    const my = ++FL.token, d = state.date, d7 = shiftDay(d, -7);
+    const [edges, R, L] = await Promise.all([getEdges(), getFlowDay(d), getFlowDay(d7)]);
+    if (my !== FL.token) return;
+    const ok = R && L && edges && (d7 in dayIx);
+    $("flowBody").hidden = !ok; $("flowMissing").hidden = ok;
+    if (!ok) {
+      $("flowMissing").innerHTML = `<span>人流動畫目前只有 8/8–10/31 的資料。</span>` +
+        `<button type="button" class="pill small" data-d="2026-10-23">看 10/23 薔琵颱風</button>` +
+        `<button type="button" class="pill small" data-d="2026-09-16">看 9/16 一般平日</button>`;
+      FL.L = FL.R = null; stopLoop();
+      return;
+    }
+    FL.R = R; FL.L = L; FL.Rd = d; FL.Ld = d7;
+    FL.maxLoad = Math.max(1, ...R.load.flat(), ...L.load.flat());
+    $("flowRName").textContent = dayLabel(d); $("flowLName").textContent = dayLabel(d7);
+    const A = days[dayIx[d]], B = days[dayIx[d7]], pick = (arr) => ORDER.map((j) => arr[j]);
+    flowChart.data.datasets = [
+      { type: "bar", label: "這一天", data: pick(A.h_act), backgroundColor: [], order: 3 },
+      { type: "line", label: "上週同一天", data: pick(B.h_act), borderColor: css("--muted"), borderDash: [5, 4],
+        borderWidth: 1.5, pointRadius: 0, tension: 0.25, order: 1 },
+      { type: "line", label: "預測", data: pick(A.h_pred), borderColor: css("--r"), borderWidth: 1.8, pointRadius: 0,
+        tension: 0.25, order: 2 }];
+    FL.shownIx = -1;
+    layoutFlow(); drawFlow(); startLoop();
+  }
+  $("flowMissing").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setDate(b.dataset.d); });
+
+  // projection shared by both panes (same as the SVG map: lon*cos(lat0), -lat)
+  const panes = [{ cv: $("flowL"), side: "L" }, { cv: $("flowR"), side: "R" }];
+  function layoutFlow() {
+    if (!FL.edges) return;
+    const xs = FL.edges.xy.map(([lo]) => lo * kx), ys = FL.edges.xy.map(([, la]) => -la);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    panes.forEach((p) => {
+      const r = p.cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      if (!r.width) return;
+      p.w = r.width; p.h = r.height;
+      p.cv.width = Math.round(r.width * dpr); p.cv.height = Math.round(r.height * dpr);
+      p.ctx = p.cv.getContext("2d"); p.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const pad = 12, s = Math.min((p.w - 2 * pad) / (x1 - x0), (p.h - 2 * pad) / (y1 - y0));
+      const ox = (p.w - (x1 - x0) * s) / 2, oy = (p.h - (y1 - y0) * s) / 2;
+      p.pt = FL.edges.xy.map(([lo, la]) => [ox + (lo * kx - x0) * s, oy + (-la - y0) * s]);
+      p.maxW = Math.max(6, p.w / 55);
+    });
+  }
+  new ResizeObserver(() => { layoutFlow(); drawFlow(); }).observe($("flowR").parentElement);
+
+  function loadsAt(day, t) {
+    const i0 = Math.floor(t), i1 = Math.min(20, i0 + 1), f = t - i0, a = day.load[ORDER[i0]], b = day.load[ORDER[i1]];
+    return a.map((v, k) => v * (1 - f) + b[k] * f);
+  }
+  const jit = (k, i) => ((k * 9301 + i * 49297) % 233280) / 233280;
+  function drawPane(p, day) {
+    if (!p.ctx || !day) return;
+    const ctx = p.ctx, segs = FL.edges.segs, E = segs.length, L = loadsAt(day, FL.t);
+    const ink = css("--ink"), muted = css("--muted"), speed = p.w / 14;
+    ctx.clearRect(0, 0, p.w, p.h);
+    ctx.lineCap = "round"; ctx.globalAlpha = 0.18; ctx.lineWidth = 3;
+    for (const [a, b, col] of segs) {
+      ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(...p.pt[a]); ctx.lineTo(...p.pt[b]); ctx.stroke();
+    }
+    ctx.globalAlpha = 1; ctx.fillStyle = muted;
+    for (const [x, y] of p.pt) ctx.fillRect(x - 1, y - 1, 2, 2);
+    ctx.lineCap = "butt";
+    const dots = [];
+    for (let i = 0; i < 2 * E; i++) {
+      const v = L[i]; if (v < 1) continue;
+      const [sa, sb, col] = segs[i % E], fwd = i < E;
+      const [ax, ay] = p.pt[fwd ? sa : sb], [bx, by] = p.pt[fwd ? sb : sa];
+      const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1, nx = dy / len, ny = -dx / len;
+      const w = 0.8 + Math.sqrt(v / FL.maxLoad) * p.maxW, off = w / 2 + 0.6;
+      ctx.globalAlpha = 0.55; ctx.strokeStyle = col; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(ax + nx * off, ay + ny * off); ctx.lineTo(bx + nx * off, by + ny * off); ctx.stroke();
+      const n = Math.min(MAX_DOTS, Math.round(v / PER_DOT));
+      for (let k = 0; k < n; k++) {
+        const f = ((k + jit(k, i) * 0.7) / n + FL.clock * speed / len) % 1;
+        dots.push(ax + dx * f + nx * off, ay + dy * f + ny * off);
+      }
+    }
+    ctx.globalAlpha = 0.9; ctx.fillStyle = ink;
+    for (let j = 0; j < dots.length; j += 2) ctx.fillRect(dots[j] - 1, dots[j + 1] - 1, 2, 2);
+    ctx.globalAlpha = 1;
+  }
+  function drawFlow() {
+    if (!FL.R || !FL.edges) return;
+    drawPane(panes[0], FL.L); drawPane(panes[1], FL.R);
+    const ix = Math.floor(FL.t), hr = HOURS[ORDER[ix]], mm = Math.floor((FL.t - ix) * 60);
+    $("flowClock").textContent = `${String(hr).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+    if (document.activeElement !== $("flowHour")) $("flowHour").value = FL.t.toFixed(2);
+    if (ix !== FL.shownIx) {
+      FL.shownIx = ix;
+      const A = days[dayIx[FL.Rd]], B = days[dayIx[FL.Ld]], j = ORDER[ix];
+      $("flowRN").textContent = fmt(A.h_act[j]); $("flowLN").textContent = fmt(B.h_act[j]);
+      $("flowRSub").textContent = B.h_act[j] > 0 ? `這個小時進站，是上週的 ${Math.round(A.h_act[j] / B.h_act[j] * 100)}%` : "這個小時進站";
+      flowChart.data.datasets[0].backgroundColor = HLAB.map((_, k) => k === ix ? css("--y-ink") : css("--y"));
+      flowChart.update();
+      const S = FL.edges.stations;
+      $("flowTop").innerHTML = (FL.R.top[j] || []).map(([o, d, n]) =>
+        `<li>${S[o]} → ${S[d]}　<span class="num">${fmt(n)}</span></li>`).join("") || "<li>這個小時沒有乘客</li>";
+    }
+  }
+  function frame(ts) {
+    const dt = FL.last ? Math.min(0.1, (ts - FL.last) / 1000) : 0; FL.last = ts;
+    if (!reduceMotion) FL.clock += dt;
+    if (FL.playing) { FL.t += dt * FL.speed / SEC_PER_HOUR; if (FL.t >= 21) FL.t = 0; }
+    drawFlow();
+    FL.raf = requestAnimationFrame(frame);
+  }
+  function startLoop() { if (FL.visible && FL.R && !FL.raf) { FL.last = 0; FL.raf = requestAnimationFrame(frame); } }
+  function stopLoop() { if (FL.raf) cancelAnimationFrame(FL.raf); FL.raf = 0; }
+  function setPlaying(on) {
+    FL.playing = on;
+    $("flowPlay").textContent = on ? "❚❚ 暫停" : "▶ 播放";
+    $("flowPlay").setAttribute("aria-label", on ? "暫停" : "播放");
+  }
+  function setFlowHour(t) { FL.t = Math.max(0, Math.min(20.99, t)); drawFlow(); }
+  setPlaying(FL.playing);
+  $("flowPlay").addEventListener("click", () => { FL.userPaused = FL.playing; setPlaying(!FL.playing); });
+  $("flowHour").addEventListener("input", (e) => { setPlaying(false); FL.userPaused = true; setFlowHour(+e.target.value); });
+  $("flowSpeed").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    FL.speed = +b.dataset.s;
+    $("flowSpeed").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  });
+  new IntersectionObserver(([en]) => {
+    FL.visible = en.isIntersecting;
+    if (FL.visible) startLoop(); else stopLoop();
+  }, { threshold: 0.15 }).observe($("flow"));
+
+  await render();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => location.reload());
+})();
+</script>

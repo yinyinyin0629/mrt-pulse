@@ -1,0 +1,131 @@
+{
+ "features": [
+  "o",
+  "hour",
+  "dow",
+  "month",
+  "months_open",
+  "lag7",
+  "lag14",
+  "lag21",
+  "lag28",
+  "med4",
+  "mean4",
+  "lag1d",
+  "sun4",
+  "wk4",
+  "st_weekend_ratio",
+  "st_am_share",
+  "st_daily_mean",
+  "is_workday",
+  "is_makeup_workday",
+  "holiday_type",
+  "holiday_block_len",
+  "holiday_block_pos",
+  "pre_long_holiday",
+  "post_long_holiday",
+  "typhoon_off",
+  "typhoon_off_tpe",
+  "typhoon_off_ntpc",
+  "typhoon_day_idx",
+  "typhoon_p1",
+  "sea_warning",
+  "land_warning",
+  "nye",
+  "labor_day",
+  "weekday_off",
+  "cny",
+  "chuxi",
+  "long_weekend",
+  "zhongyuan",
+  "vac_mismatch",
+  "base_adj",
+  "warn_gust",
+  "fc_precip_day",
+  "fc_wet_hours_day",
+  "ev_concert",
+  "ev_baseball",
+  "ev_expo_public",
+  "ev_expo_trade",
+  "ev_other",
+  "ev_n",
+  "ev_near"
+ ],
+ "results": {
+  "test": {
+   "b0": {
+    "station_hour_wape": 11.82,
+    "station_day_wape": 8.57,
+    "network_day_wape": 6.68,
+    "by_day_type": {
+     "holiday": 51.33,
+     "normal": 7.62,
+     "typhoon_after": 23.47,
+     "typhoon_off": 350.43
+    },
+    "days_by_type": {
+     "holiday": 4,
+     "normal": 111,
+     "typhoon_after": 4,
+     "typhoon_off": 4
+    },
+    "by_station_type": {
+     "commute": 11.9,
+     "mixed": 11.6,
+     "leisure": 12.31
+    }
+   },
+   "xgb_l1w": {
+    "station_hour_wape": 6.36,
+    "station_day_wape": 3.89,
+    "network_day_wape": 2.68,
+    "by_day_type": {
+     "holiday": 11.25,
+     "normal": 5.72,
+     "typhoon_after": 10.02,
+     "typhoon_off": 55.52
+    },
+    "days_by_type": {
+     "holiday": 4,
+     "normal": 111,
+     "typhoon_after": 4,
+     "typhoon_off": 4
+    },
+    "by_station_type": {
+     "commute": 5.87,
+     "mixed": 6.15,
+     "leisure": 7.24
+    }
+   }
+  }
+ },
+ "importance": {
+  "xgb_l1w": {
+   "base_adj": 222499.8,
+   "typhoon_off_tpe": 16056.2,
+   "typhoon_off": 15686.3,
+   "mean4": 12483.3,
+   "med4": 12113.7,
+   "cny": 2962.0,
+   "chuxi": 2567.2,
+   "weekday_off": 2088.4,
+   "labor_day": 1986.7,
+   "long_weekend": 898.0,
+   "holiday_block_len": 793.1,
+   "ev_near": 738.7,
+   "ev_n": 530.8,
+   "typhoon_off_ntpc": 387.8,
+   "ev_expo_public": 351.8,
+   "holiday_type": 335.9,
+   "is_makeup_workday": 296.1,
+   "holiday_block_pos": 294.5,
+   "nye": 224.3,
+   "lag1d": 192.4,
+   "wk4": 189.3,
+   "is_workday": 168.2,
+   "vac_mismatch": 143.4,
+   "fc_precip_day": 139.4,
+   "ev_expo_trade": 131.2
+  }
+ }
+}

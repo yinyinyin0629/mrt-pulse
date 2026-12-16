@@ -1,0 +1,6 @@
+pandas>=2.2
+numpy>=1.26
+lightgbm>=4.3
+xgboost>=3.0
+matplotlib>=3.9
+# optional: catboost (model comparison), torch (src/v2/train_lstm.py, CPU build is enough)

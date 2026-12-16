@@ -1,0 +1,404 @@
+{
+ "features": [
+  "o",
+  "hour",
+  "dow",
+  "month",
+  "months_open",
+  "lag7",
+  "lag14",
+  "lag21",
+  "lag28",
+  "med4",
+  "mean4",
+  "lag1d",
+  "st_weekend_ratio",
+  "st_am_share",
+  "st_daily_mean",
+  "is_workday",
+  "is_makeup_workday",
+  "holiday_type",
+  "holiday_block_len",
+  "holiday_block_pos",
+  "pre_long_holiday",
+  "post_long_holiday",
+  "typhoon_off",
+  "typhoon_off_tpe",
+  "typhoon_off_ntpc",
+  "typhoon_day_idx",
+  "typhoon_p1",
+  "typhoon_p2",
+  "sea_warning",
+  "land_warning",
+  "custom",
+  "school_vacation",
+  "nye",
+  "zone",
+  "fc_precip_mm",
+  "fc_precip_prob",
+  "fc_temp",
+  "fc_apparent_temp",
+  "fc_wind_gust",
+  "fc_precip_prev1h",
+  "fc_precip_day",
+  "fc_wet_hours_day",
+  "fc_precip_max_hour",
+  "fc_gust_day_max"
+ ],
+ "results": {
+  "val": {
+   "b0": {
+    "station_hour_wape": 11.03,
+    "station_day_wape": 7.48,
+    "network_day_wape": 5.84,
+    "by_day_type": {
+     "holiday": 60.9,
+     "normal": 7.85
+    },
+    "days_by_type": {
+     "holiday": 15,
+     "normal": 166
+    },
+    "by_station_type": {
+     "commute": 11.82,
+     "mixed": 10.83,
+     "leisure": 11.04
+    }
+   },
+   "b1": {
+    "station_hour_wape": 10.27,
+    "station_day_wape": 6.22,
+    "network_day_wape": 4.04,
+    "by_day_type": {
+     "holiday": 47.1,
+     "normal": 7.92
+    },
+    "days_by_type": {
+     "holiday": 15,
+     "normal": 166
+    },
+    "by_station_type": {
+     "commute": 9.92,
+     "mixed": 9.93,
+     "leisure": 11.38
+    }
+   },
+   "lgbm": {
+    "station_hour_wape": 7.18,
+    "station_day_wape": 4.08,
+    "network_day_wape": 2.82,
+    "by_day_type": {
+     "holiday": 14.37,
+     "normal": 6.72
+    },
+    "days_by_type": {
+     "holiday": 15,
+     "normal": 166
+    },
+    "by_station_type": {
+     "commute": 6.82,
+     "mixed": 6.8,
+     "leisure": 8.42
+    }
+   },
+   "lgbm_ratio": {
+    "station_hour_wape": 7.0,
+    "station_day_wape": 4.03,
+    "network_day_wape": 2.72,
+    "by_day_type": {
+     "holiday": 14.43,
+     "normal": 6.53
+    },
+    "days_by_type": {
+     "holiday": 15,
+     "normal": 166
+    },
+    "by_station_type": {
+     "commute": 6.66,
+     "mixed": 6.73,
+     "leisure": 7.93
+    }
+   },
+   "xgb": {
+    "station_hour_wape": 6.89,
+    "station_day_wape": 3.88,
+    "network_day_wape": 2.61,
+    "by_day_type": {
+     "holiday": 14.06,
+     "normal": 6.43
+    },
+    "days_by_type": {
+     "holiday": 15,
+     "normal": 166
+    },
+    "by_station_type": {
+     "commute": 6.57,
+     "mixed": 6.63,
+     "leisure": 7.79
+    }
+   },
+   "cat": {
+    "station_hour_wape": 7.25,
+    "station_day_wape": 4.19,
+    "network_day_wape": 2.84,
+    "by_day_type": {
+     "holiday": 15.6,
+     "normal": 6.72
+    },
+    "days_by_type": {
+     "holiday": 15,
+     "normal": 166
+    },
+    "by_station_type": {
+     "commute": 6.88,
+     "mixed": 6.89,
+     "leisure": 8.45
+    }
+   }
+  },
+  "test": {
+   "b0": {
+    "station_hour_wape": 11.87,
+    "station_day_wape": 8.55,
+    "network_day_wape": 6.63,
+    "by_day_type": {
+     "holiday": 51.11,
+     "normal": 7.65,
+     "typhoon_after": 23.23,
+     "typhoon_off": 351.26
+    },
+    "days_by_type": {
+     "holiday": 4,
+     "normal": 111,
+     "typhoon_after": 4,
+     "typhoon_off": 4
+    },
+    "by_station_type": {
+     "commute": 11.9,
+     "mixed": 11.55,
+     "leisure": 12.42
+    }
+   },
+   "b1": {
+    "station_hour_wape": 9.57,
+    "station_day_wape": 5.98,
+    "network_day_wape": 3.81,
+    "by_day_type": {
+     "holiday": 47.42,
+     "normal": 7.64,
+     "typhoon_after": 23.28,
+     "typhoon_off": 58.57
+    },
+    "days_by_type": {
+     "holiday": 4,
+     "normal": 111,
+     "typhoon_after": 4,
+     "typhoon_off": 4
+    },
+    "by_station_type": {
+     "commute": 9.12,
+     "mixed": 9.15,
+     "leisure": 10.68
+    }
+   },
+   "lgbm": {
+    "station_hour_wape": 7.71,
+    "station_day_wape": 4.77,
+    "network_day_wape": 3.24,
+    "by_day_type": {
+     "holiday": 15.33,
+     "normal": 6.61,
+     "typhoon_after": 25.09,
+     "typhoon_off": 52.06
+    },
+    "days_by_type": {
+     "holiday": 4,
+     "normal": 111,
+     "typhoon_after": 4,
+     "typhoon_off": 4
+    },
+    "by_station_type": {
+     "commute": 7.03,
+     "mixed": 7.19,
+     "leisure": 9.24
+    }
+   },
+   "lgbm_ratio": {
+    "station_hour_wape": 7.42,
+    "station_day_wape": 4.59,
+    "network_day_wape": 3.02,
+    "by_day_type": {
+     "holiday": 14.56,
+     "normal": 6.49,
+     "typhoon_after": 21.14,
+     "typhoon_off": 44.72
+    },
+    "days_by_type": {
+     "holiday": 4,
+     "normal": 111,
+     "typhoon_after": 4,
+     "typhoon_off": 4
+    },
+    "by_station_type": {
+     "commute": 6.76,
+     "mixed": 6.96,
+     "leisure": 8.76
+    }
+   },
+   "xgb": {
+    "station_hour_wape": 7.54,
+    "station_day_wape": 4.67,
+    "network_day_wape": 3.2,
+    "by_day_type": {
+     "holiday": 13.89,
+     "normal": 6.46,
+     "typhoon_after": 25.04,
+     "typhoon_off": 52.51
+    },
+    "days_by_type": {
+     "holiday": 4,
+     "normal": 111,
+     "typhoon_after": 4,
+     "typhoon_off": 4
+    },
+    "by_station_type": {
+     "commute": 6.91,
+     "mixed": 7.11,
+     "leisure": 8.88
+    }
+   },
+   "cat": {
+    "station_hour_wape": 7.84,
+    "station_day_wape": 4.89,
+    "network_day_wape": 3.38,
+    "by_day_type": {
+     "holiday": 14.11,
+     "normal": 6.79,
+     "typhoon_after": 27.1,
+     "typhoon_off": 43.01
+    },
+    "days_by_type": {
+     "holiday": 4,
+     "normal": 111,
+     "typhoon_after": 4,
+     "typhoon_off": 4
+    },
+    "by_station_type": {
+     "commute": 7.01,
+     "mixed": 7.27,
+     "leisure": 9.58
+    }
+   }
+  }
+ },
+ "importance": {
+  "lgbm": {
+   "med4": 48143015.5,
+   "mean4": 27627155.8,
+   "lag1d": 5867695.5,
+   "lag7": 1694474.2,
+   "lag14": 327579.3,
+   "typhoon_off": 221310.8,
+   "holiday_type": 171847.9,
+   "o": 156572.8,
+   "hour": 138577.5,
+   "typhoon_off_tpe": 63591.7,
+   "lag28": 58380.0,
+   "st_daily_mean": 55253.9,
+   "holiday_block_len": 50500.3,
+   "fc_wind_gust": 41236.8,
+   "fc_gust_day_max": 37226.6,
+   "fc_precip_day": 28822.2,
+   "fc_apparent_temp": 27543.6,
+   "dow": 27534.6,
+   "custom": 25799.6,
+   "fc_temp": 23460.7,
+   "nye": 22975.6,
+   "lag21": 22870.2,
+   "month": 16199.6,
+   "holiday_block_pos": 14539.6,
+   "fc_precip_prev1h": 11287.9
+  },
+  "lgbm_ratio": {
+   "hour": 233178.7,
+   "o": 203403.5,
+   "typhoon_off": 201513.9,
+   "lag1d": 155627.1,
+   "holiday_type": 115503.5,
+   "med4": 88656.9,
+   "lag28": 83892.7,
+   "lag21": 59182.8,
+   "typhoon_off_tpe": 58113.1,
+   "fc_wind_gust": 49917.5,
+   "dow": 43823.8,
+   "holiday_block_len": 41321.6,
+   "fc_temp": 35674.7,
+   "st_daily_mean": 34384.2,
+   "fc_apparent_temp": 34206.0,
+   "mean4": 33418.8,
+   "lag7": 31725.8,
+   "lag14": 25534.1,
+   "custom": 24619.7,
+   "fc_gust_day_max": 21235.6,
+   "fc_precip_day": 19764.1,
+   "month": 16232.1,
+   "nye": 12492.3,
+   "st_weekend_ratio": 12243.0,
+   "fc_precip_prev1h": 9157.6
+  },
+  "xgb": {
+   "med4": 1851.1,
+   "mean4": 656.8,
+   "typhoon_off_tpe": 175.1,
+   "typhoon_off": 136.5,
+   "lag1d": 85.5,
+   "nye": 17.7,
+   "holiday_type": 17.6,
+   "lag7": 15.3,
+   "typhoon_p1": 11.0,
+   "holiday_block_len": 4.3,
+   "is_makeup_workday": 4.3,
+   "lag14": 3.1,
+   "hour": 3.0,
+   "is_workday": 2.8,
+   "holiday_block_pos": 2.4,
+   "pre_long_holiday": 1.9,
+   "custom": 1.9,
+   "o": 1.6,
+   "land_warning": 1.4,
+   "st_daily_mean": 1.4,
+   "fc_precip_day": 1.2,
+   "fc_precip_mm": 1.1,
+   "month": 1.0,
+   "lag28": 1.0,
+   "dow": 1.0
+  },
+  "cat": {
+   "med4": 33.3,
+   "mean4": 32.1,
+   "lag1d": 15.8,
+   "holiday_type": 2.4,
+   "hour": 2.4,
+   "typhoon_day_idx": 1.5,
+   "lag7": 1.3,
+   "lag21": 1.2,
+   "lag28": 1.1,
+   "st_daily_mean": 0.9,
+   "holiday_block_len": 0.8,
+   "dow": 0.7,
+   "typhoon_off": 0.6,
+   "st_weekend_ratio": 0.6,
+   "holiday_block_pos": 0.5,
+   "fc_gust_day_max": 0.5,
+   "month": 0.5,
+   "fc_wind_gust": 0.4,
+   "nye": 0.4,
+   "st_am_share": 0.3,
+   "fc_temp": 0.3,
+   "typhoon_off_tpe": 0.3,
+   "fc_apparent_temp": 0.2,
+   "pre_long_holiday": 0.2,
+   "zone": 0.2
+  }
+ }
+}

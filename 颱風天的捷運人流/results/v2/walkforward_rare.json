@@ -1,0 +1,136 @@
+{
+ "F1": {
+  "baseline": {
+   "station_hour_wape": 9.71,
+   "station_day_wape": 6.79,
+   "network_day_wape": 5.43,
+   "by_day_type": {
+    "holiday": 71.05,
+    "normal": 6.69,
+    "nye": 28.02,
+    "typhoon_after": 8.39,
+    "typhoon_off": 420.0
+   },
+   "days_by_type": {
+    "holiday": 2,
+    "normal": 170,
+    "nye": 1,
+    "typhoon_after": 6,
+    "typhoon_off": 5
+   },
+   "by_station_type": {
+    "commute": 9.88,
+    "mixed": 9.77,
+    "leisure": 9.44
+   }
+  },
+  "model": {
+   "station_hour_wape": 6.3,
+   "station_day_wape": 3.57,
+   "network_day_wape": 2.28,
+   "by_day_type": {
+    "holiday": 15.56,
+    "normal": 5.69,
+    "nye": 21.06,
+    "typhoon_after": 7.89,
+    "typhoon_off": 66.5
+   },
+   "days_by_type": {
+    "holiday": 2,
+    "normal": 170,
+    "nye": 1,
+    "typhoon_after": 6,
+    "typhoon_off": 5
+   },
+   "by_station_type": {
+    "commute": 5.99,
+    "mixed": 6.23,
+    "leisure": 6.69
+   }
+  }
+ },
+ "F2": {
+  "baseline": {
+   "station_hour_wape": 11.23,
+   "station_day_wape": 7.64,
+   "network_day_wape": 5.96,
+   "by_day_type": {
+    "holiday": 76.42,
+    "makeup_workday": 27.39,
+    "normal": 8.18
+   },
+   "days_by_type": {
+    "holiday": 11,
+    "makeup_workday": 1,
+    "normal": 169
+   },
+   "by_station_type": {
+    "commute": 12.44,
+    "mixed": 11.16,
+    "leisure": 10.51
+   }
+  },
+  "model": {
+   "station_hour_wape": 6.86,
+   "station_day_wape": 4.15,
+   "network_day_wape": 2.85,
+   "by_day_type": {
+    "holiday": 15.6,
+    "makeup_workday": 9.58,
+    "normal": 6.45
+   },
+   "days_by_type": {
+    "holiday": 11,
+    "makeup_workday": 1,
+    "normal": 169
+   },
+   "by_station_type": {
+    "commute": 6.94,
+    "mixed": 6.77,
+    "leisure": 7.07
+   }
+  }
+ },
+ "F3": {
+  "baseline": {
+   "station_hour_wape": 8.46,
+   "station_day_wape": 5.39,
+   "network_day_wape": 3.9,
+   "by_day_type": {
+    "holiday": 49.89,
+    "normal": 7.09,
+    "nye": 23.49
+   },
+   "days_by_type": {
+    "holiday": 7,
+    "normal": 176,
+    "nye": 1
+   },
+   "by_station_type": {
+    "commute": 8.19,
+    "mixed": 8.52,
+    "leisure": 8.5
+   }
+  },
+  "model": {
+   "station_hour_wape": 5.98,
+   "station_day_wape": 3.45,
+   "network_day_wape": 2.31,
+   "by_day_type": {
+    "holiday": 13.62,
+    "normal": 5.71,
+    "nye": 11.23
+   },
+   "days_by_type": {
+    "holiday": 7,
+    "normal": 176,
+    "nye": 1
+   },
+   "by_station_type": {
+    "commute": 5.6,
+    "mixed": 5.93,
+    "leisure": 6.43
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+﻿including 2023 from monthly_hist
+event features: 2,426 station-days from 6 file(s)
+weather: forecast gaps before 2023-01-01 00:00:00 filled with observations
+rows 3,499,923  cols 82  calendar=True  weather=True  -> model_table_allwx.pkl
+split
+train    2738904
+val       452319
+test      308700

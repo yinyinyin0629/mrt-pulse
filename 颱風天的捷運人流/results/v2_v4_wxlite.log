@@ -1,0 +1,23 @@
+﻿features (43): ['o', 'hour', 'dow', 'month', 'months_open', 'lag7', 'lag14', 'lag21', 'lag28', 'med4', 'mean4', 'lag1d', 'sun4', 'wk4', 'st_weekend_ratio', 'st_am_share', 'st_daily_mean', 'is_workday', 'is_makeup_workday', 'holiday_type', 'holiday_block_len', 'holiday_block_pos', 'pre_long_holiday', 'post_long_holiday', 'typhoon_off', 'typhoon_off_tpe', 'typhoon_off_ntpc', 'typhoon_day_idx', 'typhoon_p1', 'sea_warning', 'land_warning', 'nye', 'labor_day', 'weekday_off', 'cny', 'chuxi', 'long_weekend', 'zhongyuan', 'vac_mismatch', 'base_adj', 'warn_gust', 'fc_precip_day', 'fc_wet_hours_day']
+== val: fit 1,806,777 rows, score 452,319 rows
+  xgb: 148s
+  lgbm_ratio: 52s
+  lgbm: 48s
+  cat: 551s
+== test: fit 2,259,096 rows, score 309,162 rows
+  xgb: 150s
+  lgbm_ratio: 55s
+  lgbm: 54s
+  cat: 668s
+
+[val] station-hour WAPE / by day type
+  xgb           6.45  {'holiday': 13.05, 'normal': 6.03}
+  lgbm_ratio    6.66  {'holiday': 13.25, 'normal': 6.24}
+  lgbm          6.74  {'holiday': 13.32, 'normal': 6.32}
+  cat           6.98  {'holiday': 14.96, 'normal': 6.47}
+
+[test] station-hour WAPE / by day type
+  xgb           6.69  {'holiday': 11.61, 'normal': 6.05, 'typhoon_after': 10.35, 'typhoon_off': 53.67}
+  lgbm_ratio    6.81  {'holiday': 11.99, 'normal': 6.17, 'typhoon_after': 10.23, 'typhoon_off': 54.62}
+  lgbm          6.92  {'holiday': 11.9, 'normal': 6.29, 'typhoon_after': 10.42, 'typhoon_off': 53.38}
+  cat           7.20  {'holiday': 12.45, 'normal': 6.53, 'typhoon_after': 10.4, 'typhoon_off': 59.33}

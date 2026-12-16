@@ -1,0 +1,643 @@
+﻿date,venue,station,hall,event_type,event_name,public_day,source_url,verified,note
+2024-01-01,tainex,南港展覽館,1,exhibition_public,2024台北新車暨新能源車特展,1,https://www.tainex.com.tw/event/456,1,"TaiNEX official calendar; floor: 一樓展場; event ran 2023-12-28..2024-01-01, only in-range day kept"
+2024-01-25,tainex,南港展覽館,1,exhibition_public,2024台北國際電玩展,1,https://www.tainex.com.tw/event/461,1,TaiNEX official calendar; floor: 四樓展場
+2024-01-26,tainex,南港展覽館,1,exhibition_public,2024台北國際電玩展,1,https://www.tainex.com.tw/event/461,1,TaiNEX official calendar; floor: 四樓展場
+2024-01-27,tainex,南港展覽館,1,exhibition_public,2024台北國際電玩展,1,https://www.tainex.com.tw/event/461,1,TaiNEX official calendar; floor: 四樓展場
+2024-01-28,tainex,南港展覽館,1,exhibition_public,2024台北國際電玩展,1,https://www.tainex.com.tw/event/461,1,TaiNEX official calendar; floor: 四樓展場
+2024-03-06,tainex,南港展覽館,2,exhibition_trade,2024 TaiSPO 台灣國際運動及健身展,,https://www.sportplus.sg/post/sports-and-fitness-taiwan-taispo-2024-aims-to-thrive-and-transform-sports-styles-at-the-march-exhi,0,not on TaiNEX list; single source; co-located with Taipei Cycle
+2024-03-06,tainex,南港展覽館,both,exhibition_trade,2024台北國際自行車展 Taipei Cycle,0,https://bicycleretailer.com/announcements/2024/03/06/taipei-cycle-2024-open-highlighting-new-opportunities-growth-and,1,"not on TaiNEX list; trade days 3/6-7, public (ticketed) days 3/8-9"
+2024-03-07,tainex,南港展覽館,2,exhibition_trade,2024 TaiSPO 台灣國際運動及健身展,,https://www.sportplus.sg/post/sports-and-fitness-taiwan-taispo-2024-aims-to-thrive-and-transform-sports-styles-at-the-march-exhi,0,not on TaiNEX list; single source; co-located with Taipei Cycle
+2024-03-07,tainex,南港展覽館,both,exhibition_trade,2024台北國際自行車展 Taipei Cycle,0,https://bicycleretailer.com/announcements/2024/03/06/taipei-cycle-2024-open-highlighting-new-opportunities-growth-and,1,"not on TaiNEX list; trade days 3/6-7, public (ticketed) days 3/8-9"
+2024-03-08,tainex,南港展覽館,2,exhibition_trade,2024 TaiSPO 台灣國際運動及健身展,,https://www.sportplus.sg/post/sports-and-fitness-taiwan-taispo-2024-aims-to-thrive-and-transform-sports-styles-at-the-march-exhi,0,not on TaiNEX list; single source; co-located with Taipei Cycle
+2024-03-08,tainex,南港展覽館,both,exhibition_trade,2024台北國際自行車展 Taipei Cycle,1,https://bicycleretailer.com/announcements/2024/03/06/taipei-cycle-2024-open-highlighting-new-opportunities-growth-and,1,"not on TaiNEX list; trade days 3/6-7, public (ticketed) days 3/8-9"
+2024-03-09,tainex,南港展覽館,2,exhibition_trade,2024 TaiSPO 台灣國際運動及健身展,,https://www.sportplus.sg/post/sports-and-fitness-taiwan-taispo-2024-aims-to-thrive-and-transform-sports-styles-at-the-march-exhi,0,not on TaiNEX list; single source; co-located with Taipei Cycle
+2024-03-09,tainex,南港展覽館,both,exhibition_trade,2024台北國際自行車展 Taipei Cycle,1,https://bicycleretailer.com/announcements/2024/03/06/taipei-cycle-2024-open-highlighting-new-opportunities-growth-and,1,"not on TaiNEX list; trade days 3/6-7, public (ticketed) days 3/8-9"
+2024-03-14,tainex,南港展覽館,1,exhibition_public,2024台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/468,1,TaiNEX official calendar; floor: 一樓展場 雲端展場
+2024-03-15,tainex,南港展覽館,1,exhibition_public,2024台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/468,1,TaiNEX official calendar; floor: 一樓展場 雲端展場
+2024-03-16,tainex,南港展覽館,1,exhibition_public,2024台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/468,1,TaiNEX official calendar; floor: 一樓展場 雲端展場
+2024-03-17,tainex,南港展覽館,1,exhibition_public,2024台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/468,1,TaiNEX official calendar; floor: 一樓展場 雲端展場
+2024-03-19,tainex,南港展覽館,2,exhibition_trade,2024智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/471,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-03-20,tainex,南港展覽館,2,exhibition_trade,2024智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/471,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-03-21,tainex,南港展覽館,2,exhibition_trade,2024智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/471,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-03-22,tainex,南港展覽館,2,exhibition_trade,2024智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/471,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-03-27,tainex,南港展覽館,both,exhibition_trade,TMTS 2024 台灣國際工具機展,0,https://www.tainex.com.tw/event/465,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-03-28,tainex,南港展覽館,both,exhibition_trade,TMTS 2024 台灣國際工具機展,0,https://www.tainex.com.tw/event/465,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-03-29,tainex,南港展覽館,both,exhibition_trade,TMTS 2024 台灣國際工具機展,0,https://www.tainex.com.tw/event/465,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-03-30,tainex,南港展覽館,both,exhibition_trade,TMTS 2024 台灣國際工具機展,0,https://www.tainex.com.tw/event/465,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-03-31,tainex,南港展覽館,both,exhibition_trade,TMTS 2024 台灣國際工具機展,0,https://www.tainex.com.tw/event/465,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-04-05,tainex,南港展覽館,2,exhibition_public,台北寵物用品博覽會暨台灣貓節,1,https://www.tainex.com.tw/event/475,1,TaiNEX official calendar; floor: 一樓展場
+2024-04-06,tainex,南港展覽館,2,exhibition_public,台北寵物用品博覽會暨台灣貓節,1,https://www.tainex.com.tw/event/475,1,TaiNEX official calendar; floor: 一樓展場
+2024-04-07,tainex,南港展覽館,2,exhibition_public,台北寵物用品博覽會暨台灣貓節,1,https://www.tainex.com.tw/event/475,1,TaiNEX official calendar; floor: 一樓展場
+2024-04-08,tainex,南港展覽館,2,exhibition_public,台北寵物用品博覽會暨台灣貓節,1,https://www.tainex.com.tw/event/475,1,TaiNEX official calendar; floor: 一樓展場
+2024-04-17,tainex,南港展覽館,1,exhibition_trade,2024 TAIPEI AMPA台北國際汽機車零配件展 / AUTOTRONICS TAIPEI 台北國際車用電子展,0,https://www.tainex.com.tw/event/470,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-04-17,tainex,南港展覽館,1,exhibition_trade,台灣國際智慧移動展,0,https://www.tainex.com.tw/event/515,1,TaiNEX official calendar
+2024-04-18,tainex,南港展覽館,1,exhibition_trade,2024 TAIPEI AMPA台北國際汽機車零配件展 / AUTOTRONICS TAIPEI 台北國際車用電子展,0,https://www.tainex.com.tw/event/470,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-04-18,tainex,南港展覽館,1,exhibition_trade,台灣國際智慧移動展,0,https://www.tainex.com.tw/event/515,1,TaiNEX official calendar
+2024-04-19,tainex,南港展覽館,1,exhibition_trade,2024 TAIPEI AMPA台北國際汽機車零配件展 / AUTOTRONICS TAIPEI 台北國際車用電子展,0,https://www.tainex.com.tw/event/470,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-04-19,tainex,南港展覽館,1,exhibition_trade,台灣國際智慧移動展,0,https://www.tainex.com.tw/event/515,1,TaiNEX official calendar
+2024-04-20,tainex,南港展覽館,1,exhibition_trade,2024 TAIPEI AMPA台北國際汽機車零配件展 / AUTOTRONICS TAIPEI 台北國際車用電子展,0,https://www.tainex.com.tw/event/470,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-04-20,tainex,南港展覽館,1,exhibition_trade,台灣國際智慧移動展,0,https://www.tainex.com.tw/event/515,1,TaiNEX official calendar
+2024-04-24,tainex,南港展覽館,1,exhibition_trade,secutech第25屆台北國際安全科技應用博覽會,0,https://www.tainex.com.tw/event/462,1,TaiNEX official calendar; floor: 一樓展場
+2024-04-24,tainex,南港展覽館,1,exhibition_trade,智慧顯示展覽會、電子生產製造設備展、智慧製造展Smart+,0,https://www.tainex.com.tw/event/466,1,TaiNEX official calendar; floor: 四樓展場
+2024-04-25,tainex,南港展覽館,1,exhibition_trade,secutech第25屆台北國際安全科技應用博覽會,0,https://www.tainex.com.tw/event/462,1,TaiNEX official calendar; floor: 一樓展場
+2024-04-25,tainex,南港展覽館,1,exhibition_trade,智慧顯示展覽會、電子生產製造設備展、智慧製造展Smart+,0,https://www.tainex.com.tw/event/466,1,TaiNEX official calendar; floor: 四樓展場
+2024-04-26,tainex,南港展覽館,1,exhibition_trade,secutech第25屆台北國際安全科技應用博覽會,0,https://www.tainex.com.tw/event/462,1,TaiNEX official calendar; floor: 一樓展場
+2024-04-26,tainex,南港展覽館,1,exhibition_trade,智慧顯示展覽會、電子生產製造設備展、智慧製造展Smart+,0,https://www.tainex.com.tw/event/466,1,TaiNEX official calendar; floor: 四樓展場
+2024-05-10,tainex,南港展覽館,1,exhibition_public,2024 台北當代藝術博覽會,1,https://www.tainex.com.tw/event/492,1,TaiNEX official calendar; floor: 四樓展場
+2024-05-11,tainex,南港展覽館,1,exhibition_public,2024 台北當代藝術博覽會,1,https://www.tainex.com.tw/event/492,1,TaiNEX official calendar; floor: 四樓展場
+2024-05-12,tainex,南港展覽館,1,exhibition_public,2024 台北當代藝術博覽會,1,https://www.tainex.com.tw/event/492,1,TaiNEX official calendar; floor: 四樓展場
+2024-05-14,tainex,南港展覽館,2,exhibition_trade,CYBERSEC 2024 臺灣資安大會,,https://www.ithome.com.tw/news/162862,1,"not on TaiNEX list; conference+expo, paid tickets; Hall 2 1F/4F"
+2024-05-15,tainex,南港展覽館,2,exhibition_trade,CYBERSEC 2024 臺灣資安大會,,https://www.ithome.com.tw/news/162862,1,"not on TaiNEX list; conference+expo, paid tickets; Hall 2 1F/4F"
+2024-05-16,tainex,南港展覽館,1,exhibition_public,臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/467,1,TaiNEX official calendar; floor: 一樓展場
+2024-05-16,tainex,南港展覽館,2,exhibition_trade,CYBERSEC 2024 臺灣資安大會,,https://www.ithome.com.tw/news/162862,1,"not on TaiNEX list; conference+expo, paid tickets; Hall 2 1F/4F"
+2024-05-17,tainex,南港展覽館,1,exhibition_public,臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/467,1,TaiNEX official calendar; floor: 一樓展場
+2024-05-18,tainex,南港展覽館,1,exhibition_public,臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/467,1,TaiNEX official calendar; floor: 一樓展場
+2024-05-19,tainex,南港展覽館,1,exhibition_public,臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/467,1,TaiNEX official calendar; floor: 一樓展場
+2024-05-22,tainex,南港展覽館,1,exhibition_trade,2024亞洲不織布展覽暨會議,0,https://www.tainex.com.tw/event/483,1,TaiNEX official calendar; floor: 一樓展場
+2024-05-23,tainex,南港展覽館,1,exhibition_trade,2024亞洲不織布展覽暨會議,0,https://www.tainex.com.tw/event/483,1,TaiNEX official calendar; floor: 一樓展場
+2024-05-24,tainex,南港展覽館,1,exhibition_trade,2024亞洲不織布展覽暨會議,0,https://www.tainex.com.tw/event/483,1,TaiNEX official calendar; floor: 一樓展場
+2024-05-24,tainex,南港展覽館,2,exhibition_public,2024 新一代設計展,1,https://www.tainex.com.tw/event/473,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-05-25,tainex,南港展覽館,2,exhibition_public,2024 新一代設計展,1,https://www.tainex.com.tw/event/473,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-05-26,tainex,南港展覽館,2,exhibition_public,2024 新一代設計展,1,https://www.tainex.com.tw/event/473,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-05-27,tainex,南港展覽館,2,exhibition_public,2024 新一代設計展,1,https://www.tainex.com.tw/event/473,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-06-04,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展 COMPUTEX TAIPEI,0,https://www.tainex.com.tw/event/481,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-06-05,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展 COMPUTEX TAIPEI,0,https://www.tainex.com.tw/event/481,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-06-06,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展 COMPUTEX TAIPEI,0,https://www.tainex.com.tw/event/481,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-06-07,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展 COMPUTEX TAIPEI,0,https://www.tainex.com.tw/event/481,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-06-13,tainex,南港展覽館,1,exhibition_public,2024台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/493,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-14,tainex,南港展覽館,1,exhibition_public,2024台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/493,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-15,tainex,南港展覽館,1,exhibition_public,2024台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/493,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-16,tainex,南港展覽館,1,exhibition_public,2024台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/493,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-16,tainex,南港展覽館,1,concert,HWASA the 1st FANCON TOUR [Twits] in Taipei,1,https://www.nownews.com/news/6443151,1,"fan concert, evening (18:00); also allkpop/TVBS"
+2024-06-20,tainex,南港展覽館,2,exhibition_trade,2024 台灣國際醫療暨健康照護展,,https://www.tainex.com.tw/event/495,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-21,tainex,南港展覽館,2,exhibition_trade,2024 台灣國際醫療暨健康照護展,,https://www.tainex.com.tw/event/495,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-22,tainex,南港展覽館,2,exhibition_trade,2024 台灣國際醫療暨健康照護展,,https://www.tainex.com.tw/event/495,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-26,tainex,南港展覽館,1,exhibition_trade,2024 台北國際包裝工業展,0,https://www.tainex.com.tw/event/479,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-26,tainex,南港展覽館,1,exhibition_trade,2024 臺灣國際生技製藥設備展,0,https://www.tainex.com.tw/event/480,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-26,tainex,南港展覽館,1,exhibition_trade,台北國際食品加工機械展,0,https://www.tainex.com.tw/event/478,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-26,tainex,南港展覽館,2,exhibition_trade,2024台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/477,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-26,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/474,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-06-27,tainex,南港展覽館,1,exhibition_trade,2024 台北國際包裝工業展,0,https://www.tainex.com.tw/event/479,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-27,tainex,南港展覽館,1,exhibition_trade,2024 臺灣國際生技製藥設備展,0,https://www.tainex.com.tw/event/480,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-27,tainex,南港展覽館,1,exhibition_trade,台北國際食品加工機械展,0,https://www.tainex.com.tw/event/478,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-27,tainex,南港展覽館,2,exhibition_trade,2024台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/477,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-27,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/474,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-06-28,tainex,南港展覽館,1,exhibition_trade,2024 台北國際包裝工業展,0,https://www.tainex.com.tw/event/479,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-28,tainex,南港展覽館,1,exhibition_trade,2024 臺灣國際生技製藥設備展,0,https://www.tainex.com.tw/event/480,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-28,tainex,南港展覽館,1,exhibition_trade,台北國際食品加工機械展,0,https://www.tainex.com.tw/event/478,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-28,tainex,南港展覽館,2,exhibition_trade,2024台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/477,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-28,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/474,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-06-29,tainex,南港展覽館,1,exhibition_trade,2024 台北國際包裝工業展,0,https://www.tainex.com.tw/event/479,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-29,tainex,南港展覽館,1,exhibition_trade,2024 臺灣國際生技製藥設備展,0,https://www.tainex.com.tw/event/480,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-29,tainex,南港展覽館,1,exhibition_trade,台北國際食品加工機械展,0,https://www.tainex.com.tw/event/478,1,TaiNEX official calendar; floor: 四樓展場
+2024-06-29,tainex,南港展覽館,2,exhibition_trade,2024台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/477,1,TaiNEX official calendar; floor: 一樓展場
+2024-06-29,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/474,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-07-05,tainex,南港展覽館,1,exhibition_public,2024展昭台北寵物用品展,1,https://www.tainex.com.tw/event/469,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-07-05,tainex,南港展覽館,2,other,HR Asia Best Companies To Work For In Asia Gala Dinner & Awards Ceremony 2024,,https://www.tainex.com.tw/event/442,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2024-07-06,tainex,南港展覽館,1,exhibition_public,2024展昭台北寵物用品展,1,https://www.tainex.com.tw/event/469,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-07-07,tainex,南港展覽館,1,exhibition_public,2024展昭台北寵物用品展,1,https://www.tainex.com.tw/event/469,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-07-08,tainex,南港展覽館,1,exhibition_public,2024展昭台北寵物用品展,1,https://www.tainex.com.tw/event/469,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-07-17,tainex,南港展覽館,both,other,第54屆全國技能競賽,,https://www.tainex.com.tw/event/498,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 (1、2館)、戶外南側平台(2館)、七樓星光會議中心(2館)
+2024-07-18,tainex,南港展覽館,both,other,第54屆全國技能競賽,,https://www.tainex.com.tw/event/498,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 (1、2館)、戶外南側平台(2館)、七樓星光會議中心(2館)
+2024-07-19,tainex,南港展覽館,both,other,第54屆全國技能競賽,,https://www.tainex.com.tw/event/498,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 (1、2館)、戶外南側平台(2館)、七樓星光會議中心(2館)
+2024-07-20,tainex,南港展覽館,both,other,第54屆全國技能競賽,,https://www.tainex.com.tw/event/498,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 (1、2館)、戶外南側平台(2館)、七樓星光會議中心(2館)
+2024-07-21,tainex,南港展覽館,both,other,第54屆全國技能競賽,,https://www.tainex.com.tw/event/498,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 (1、2館)、戶外南側平台(2館)、七樓星光會議中心(2館)
+2024-07-25,tainex,南港展覽館,1,exhibition_trade,2024亞洲生技大展,,https://www.tainex.com.tw/event/484,1,TaiNEX official calendar; floor: 四樓展場
+2024-07-25,tainex,南港展覽館,1,exhibition_public,2024亞洲美容保養生技保健大展,1,https://www.tainex.com.tw/event/485,1,TaiNEX official calendar; floor: 一樓展場
+2024-07-26,tainex,南港展覽館,1,exhibition_trade,2024亞洲生技大展,,https://www.tainex.com.tw/event/484,1,TaiNEX official calendar; floor: 四樓展場
+2024-07-26,tainex,南港展覽館,1,exhibition_public,2024亞洲美容保養生技保健大展,1,https://www.tainex.com.tw/event/485,1,TaiNEX official calendar; floor: 一樓展場
+2024-07-26,tainex,南港展覽館,2,exhibition_public,2024 國際重型機車展,1,https://www.kingautos.net/357946,1,not on TaiNEX list; Hall 2
+2024-07-27,tainex,南港展覽館,1,exhibition_trade,2024亞洲生技大展,,https://www.tainex.com.tw/event/484,1,TaiNEX official calendar; floor: 四樓展場
+2024-07-27,tainex,南港展覽館,1,exhibition_public,2024亞洲美容保養生技保健大展,1,https://www.tainex.com.tw/event/485,1,TaiNEX official calendar; floor: 一樓展場
+2024-07-27,tainex,南港展覽館,2,exhibition_public,2024 國際重型機車展,1,https://www.kingautos.net/357946,1,not on TaiNEX list; Hall 2
+2024-07-28,tainex,南港展覽館,1,exhibition_trade,2024亞洲生技大展,,https://www.tainex.com.tw/event/484,1,TaiNEX official calendar; floor: 四樓展場
+2024-07-28,tainex,南港展覽館,1,exhibition_public,2024亞洲美容保養生技保健大展,1,https://www.tainex.com.tw/event/485,1,TaiNEX official calendar; floor: 一樓展場
+2024-07-28,tainex,南港展覽館,2,exhibition_public,2024 國際重型機車展,1,https://www.kingautos.net/357946,1,not on TaiNEX list; Hall 2
+2024-08-03,tainex,南港展覽館,1,other,2024善愛嘉年華,,https://www.tainex.com.tw/event/489,1,TaiNEX official calendar; floor: 一樓展場
+2024-08-04,tainex,南港展覽館,1,other,2024善愛嘉年華,,https://www.tainex.com.tw/event/489,1,TaiNEX official calendar; floor: 一樓展場
+2024-08-06,tainex,南港展覽館,2,other,2024 亞洲區塊鏈高峰會,,https://www.tainex.com.tw/event/578,1,TaiNEX official calendar; floor: 四樓展場、7樓星光會議中心
+2024-08-07,tainex,南港展覽館,2,other,2024 亞洲區塊鏈高峰會,,https://www.tainex.com.tw/event/578,1,TaiNEX official calendar; floor: 四樓展場、7樓星光會議中心
+2024-08-08,tainex,南港展覽館,2,other,2024 亞洲區塊鏈高峰會,,https://www.tainex.com.tw/event/578,1,TaiNEX official calendar; floor: 四樓展場、7樓星光會議中心
+2024-08-21,tainex,南港展覽館,1,exhibition_trade,2024 台北國際自動化工業大展,0,https://www.tainex.com.tw/event/499,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-08-21,tainex,南港展覽館,2,exhibition_trade,2024 台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/502,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-21,tainex,南港展覽館,2,exhibition_trade,2024 台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/504,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-21,tainex,南港展覽館,2,exhibition_trade,2024 台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/506,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-21,tainex,南港展覽館,2,exhibition_trade,2024 台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/501,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-21,tainex,南港展覽館,2,exhibition_trade,2024 台灣3D列印暨積層製造設備展,0,https://www.tainex.com.tw/event/503,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-21,tainex,南港展覽館,2,exhibition_trade,2024台灣國際雷射展,0,https://www.tainex.com.tw/event/505,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-22,tainex,南港展覽館,1,exhibition_trade,2024 台北國際自動化工業大展,0,https://www.tainex.com.tw/event/499,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-08-22,tainex,南港展覽館,2,exhibition_trade,2024 台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/502,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-22,tainex,南港展覽館,2,exhibition_trade,2024 台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/504,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-22,tainex,南港展覽館,2,exhibition_trade,2024 台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/506,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-22,tainex,南港展覽館,2,exhibition_trade,2024 台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/501,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-22,tainex,南港展覽館,2,exhibition_trade,2024 台灣3D列印暨積層製造設備展,0,https://www.tainex.com.tw/event/503,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-22,tainex,南港展覽館,2,exhibition_trade,2024台灣國際雷射展,0,https://www.tainex.com.tw/event/505,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-23,tainex,南港展覽館,1,exhibition_trade,2024 台北國際自動化工業大展,0,https://www.tainex.com.tw/event/499,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-08-23,tainex,南港展覽館,2,exhibition_trade,2024 台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/502,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-23,tainex,南港展覽館,2,exhibition_trade,2024 台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/504,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-23,tainex,南港展覽館,2,exhibition_trade,2024 台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/506,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-23,tainex,南港展覽館,2,exhibition_trade,2024 台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/501,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-23,tainex,南港展覽館,2,exhibition_trade,2024 台灣3D列印暨積層製造設備展,0,https://www.tainex.com.tw/event/503,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-23,tainex,南港展覽館,2,exhibition_trade,2024台灣國際雷射展,0,https://www.tainex.com.tw/event/505,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-24,tainex,南港展覽館,1,exhibition_trade,2024 台北國際自動化工業大展,0,https://www.tainex.com.tw/event/499,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-08-24,tainex,南港展覽館,2,exhibition_trade,2024 台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/502,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-24,tainex,南港展覽館,2,exhibition_trade,2024 台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/504,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-24,tainex,南港展覽館,2,exhibition_trade,2024 台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/506,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-24,tainex,南港展覽館,2,exhibition_trade,2024 台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/501,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-24,tainex,南港展覽館,2,exhibition_trade,2024 台灣3D列印暨積層製造設備展,0,https://www.tainex.com.tw/event/503,1,TaiNEX official calendar; floor: 四樓展場
+2024-08-24,tainex,南港展覽館,2,exhibition_trade,2024台灣國際雷射展,0,https://www.tainex.com.tw/event/505,1,TaiNEX official calendar; floor: 四樓展場
+2024-09-04,tainex,南港展覽館,both,exhibition_trade,SEMICON Taiwan 國際半導體展,0,https://www.tainex.com.tw/event/476,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-09-05,tainex,南港展覽館,both,exhibition_trade,SEMICON Taiwan 國際半導體展,0,https://www.tainex.com.tw/event/476,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-09-06,tainex,南港展覽館,both,exhibition_trade,SEMICON Taiwan 國際半導體展,0,https://www.tainex.com.tw/event/476,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-09-11,tainex,南港展覽館,1,exhibition_trade,2024年臺灣智慧農業週暨2024年臺灣國際漁業產業展,,https://www.tainex.com.tw/event/488,1,TaiNEX official calendar; floor: 一樓展場
+2024-09-12,tainex,南港展覽館,1,exhibition_trade,2024年臺灣智慧農業週暨2024年臺灣國際漁業產業展,,https://www.tainex.com.tw/event/488,1,TaiNEX official calendar; floor: 一樓展場
+2024-09-12,tainex,南港展覽館,1,exhibition_public,第五屆台北國際照顧博覽會,1,https://www.tainex.com.tw/event/582,1,TaiNEX official calendar; floor: 四樓展場
+2024-09-13,tainex,南港展覽館,1,exhibition_trade,2024年臺灣智慧農業週暨2024年臺灣國際漁業產業展,,https://www.tainex.com.tw/event/488,1,TaiNEX official calendar; floor: 一樓展場
+2024-09-13,tainex,南港展覽館,1,exhibition_public,第五屆台北國際照顧博覽會,1,https://www.tainex.com.tw/event/582,1,TaiNEX official calendar; floor: 四樓展場
+2024-09-14,tainex,南港展覽館,1,exhibition_public,第五屆台北國際照顧博覽會,1,https://www.tainex.com.tw/event/582,1,TaiNEX official calendar; floor: 四樓展場
+2024-09-24,tainex,南港展覽館,1,exhibition_trade,2024台北國際塑橡膠工業展 TaipeiPLAS & 台北國際製鞋機械展 ShoeTech,0,https://www.ctee.com.tw/news/20240924701229-431202,1,not on TaiNEX list; Hall 1
+2024-09-25,tainex,南港展覽館,1,exhibition_trade,2024台北國際塑橡膠工業展 TaipeiPLAS & 台北國際製鞋機械展 ShoeTech,0,https://www.ctee.com.tw/news/20240924701229-431202,1,not on TaiNEX list; Hall 1
+2024-09-26,tainex,南港展覽館,1,exhibition_trade,2024台北國際塑橡膠工業展 TaipeiPLAS & 台北國際製鞋機械展 ShoeTech,0,https://www.ctee.com.tw/news/20240924701229-431202,1,not on TaiNEX list; Hall 1
+2024-09-27,tainex,南港展覽館,1,exhibition_trade,2024台北國際塑橡膠工業展 TaipeiPLAS & 台北國際製鞋機械展 ShoeTech,0,https://www.ctee.com.tw/news/20240924701229-431202,1,not on TaiNEX list; Hall 1
+2024-09-28,tainex,南港展覽館,1,exhibition_trade,2024台北國際塑橡膠工業展 TaipeiPLAS & 台北國際製鞋機械展 ShoeTech,0,https://www.ctee.com.tw/news/20240924701229-431202,1,not on TaiNEX list; Hall 1
+2024-10-04,tainex,南港展覽館,1,exhibition_public,2024台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/486,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-04,tainex,南港展覽館,1,exhibition_public,2024台灣戶外用品展,1,https://www.tainex.com.tw/event/487,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-04,tainex,南港展覽館,1,exhibition_public,展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/586,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-04,tainex,南港展覽館,2,exhibition_trade,2024台灣國際智慧能源週 & 台灣國際淨零永續展,0,https://www.semi.org/zh/energy-netzerotaiwan2024/closure,1,"not on TaiNEX list; originally 10/2-4, postponed 2 days by typhoon (Krathon)"
+2024-10-05,tainex,南港展覽館,1,exhibition_public,2024台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/486,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-05,tainex,南港展覽館,1,exhibition_public,2024台灣戶外用品展,1,https://www.tainex.com.tw/event/487,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-05,tainex,南港展覽館,1,exhibition_public,展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/586,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-05,tainex,南港展覽館,2,exhibition_trade,2024台灣國際智慧能源週 & 台灣國際淨零永續展,0,https://www.semi.org/zh/energy-netzerotaiwan2024/closure,1,"not on TaiNEX list; originally 10/2-4, postponed 2 days by typhoon (Krathon)"
+2024-10-06,tainex,南港展覽館,1,exhibition_public,2024台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/486,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-06,tainex,南港展覽館,1,exhibition_public,2024台灣戶外用品展,1,https://www.tainex.com.tw/event/487,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-06,tainex,南港展覽館,1,exhibition_public,展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/586,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-06,tainex,南港展覽館,2,exhibition_trade,2024台灣國際智慧能源週 & 台灣國際淨零永續展,0,https://www.semi.org/zh/energy-netzerotaiwan2024/closure,1,"not on TaiNEX list; originally 10/2-4, postponed 2 days by typhoon (Krathon)"
+2024-10-07,tainex,南港展覽館,1,exhibition_public,2024台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/486,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-07,tainex,南港展覽館,1,exhibition_public,2024台灣戶外用品展,1,https://www.tainex.com.tw/event/487,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-07,tainex,南港展覽館,1,exhibition_public,展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/586,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-15,tainex,南港展覽館,1,exhibition_trade,2024台北紡織展,0,https://www.tainex.com.tw/event/497,1,TaiNEX official calendar; floor: 四樓展場
+2024-10-16,tainex,南港展覽館,1,exhibition_trade,2024台北紡織展,0,https://www.tainex.com.tw/event/497,1,TaiNEX official calendar; floor: 四樓展場
+2024-10-17,tainex,南港展覽館,1,exhibition_trade,2024台北紡織展,0,https://www.tainex.com.tw/event/497,1,TaiNEX official calendar; floor: 四樓展場
+2024-10-23,tainex,南港展覽館,1,exhibition_trade,2024台北國際電子產業科技展 TAITRONICS & 台灣國際人工智慧暨物聯網展 AIoT Taiwan,0,https://www.ctee.com.tw/news/20241024700476-431202,1,not on TaiNEX list; joint show with TPCA Show & OPTO Taiwan
+2024-10-23,tainex,南港展覽館,1,exhibition_trade,第25屆台灣電路板產業國際展覽會,0,https://www.tainex.com.tw/event/585,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-10-23,tainex,南港展覽館,2,exhibition_trade,2024 台灣五金展,0,https://www.tainex.com.tw/event/490,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-23,tainex,南港展覽館,2,exhibition_trade,台灣金屬材料暨精密加工設備展,0,https://www.tainex.com.tw/event/491,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-24,tainex,南港展覽館,1,exhibition_trade,2024台北國際電子產業科技展 TAITRONICS & 台灣國際人工智慧暨物聯網展 AIoT Taiwan,0,https://www.ctee.com.tw/news/20241024700476-431202,1,not on TaiNEX list; joint show with TPCA Show & OPTO Taiwan
+2024-10-24,tainex,南港展覽館,1,exhibition_trade,第25屆台灣電路板產業國際展覽會,0,https://www.tainex.com.tw/event/585,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-10-24,tainex,南港展覽館,2,exhibition_trade,2024 台灣五金展,0,https://www.tainex.com.tw/event/490,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-24,tainex,南港展覽館,2,exhibition_trade,台灣金屬材料暨精密加工設備展,0,https://www.tainex.com.tw/event/491,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-25,tainex,南港展覽館,1,exhibition_trade,2024台北國際電子產業科技展 TAITRONICS & 台灣國際人工智慧暨物聯網展 AIoT Taiwan,0,https://www.ctee.com.tw/news/20241024700476-431202,1,not on TaiNEX list; joint show with TPCA Show & OPTO Taiwan
+2024-10-25,tainex,南港展覽館,1,exhibition_trade,第25屆台灣電路板產業國際展覽會,0,https://www.tainex.com.tw/event/585,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-10-25,tainex,南港展覽館,2,exhibition_trade,2024 台灣五金展,0,https://www.tainex.com.tw/event/490,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-25,tainex,南港展覽館,2,exhibition_trade,台灣金屬材料暨精密加工設備展,0,https://www.tainex.com.tw/event/491,1,TaiNEX official calendar; floor: 一樓展場
+2024-10-26,tainex,南港展覽館,2,other,2024 台北國際乳癌研討會,,https://www.tainex.com.tw/event/494,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2024-10-27,tainex,南港展覽館,2,other,2024 台北國際乳癌研討會,,https://www.tainex.com.tw/event/494,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2024-11-01,tainex,南港展覽館,1,exhibition_public,2024 ITF台北國際旅展,1,https://www.tainex.com.tw/event/580,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-11-02,tainex,南港展覽館,1,exhibition_public,2024 ITF台北國際旅展,1,https://www.tainex.com.tw/event/580,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-11-03,tainex,南港展覽館,1,exhibition_public,2024 ITF台北國際旅展,1,https://www.tainex.com.tw/event/580,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-11-04,tainex,南港展覽館,1,exhibition_public,2024 ITF台北國際旅展,1,https://www.tainex.com.tw/event/580,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-11-15,tainex,南港展覽館,1,exhibition_public,2024台灣國際食品暨設備展、2024台灣國際茶業博覽會、2024台灣國際咖啡展,1,https://www.tainex.com.tw/event/587,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-11-15,tainex,南港展覽館,2,exhibition_public,2024台北國際酒展,1,https://www.chanchao.com.tw/TWSF/taipei/downloads/2024ShowReport.pdf,1,not on TaiNEX list; Hall 2 1F (organiser show report)
+2024-11-16,tainex,南港展覽館,1,exhibition_public,2024台灣國際食品暨設備展、2024台灣國際茶業博覽會、2024台灣國際咖啡展,1,https://www.tainex.com.tw/event/587,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-11-16,tainex,南港展覽館,2,exhibition_public,2024台北國際酒展,1,https://www.chanchao.com.tw/TWSF/taipei/downloads/2024ShowReport.pdf,1,not on TaiNEX list; Hall 2 1F (organiser show report)
+2024-11-17,tainex,南港展覽館,1,exhibition_public,2024台灣國際食品暨設備展、2024台灣國際茶業博覽會、2024台灣國際咖啡展,1,https://www.tainex.com.tw/event/587,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-11-17,tainex,南港展覽館,2,exhibition_public,2024台北國際酒展,1,https://www.chanchao.com.tw/TWSF/taipei/downloads/2024ShowReport.pdf,1,not on TaiNEX list; Hall 2 1F (organiser show report)
+2024-11-18,tainex,南港展覽館,1,exhibition_public,2024台灣國際食品暨設備展、2024台灣國際茶業博覽會、2024台灣國際咖啡展,1,https://www.tainex.com.tw/event/587,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-11-18,tainex,南港展覽館,2,exhibition_public,2024台北國際酒展,1,https://www.chanchao.com.tw/TWSF/taipei/downloads/2024ShowReport.pdf,1,not on TaiNEX list; Hall 2 1F (organiser show report)
+2024-11-22,tainex,南港展覽館,1,other,2024臺灣花卉推介會,,https://www.tainex.com.tw/event/581,1,TaiNEX official calendar; floor: 一樓展場
+2024-11-23,tainex,南港展覽館,1,other,2024臺灣花卉推介會,,https://www.tainex.com.tw/event/581,1,TaiNEX official calendar; floor: 一樓展場
+2024-11-24,tainex,南港展覽館,1,other,2024臺灣花卉推介會,,https://www.tainex.com.tw/event/581,1,TaiNEX official calendar; floor: 一樓展場
+2024-12-05,tainex,南港展覽館,1,exhibition_public,Healthcare Expo.TAIWAN 台灣醫療科技展,1,https://www.tainex.com.tw/event/463,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-12-06,tainex,南港展覽館,1,exhibition_public,Healthcare Expo.TAIWAN 台灣醫療科技展,1,https://www.tainex.com.tw/event/463,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-12-07,tainex,南港展覽館,1,exhibition_public,Healthcare Expo.TAIWAN 台灣醫療科技展,1,https://www.tainex.com.tw/event/463,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-12-08,tainex,南港展覽館,1,exhibition_public,Healthcare Expo.TAIWAN 台灣醫療科技展,1,https://www.tainex.com.tw/event/463,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-12-12,tainex,南港展覽館,1,exhibition_public,TaiPei Building Show 第36屆台北國際建築建材暨產品展,1,https://www.tainex.com.tw/event/464,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-12-13,tainex,南港展覽館,1,exhibition_public,TaiPei Building Show 第36屆台北國際建築建材暨產品展,1,https://www.tainex.com.tw/event/464,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-12-14,tainex,南港展覽館,1,exhibition_public,TaiPei Building Show 第36屆台北國際建築建材暨產品展,1,https://www.tainex.com.tw/event/464,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2024-12-15,tainex,南港展覽館,1,exhibition_public,TaiPei Building Show 第36屆台北國際建築建材暨產品展,1,https://www.tainex.com.tw/event/464,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-01-23,tainex,南港展覽館,1,exhibition_public,2025台北國際電玩展,1,https://www.tainex.com.tw/event/644,1,TaiNEX official calendar; floor: 四樓展場
+2025-01-24,tainex,南港展覽館,1,exhibition_public,2025台北國際電玩展,1,https://www.tainex.com.tw/event/644,1,TaiNEX official calendar; floor: 四樓展場
+2025-01-25,tainex,南港展覽館,1,exhibition_public,2025台北國際電玩展,1,https://www.tainex.com.tw/event/644,1,TaiNEX official calendar; floor: 四樓展場
+2025-01-26,tainex,南港展覽館,1,exhibition_public,2025台北國際電玩展,1,https://www.tainex.com.tw/event/644,1,TaiNEX official calendar; floor: 四樓展場
+2025-02-06,tainex,南港展覽館,1,exhibition_public,2025第13屆台北國際動漫節,1,https://news.pts.org.tw/article/736504,1,not on TaiNEX list; first year at Nangang (2024 edition was at TWTC Hall 1)
+2025-02-07,tainex,南港展覽館,1,exhibition_public,2025第13屆台北國際動漫節,1,https://news.pts.org.tw/article/736504,1,not on TaiNEX list; first year at Nangang (2024 edition was at TWTC Hall 1)
+2025-02-08,tainex,南港展覽館,1,exhibition_public,2025第13屆台北國際動漫節,1,https://news.pts.org.tw/article/736504,1,not on TaiNEX list; first year at Nangang (2024 edition was at TWTC Hall 1)
+2025-02-09,tainex,南港展覽館,1,exhibition_public,2025第13屆台北國際動漫節,1,https://news.pts.org.tw/article/736504,1,not on TaiNEX list; first year at Nangang (2024 edition was at TWTC Hall 1)
+2025-02-10,tainex,南港展覽館,1,exhibition_public,2025第13屆台北國際動漫節,1,https://news.pts.org.tw/article/736504,1,not on TaiNEX list; first year at Nangang (2024 edition was at TWTC Hall 1)
+2025-03-03,tainex,南港展覽館,1,exhibition_trade,台北國際工具機展(TIMTOS 2025),0,https://www.tainex.com.tw/event/642,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-04,tainex,南港展覽館,1,exhibition_trade,台北國際工具機展(TIMTOS 2025),0,https://www.tainex.com.tw/event/642,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-05,tainex,南港展覽館,1,exhibition_trade,台北國際工具機展(TIMTOS 2025),0,https://www.tainex.com.tw/event/642,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-06,tainex,南港展覽館,1,exhibition_trade,台北國際工具機展(TIMTOS 2025),0,https://www.tainex.com.tw/event/642,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-07,tainex,南港展覽館,1,exhibition_trade,台北國際工具機展(TIMTOS 2025),0,https://www.tainex.com.tw/event/642,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-08,tainex,南港展覽館,1,exhibition_trade,台北國際工具機展(TIMTOS 2025),0,https://www.tainex.com.tw/event/642,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-14,tainex,南港展覽館,1,exhibition_public,2025台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/604,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-15,tainex,南港展覽館,1,exhibition_public,2025台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/604,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-16,tainex,南港展覽館,1,exhibition_public,2025台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/604,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-17,tainex,南港展覽館,1,exhibition_public,2025台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/604,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-18,tainex,南港展覽館,2,exhibition_trade,2025智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/596,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-19,tainex,南港展覽館,2,exhibition_trade,2025智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/596,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-20,tainex,南港展覽館,2,exhibition_trade,2025智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/596,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-21,tainex,南港展覽館,2,exhibition_trade,2025智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/596,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-03-26,tainex,南港展覽館,2,exhibition_trade,2025年TaiSPO台灣國際運動及健身展,,https://www.tainex.com.tw/event/600,1,TaiNEX official calendar; floor: 四樓展場
+2025-03-26,tainex,南港展覽館,both,exhibition_trade,2025台北國際自行車展,,https://www.tainex.com.tw/event/599,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 雲端展場
+2025-03-27,tainex,南港展覽館,2,exhibition_trade,2025年TaiSPO台灣國際運動及健身展,,https://www.tainex.com.tw/event/600,1,TaiNEX official calendar; floor: 四樓展場
+2025-03-27,tainex,南港展覽館,both,exhibition_trade,2025台北國際自行車展,,https://www.tainex.com.tw/event/599,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 雲端展場
+2025-03-28,tainex,南港展覽館,2,exhibition_trade,2025年TaiSPO台灣國際運動及健身展,,https://www.tainex.com.tw/event/600,1,TaiNEX official calendar; floor: 四樓展場
+2025-03-28,tainex,南港展覽館,both,exhibition_trade,2025台北國際自行車展,,https://www.tainex.com.tw/event/599,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 雲端展場
+2025-03-29,tainex,南港展覽館,2,exhibition_trade,2025年TaiSPO台灣國際運動及健身展,,https://www.tainex.com.tw/event/600,1,TaiNEX official calendar; floor: 四樓展場
+2025-03-29,tainex,南港展覽館,both,exhibition_trade,2025台北國際自行車展,,https://www.tainex.com.tw/event/599,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 雲端展場
+2025-04-03,tainex,南港展覽館,2,exhibition_public,2025上聯台北國際寵物用品博覽會(春季展)、2025台灣貓節,1,https://www.tainex.com.tw/event/583,1,TaiNEX official calendar; floor: 一樓展場
+2025-04-04,tainex,南港展覽館,2,exhibition_public,2025上聯台北國際寵物用品博覽會(春季展)、2025台灣貓節,1,https://www.tainex.com.tw/event/583,1,TaiNEX official calendar; floor: 一樓展場
+2025-04-05,tainex,南港展覽館,2,exhibition_public,2025上聯台北國際寵物用品博覽會(春季展)、2025台灣貓節,1,https://www.tainex.com.tw/event/583,1,TaiNEX official calendar; floor: 一樓展場
+2025-04-06,tainex,南港展覽館,2,exhibition_public,2025上聯台北國際寵物用品博覽會(春季展)、2025台灣貓節,1,https://www.tainex.com.tw/event/583,1,TaiNEX official calendar; floor: 一樓展場
+2025-04-10,tainex,南港展覽館,1,exhibition_public,2025 ATLife 臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/605,1,TaiNEX official calendar; floor: 一樓展場
+2025-04-11,tainex,南港展覽館,1,exhibition_public,2025 ATLife 臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/605,1,TaiNEX official calendar; floor: 一樓展場
+2025-04-12,tainex,南港展覽館,1,exhibition_public,2025 ATLife 臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/605,1,TaiNEX official calendar; floor: 一樓展場
+2025-04-13,tainex,南港展覽館,1,exhibition_public,2025 ATLife 臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/605,1,TaiNEX official calendar; floor: 一樓展場
+2025-04-15,tainex,南港展覽館,2,exhibition_trade,CYBERSEC 臺灣資安大會,,https://www.tainex.com.tw/event/648,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-04-16,tainex,南港展覽館,1,exhibition_trade,2025智慧製造展,0,https://www.tainex.com.tw/event/611,1,TaiNEX official calendar; floor: 四樓展場
+2025-04-16,tainex,南港展覽館,1,exhibition_trade,2025智慧顯示展覽會,0,https://www.tainex.com.tw/event/603,1,TaiNEX official calendar; floor: 四樓展場
+2025-04-16,tainex,南港展覽館,1,exhibition_trade,2025電子生產製造設備展,0,https://www.tainex.com.tw/event/612,1,TaiNEX official calendar; floor: 四樓展場
+2025-04-16,tainex,南港展覽館,2,exhibition_trade,CYBERSEC 臺灣資安大會,,https://www.tainex.com.tw/event/648,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-04-17,tainex,南港展覽館,1,exhibition_trade,2025智慧製造展,0,https://www.tainex.com.tw/event/611,1,TaiNEX official calendar; floor: 四樓展場
+2025-04-17,tainex,南港展覽館,1,exhibition_trade,2025智慧顯示展覽會,0,https://www.tainex.com.tw/event/603,1,TaiNEX official calendar; floor: 四樓展場
+2025-04-17,tainex,南港展覽館,1,exhibition_trade,2025電子生產製造設備展,0,https://www.tainex.com.tw/event/612,1,TaiNEX official calendar; floor: 四樓展場
+2025-04-17,tainex,南港展覽館,2,exhibition_trade,CYBERSEC 臺灣資安大會,,https://www.tainex.com.tw/event/648,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-04-18,tainex,南港展覽館,1,exhibition_trade,2025智慧製造展,0,https://www.tainex.com.tw/event/611,1,TaiNEX official calendar; floor: 四樓展場
+2025-04-18,tainex,南港展覽館,1,exhibition_trade,2025智慧顯示展覽會,0,https://www.tainex.com.tw/event/603,1,TaiNEX official calendar; floor: 四樓展場
+2025-04-18,tainex,南港展覽館,1,exhibition_trade,2025電子生產製造設備展,0,https://www.tainex.com.tw/event/612,1,TaiNEX official calendar; floor: 四樓展場
+2025-04-23,tainex,南港展覽館,1,exhibition_trade,2025 360° Mobility Mega Shows：台北國際汽機車零配件展 AMPA/車用電子展/智慧移動展,0,https://www.ctee.com.tw/news/20250423701651-431202,1,not on TaiNEX list; Hall 1 (some reports mention extension into Hall 2)
+2025-04-24,tainex,南港展覽館,1,exhibition_trade,2025 360° Mobility Mega Shows：台北國際汽機車零配件展 AMPA/車用電子展/智慧移動展,0,https://www.ctee.com.tw/news/20250423701651-431202,1,not on TaiNEX list; Hall 1 (some reports mention extension into Hall 2)
+2025-04-25,tainex,南港展覽館,1,exhibition_trade,2025 360° Mobility Mega Shows：台北國際汽機車零配件展 AMPA/車用電子展/智慧移動展,0,https://www.ctee.com.tw/news/20250423701651-431202,1,not on TaiNEX list; Hall 1 (some reports mention extension into Hall 2)
+2025-04-26,tainex,南港展覽館,1,exhibition_trade,2025 360° Mobility Mega Shows：台北國際汽機車零配件展 AMPA/車用電子展/智慧移動展,0,https://www.ctee.com.tw/news/20250423701651-431202,1,not on TaiNEX list; Hall 1 (some reports mention extension into Hall 2)
+2025-05-07,tainex,南港展覽館,1,exhibition_trade,2025 secutech 台北國際安全科技應用博覽會,0,https://www.ctee.com.tw/news/20250507701025-431202,1,not on TaiNEX list; Hall 1 1F; organiser press release confirms
+2025-05-08,tainex,南港展覽館,1,exhibition_trade,2025 secutech 台北國際安全科技應用博覽會,0,https://www.ctee.com.tw/news/20250507701025-431202,1,not on TaiNEX list; Hall 1 1F; organiser press release confirms
+2025-05-09,tainex,南港展覽館,1,exhibition_trade,2025 secutech 台北國際安全科技應用博覽會,0,https://www.ctee.com.tw/news/20250507701025-431202,1,not on TaiNEX list; Hall 1 1F; organiser press release confirms
+2025-05-09,tainex,南港展覽館,2,exhibition_public,2025 新一代設計展,1,https://www.tainex.com.tw/event/601,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-05-10,tainex,南港展覽館,2,exhibition_public,2025 新一代設計展,1,https://www.tainex.com.tw/event/601,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-05-11,tainex,南港展覽館,2,exhibition_public,2025 新一代設計展,1,https://www.tainex.com.tw/event/601,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-05-12,tainex,南港展覽館,2,exhibition_public,2025 新一代設計展,1,https://www.tainex.com.tw/event/601,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-05-20,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展,0,https://www.tainex.com.tw/event/620,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-05-21,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展,0,https://www.tainex.com.tw/event/620,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-05-22,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展,0,https://www.tainex.com.tw/event/620,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-05-23,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展,0,https://www.tainex.com.tw/event/620,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-06-05,tainex,南港展覽館,2,exhibition_trade,台灣國際醫療暨健康照護展,,https://www.tainex.com.tw/event/523,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-06,tainex,南港展覽館,2,exhibition_trade,台灣國際醫療暨健康照護展,,https://www.tainex.com.tw/event/523,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-07,tainex,南港展覽館,2,exhibition_trade,台灣國際醫療暨健康照護展,,https://www.tainex.com.tw/event/523,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-12,tainex,南港展覽館,1,exhibition_public,台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/629,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-13,tainex,南港展覽館,1,exhibition_public,台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/629,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-14,tainex,南港展覽館,1,exhibition_public,台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/629,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-15,tainex,南港展覽館,1,exhibition_public,台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/629,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-20,tainex,南港展覽館,1,concert,&TEAM CONCERT TOUR AWAKEN THE BLOODLINE in Taipei,1,https://www.klook.com/zh-TW/event-detail/101029264-2025-andteam-concert-taipei/,1,evening 20:00; also Yahoo news
+2025-06-25,tainex,南港展覽館,2,exhibition_trade,台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/597,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-25,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/602,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-06-26,tainex,南港展覽館,2,exhibition_trade,台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/597,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-26,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/602,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-06-27,tainex,南港展覽館,2,exhibition_trade,台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/597,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-27,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/602,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-06-28,tainex,南港展覽館,2,exhibition_trade,台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/597,1,TaiNEX official calendar; floor: 一樓展場
+2025-06-28,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/602,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-07-04,tainex,南港展覽館,1,exhibition_public,2025展昭台北寵物用品展-經典場,1,https://www.tainex.com.tw/event/590,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-07-04,tainex,南港展覽館,2,exhibition_public,國際重型機車展,1,https://www.tainex.com.tw/event/647,1,TaiNEX official calendar; floor: 一樓展場
+2025-07-05,tainex,南港展覽館,1,exhibition_public,2025展昭台北寵物用品展-經典場,1,https://www.tainex.com.tw/event/590,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-07-05,tainex,南港展覽館,2,exhibition_public,國際重型機車展,1,https://www.tainex.com.tw/event/647,1,TaiNEX official calendar; floor: 一樓展場
+2025-07-06,tainex,南港展覽館,1,exhibition_public,2025展昭台北寵物用品展-經典場,1,https://www.tainex.com.tw/event/590,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-07-06,tainex,南港展覽館,2,exhibition_public,國際重型機車展,1,https://www.tainex.com.tw/event/647,1,TaiNEX official calendar; floor: 一樓展場
+2025-07-07,tainex,南港展覽館,1,exhibition_public,2025展昭台北寵物用品展-經典場,1,https://www.tainex.com.tw/event/590,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-07-16,tainex,南港展覽館,both,other,第55屆全國技能競賽,,https://www.tainex.com.tw/event/651,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 2館七樓星光會議中心
+2025-07-17,tainex,南港展覽館,both,other,第55屆全國技能競賽,,https://www.tainex.com.tw/event/651,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 2館七樓星光會議中心
+2025-07-18,tainex,南港展覽館,both,other,第55屆全國技能競賽,,https://www.tainex.com.tw/event/651,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 2館七樓星光會議中心
+2025-07-19,tainex,南港展覽館,both,other,第55屆全國技能競賽,,https://www.tainex.com.tw/event/651,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 2館七樓星光會議中心
+2025-07-20,tainex,南港展覽館,both,other,第55屆全國技能競賽,,https://www.tainex.com.tw/event/651,1,TaiNEX official calendar; floor: 一樓展場 四樓展場 2館七樓星光會議中心
+2025-07-24,tainex,南港展覽館,1,exhibition_trade,2025 亞洲生技大展,,https://www.tainex.com.tw/event/606,1,TaiNEX official calendar; floor: 四樓展場
+2025-07-24,tainex,南港展覽館,1,exhibition_public,2025 亞洲美容保養．生技保健大展,1,https://www.tainex.com.tw/event/607,1,TaiNEX official calendar; floor: 一樓展場
+2025-07-25,tainex,南港展覽館,1,exhibition_trade,2025 亞洲生技大展,,https://www.tainex.com.tw/event/606,1,TaiNEX official calendar; floor: 四樓展場
+2025-07-25,tainex,南港展覽館,1,exhibition_public,2025 亞洲美容保養．生技保健大展,1,https://www.tainex.com.tw/event/607,1,TaiNEX official calendar; floor: 一樓展場
+2025-07-26,tainex,南港展覽館,1,exhibition_trade,2025 亞洲生技大展,,https://www.tainex.com.tw/event/606,1,TaiNEX official calendar; floor: 四樓展場
+2025-07-26,tainex,南港展覽館,1,exhibition_public,2025 亞洲美容保養．生技保健大展,1,https://www.tainex.com.tw/event/607,1,TaiNEX official calendar; floor: 一樓展場
+2025-07-27,tainex,南港展覽館,1,exhibition_trade,2025 亞洲生技大展,,https://www.tainex.com.tw/event/606,1,TaiNEX official calendar; floor: 四樓展場
+2025-07-27,tainex,南港展覽館,1,exhibition_public,2025 亞洲美容保養．生技保健大展,1,https://www.tainex.com.tw/event/607,1,TaiNEX official calendar; floor: 一樓展場
+2025-08-05,tainex,南港展覽館,1,exhibition_public,臺灣文博會,1,https://www.tainex.com.tw/event/649,1,TaiNEX official calendar; floor: 一樓展場
+2025-08-06,tainex,南港展覽館,1,exhibition_public,臺灣文博會,1,https://www.tainex.com.tw/event/649,1,TaiNEX official calendar; floor: 一樓展場
+2025-08-07,tainex,南港展覽館,1,exhibition_public,臺灣文博會,1,https://www.tainex.com.tw/event/649,1,TaiNEX official calendar; floor: 一樓展場
+2025-08-08,tainex,南港展覽館,1,exhibition_public,臺灣文博會,1,https://www.tainex.com.tw/event/649,1,TaiNEX official calendar; floor: 一樓展場
+2025-08-09,tainex,南港展覽館,1,exhibition_public,臺灣文博會,1,https://www.tainex.com.tw/event/649,1,TaiNEX official calendar; floor: 一樓展場
+2025-08-10,tainex,南港展覽館,1,exhibition_public,臺灣文博會,1,https://www.tainex.com.tw/event/649,1,TaiNEX official calendar; floor: 一樓展場
+2025-08-11,tainex,南港展覽館,1,exhibition_public,臺灣文博會,1,https://www.tainex.com.tw/event/649,1,TaiNEX official calendar; floor: 一樓展場
+2025-08-16,tainex,南港展覽館,1,exhibition_public,NiCE 創·迴響 Neo iComic Echo,1,https://www.tainex.com.tw/event/653,1,TaiNEX official calendar; floor: 一樓展場
+2025-08-20,tainex,南港展覽館,2,exhibition_trade,2025 台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/616,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-20,tainex,南港展覽館,2,exhibition_trade,2025 台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/613,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-20,tainex,南港展覽館,2,exhibition_trade,2025 台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/598,1,TaiNEX official calendar
+2025-08-20,tainex,南港展覽館,2,exhibition_trade,2025 台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/615,1,TaiNEX official calendar
+2025-08-20,tainex,南港展覽館,2,exhibition_trade,2025 台灣國際雷射展,0,https://www.tainex.com.tw/event/617,1,TaiNEX official calendar
+2025-08-20,tainex,南港展覽館,2,exhibition_trade,2025 台灣３Ｄ列印暨積層製造設備展,0,https://www.tainex.com.tw/event/614,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-20,tainex,南港展覽館,both,exhibition_trade,2025 台北國際自動化工業大展,0,https://www.tainex.com.tw/event/591,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-08-20,tainex,南港展覽館,both,exhibition_trade,2025 台灣機器人與智慧自動化展,0,https://www.tainex.com.tw/event/593,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-08-21,tainex,南港展覽館,2,exhibition_trade,2025 台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/616,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-21,tainex,南港展覽館,2,exhibition_trade,2025 台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/613,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-21,tainex,南港展覽館,2,exhibition_trade,2025 台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/598,1,TaiNEX official calendar
+2025-08-21,tainex,南港展覽館,2,exhibition_trade,2025 台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/615,1,TaiNEX official calendar
+2025-08-21,tainex,南港展覽館,2,exhibition_trade,2025 台灣國際雷射展,0,https://www.tainex.com.tw/event/617,1,TaiNEX official calendar
+2025-08-21,tainex,南港展覽館,2,exhibition_trade,2025 台灣３Ｄ列印暨積層製造設備展,0,https://www.tainex.com.tw/event/614,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-21,tainex,南港展覽館,both,exhibition_trade,2025 台北國際自動化工業大展,0,https://www.tainex.com.tw/event/591,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-08-21,tainex,南港展覽館,both,exhibition_trade,2025 台灣機器人與智慧自動化展,0,https://www.tainex.com.tw/event/593,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-08-22,tainex,南港展覽館,2,exhibition_trade,2025 台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/616,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-22,tainex,南港展覽館,2,exhibition_trade,2025 台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/613,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-22,tainex,南港展覽館,2,exhibition_trade,2025 台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/598,1,TaiNEX official calendar
+2025-08-22,tainex,南港展覽館,2,exhibition_trade,2025 台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/615,1,TaiNEX official calendar
+2025-08-22,tainex,南港展覽館,2,exhibition_trade,2025 台灣國際雷射展,0,https://www.tainex.com.tw/event/617,1,TaiNEX official calendar
+2025-08-22,tainex,南港展覽館,2,exhibition_trade,2025 台灣３Ｄ列印暨積層製造設備展,0,https://www.tainex.com.tw/event/614,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-22,tainex,南港展覽館,both,exhibition_trade,2025 台北國際自動化工業大展,0,https://www.tainex.com.tw/event/591,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-08-22,tainex,南港展覽館,both,exhibition_trade,2025 台灣機器人與智慧自動化展,0,https://www.tainex.com.tw/event/593,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-08-23,tainex,南港展覽館,2,exhibition_trade,2025 台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/616,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-23,tainex,南港展覽館,2,exhibition_trade,2025 台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/613,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-23,tainex,南港展覽館,2,exhibition_trade,2025 台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/598,1,TaiNEX official calendar
+2025-08-23,tainex,南港展覽館,2,exhibition_trade,2025 台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/615,1,TaiNEX official calendar
+2025-08-23,tainex,南港展覽館,2,exhibition_trade,2025 台灣國際雷射展,0,https://www.tainex.com.tw/event/617,1,TaiNEX official calendar
+2025-08-23,tainex,南港展覽館,2,exhibition_trade,2025 台灣３Ｄ列印暨積層製造設備展,0,https://www.tainex.com.tw/event/614,1,TaiNEX official calendar; floor: 四樓展場
+2025-08-23,tainex,南港展覽館,both,exhibition_trade,2025 台北國際自動化工業大展,0,https://www.tainex.com.tw/event/591,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-08-23,tainex,南港展覽館,both,exhibition_trade,2025 台灣機器人與智慧自動化展,0,https://www.tainex.com.tw/event/593,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-09-03,tainex,南港展覽館,1,exhibition_trade,2025年臺灣智慧農漁週,,https://www.tainex.com.tw/event/646,1,TaiNEX official calendar; floor: 一樓展場
+2025-09-04,tainex,南港展覽館,1,exhibition_trade,2025年臺灣智慧農漁週,,https://www.tainex.com.tw/event/646,1,TaiNEX official calendar; floor: 一樓展場
+2025-09-05,tainex,南港展覽館,1,exhibition_trade,2025年臺灣智慧農漁週,,https://www.tainex.com.tw/event/646,1,TaiNEX official calendar; floor: 一樓展場
+2025-09-10,tainex,南港展覽館,both,exhibition_trade,SEMICON Taiwan 2025 國際半導體展,0,https://www.semi.org/en/semi-press-release/semicon-taiwan-2025-to-spearhead-opportunities-for-global-semiconductor-collaboration-and-innovation,1,"not on TaiNEX list; exhibition 9/10-12, pre-show forums 9/8-9 not included"
+2025-09-11,tainex,南港展覽館,both,exhibition_trade,SEMICON Taiwan 2025 國際半導體展,0,https://www.semi.org/en/semi-press-release/semicon-taiwan-2025-to-spearhead-opportunities-for-global-semiconductor-collaboration-and-innovation,1,"not on TaiNEX list; exhibition 9/10-12, pre-show forums 9/8-9 not included"
+2025-09-12,tainex,南港展覽館,both,exhibition_trade,SEMICON Taiwan 2025 國際半導體展,0,https://www.semi.org/en/semi-press-release/semicon-taiwan-2025-to-spearhead-opportunities-for-global-semiconductor-collaboration-and-innovation,1,"not on TaiNEX list; exhibition 9/10-12, pre-show forums 9/8-9 not included"
+2025-09-18,tainex,南港展覽館,1,exhibition_trade,台北國際航太暨國防工業展覽會,,https://www.tainex.com.tw/event/548,1,TaiNEX official calendar
+2025-09-18,tainex,南港展覽館,1,exhibition_trade,台灣國際無人機暨無人載具展,,https://www.tainex.com.tw/event/584,1,TaiNEX official calendar
+2025-09-19,tainex,南港展覽館,1,exhibition_trade,台北國際航太暨國防工業展覽會,,https://www.tainex.com.tw/event/548,1,TaiNEX official calendar
+2025-09-19,tainex,南港展覽館,1,exhibition_trade,台灣國際無人機暨無人載具展,,https://www.tainex.com.tw/event/584,1,TaiNEX official calendar
+2025-09-20,tainex,南港展覽館,1,exhibition_trade,台北國際航太暨國防工業展覽會,,https://www.tainex.com.tw/event/548,1,TaiNEX official calendar
+2025-09-20,tainex,南港展覽館,1,exhibition_trade,台灣國際無人機暨無人載具展,,https://www.tainex.com.tw/event/584,1,TaiNEX official calendar
+2025-09-25,tainex,南港展覽館,unknown,exhibition_public,Cares Expo Taipei 2025 第六屆台北國際照顧博覽會,1,https://www.cna.com.tw/postwrite/chi/413577,1,not on TaiNEX list; free entry; hall not stated (2024/2026 editions in Hall 1 4F)
+2025-09-26,tainex,南港展覽館,unknown,exhibition_public,Cares Expo Taipei 2025 第六屆台北國際照顧博覽會,1,https://www.cna.com.tw/postwrite/chi/413577,1,not on TaiNEX list; free entry; hall not stated (2024/2026 editions in Hall 1 4F)
+2025-09-27,tainex,南港展覽館,unknown,exhibition_public,Cares Expo Taipei 2025 第六屆台北國際照顧博覽會,1,https://www.cna.com.tw/postwrite/chi/413577,1,not on TaiNEX list; free entry; hall not stated (2024/2026 editions in Hall 1 4F)
+2025-10-10,tainex,南港展覽館,1,exhibition_public,2025展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/595,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-11,tainex,南港展覽館,1,exhibition_public,2025展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/595,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-12,tainex,南港展覽館,1,exhibition_public,2025展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/595,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-13,tainex,南港展覽館,1,exhibition_public,2025展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/595,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-14,tainex,南港展覽館,1,exhibition_trade,台北紡織展,0,https://www.tainex.com.tw/event/636,1,TaiNEX official calendar
+2025-10-15,tainex,南港展覽館,1,exhibition_trade,台北紡織展,0,https://www.tainex.com.tw/event/636,1,TaiNEX official calendar
+2025-10-16,tainex,南港展覽館,1,exhibition_public,2025台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/592,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-16,tainex,南港展覽館,1,exhibition_public,2025台灣戶外用品展-台北經典場,1,https://www.tainex.com.tw/event/594,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-16,tainex,南港展覽館,1,exhibition_trade,台北紡織展,0,https://www.tainex.com.tw/event/636,1,TaiNEX official calendar
+2025-10-17,tainex,南港展覽館,1,exhibition_public,2025台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/592,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-17,tainex,南港展覽館,1,exhibition_public,2025台灣戶外用品展-台北經典場,1,https://www.tainex.com.tw/event/594,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-18,tainex,南港展覽館,1,exhibition_public,2025台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/592,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-18,tainex,南港展覽館,1,exhibition_public,2025台灣戶外用品展-台北經典場,1,https://www.tainex.com.tw/event/594,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-19,tainex,南港展覽館,1,exhibition_public,2025台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/592,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-19,tainex,南港展覽館,1,exhibition_public,2025台灣戶外用品展-台北經典場,1,https://www.tainex.com.tw/event/594,1,TaiNEX official calendar; floor: 一樓展場
+2025-10-22,tainex,南港展覽館,1,exhibition_trade,2025台北國際電子產業科技展 TAITRONICS & AIoT Taiwan,0,https://ec.ltn.com.tw/article/breakingnews/5165677,1,not on TaiNEX list; Hall 1
+2025-10-22,tainex,南港展覽館,1,exhibition_trade,TPCA Show 2025 台灣電路板產業國際展覽會,0,https://www.cna.com.tw/news/afe/202510190039.aspx,1,not on TaiNEX list
+2025-10-23,tainex,南港展覽館,1,exhibition_trade,2025台北國際電子產業科技展 TAITRONICS & AIoT Taiwan,0,https://ec.ltn.com.tw/article/breakingnews/5165677,1,not on TaiNEX list; Hall 1
+2025-10-23,tainex,南港展覽館,1,exhibition_trade,TPCA Show 2025 台灣電路板產業國際展覽會,0,https://www.cna.com.tw/news/afe/202510190039.aspx,1,not on TaiNEX list
+2025-10-24,tainex,南港展覽館,1,exhibition_trade,2025台北國際電子產業科技展 TAITRONICS & AIoT Taiwan,0,https://ec.ltn.com.tw/article/breakingnews/5165677,1,not on TaiNEX list; Hall 1
+2025-10-24,tainex,南港展覽館,1,exhibition_trade,TPCA Show 2025 台灣電路板產業國際展覽會,0,https://www.cna.com.tw/news/afe/202510190039.aspx,1,not on TaiNEX list
+2025-10-25,tainex,南港展覽館,2,other,2025 台北國際乳癌研討會,,https://www.tainex.com.tw/event/655,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2025-10-26,tainex,南港展覽館,2,other,2025 台北國際乳癌研討會,,https://www.tainex.com.tw/event/655,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2025-10-29,tainex,南港展覽館,1,exhibition_trade,2025台灣國際智慧能源週 & 台灣國際淨零永續展,0,https://www.semi.org/zh/Energy-Taiwan-Net-Zero-Taiwan-2025/successfully-concluded,1,not on TaiNEX list; Hall 1 1F & 4F
+2025-10-30,tainex,南港展覽館,1,exhibition_trade,2025台灣國際智慧能源週 & 台灣國際淨零永續展,0,https://www.semi.org/zh/Energy-Taiwan-Net-Zero-Taiwan-2025/successfully-concluded,1,not on TaiNEX list; Hall 1 1F & 4F
+2025-10-31,tainex,南港展覽館,1,exhibition_trade,2025台灣國際智慧能源週 & 台灣國際淨零永續展,0,https://www.semi.org/zh/Energy-Taiwan-Net-Zero-Taiwan-2025/successfully-concluded,1,not on TaiNEX list; Hall 1 1F & 4F
+2025-11-04,tainex,南港展覽館,2,other,2025 TCCF 創意內容大會,,https://www.tainex.com.tw/event/663,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2025-11-05,tainex,南港展覽館,2,other,2025 TCCF 創意內容大會,,https://www.tainex.com.tw/event/663,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2025-11-06,tainex,南港展覽館,2,other,2025 TCCF 創意內容大會,,https://www.tainex.com.tw/event/663,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2025-11-07,tainex,南港展覽館,1,exhibition_public,2025 ITF 台北國際旅展,1,https://www.tainex.com.tw/event/652,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-11-07,tainex,南港展覽館,2,other,2025 TCCF 創意內容大會,,https://www.tainex.com.tw/event/663,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2025-11-08,tainex,南港展覽館,1,exhibition_public,2025 ITF 台北國際旅展,1,https://www.tainex.com.tw/event/652,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-11-09,tainex,南港展覽館,1,exhibition_public,2025 ITF 台北國際旅展,1,https://www.tainex.com.tw/event/652,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-11-10,tainex,南港展覽館,1,exhibition_public,2025 ITF 台北國際旅展,1,https://www.tainex.com.tw/event/652,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-11-14,tainex,南港展覽館,1,exhibition_public,2025臺灣國際咖啡展,1,https://www.tainex.com.tw/event/608,1,TaiNEX official calendar; floor: 四樓展場
+2025-11-14,tainex,南港展覽館,1,exhibition_public,2025臺灣國際茶業博覽會,1,https://www.tainex.com.tw/event/610,1,TaiNEX official calendar; floor: 一樓展場
+2025-11-14,tainex,南港展覽館,1,exhibition_public,2025臺灣國際食品暨設備展,1,https://www.tainex.com.tw/event/609,1,TaiNEX official calendar; floor: 一樓展場
+2025-11-14,tainex,南港展覽館,2,exhibition_public,2025臺北國際酒展,1,https://www.tainex.com.tw/event/619,1,TaiNEX official calendar
+2025-11-15,tainex,南港展覽館,1,exhibition_public,2025臺灣國際咖啡展,1,https://www.tainex.com.tw/event/608,1,TaiNEX official calendar; floor: 四樓展場
+2025-11-15,tainex,南港展覽館,1,exhibition_public,2025臺灣國際茶業博覽會,1,https://www.tainex.com.tw/event/610,1,TaiNEX official calendar; floor: 一樓展場
+2025-11-15,tainex,南港展覽館,1,exhibition_public,2025臺灣國際食品暨設備展,1,https://www.tainex.com.tw/event/609,1,TaiNEX official calendar; floor: 一樓展場
+2025-11-15,tainex,南港展覽館,2,exhibition_public,2025臺北國際酒展,1,https://www.tainex.com.tw/event/619,1,TaiNEX official calendar
+2025-11-16,tainex,南港展覽館,1,exhibition_public,2025臺灣國際咖啡展,1,https://www.tainex.com.tw/event/608,1,TaiNEX official calendar; floor: 四樓展場
+2025-11-16,tainex,南港展覽館,1,exhibition_public,2025臺灣國際茶業博覽會,1,https://www.tainex.com.tw/event/610,1,TaiNEX official calendar; floor: 一樓展場
+2025-11-16,tainex,南港展覽館,1,exhibition_public,2025臺灣國際食品暨設備展,1,https://www.tainex.com.tw/event/609,1,TaiNEX official calendar; floor: 一樓展場
+2025-11-16,tainex,南港展覽館,2,exhibition_public,2025臺北國際酒展,1,https://www.tainex.com.tw/event/619,1,TaiNEX official calendar
+2025-11-17,tainex,南港展覽館,1,exhibition_public,2025臺灣國際咖啡展,1,https://www.tainex.com.tw/event/608,1,TaiNEX official calendar; floor: 四樓展場
+2025-11-17,tainex,南港展覽館,1,exhibition_public,2025臺灣國際茶業博覽會,1,https://www.tainex.com.tw/event/610,1,TaiNEX official calendar; floor: 一樓展場
+2025-11-17,tainex,南港展覽館,1,exhibition_public,2025臺灣國際食品暨設備展,1,https://www.tainex.com.tw/event/609,1,TaiNEX official calendar; floor: 一樓展場
+2025-11-17,tainex,南港展覽館,2,exhibition_public,2025臺北國際酒展,1,https://www.tainex.com.tw/event/619,1,TaiNEX official calendar
+2025-12-04,tainex,南港展覽館,1,exhibition_public,台灣醫療科技展,1,https://www.tainex.com.tw/event/622,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-12-05,tainex,南港展覽館,1,exhibition_public,台灣醫療科技展,1,https://www.tainex.com.tw/event/622,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-12-05,tainex,南港展覽館,2,exhibition_public,2025上聯台北國際寵物用品博覽會(冬季展)、台北貓展,1,https://www.tainex.com.tw/event/664,1,TaiNEX official calendar; floor: 一樓展場
+2025-12-06,tainex,南港展覽館,1,exhibition_public,台灣醫療科技展,1,https://www.tainex.com.tw/event/622,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-12-06,tainex,南港展覽館,2,exhibition_public,2025上聯台北國際寵物用品博覽會(冬季展)、台北貓展,1,https://www.tainex.com.tw/event/664,1,TaiNEX official calendar; floor: 一樓展場
+2025-12-07,tainex,南港展覽館,1,exhibition_public,台灣醫療科技展,1,https://www.tainex.com.tw/event/622,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2025-12-07,tainex,南港展覽館,2,exhibition_public,2025上聯台北國際寵物用品博覽會(冬季展)、台北貓展,1,https://www.tainex.com.tw/event/664,1,TaiNEX official calendar; floor: 一樓展場
+2025-12-08,tainex,南港展覽館,2,exhibition_public,2025上聯台北國際寵物用品博覽會(冬季展)、台北貓展,1,https://www.tainex.com.tw/event/664,1,TaiNEX official calendar; floor: 一樓展場
+2025-12-11,tainex,南港展覽館,1,exhibition_public,2025台北國際建築建材暨產品展 Taipei Building Show,1,https://www.ctee.com.tw/news/20251211700384-439901,1,not on TaiNEX list; Hall 1 1F & 4F
+2025-12-12,tainex,南港展覽館,1,exhibition_public,2025台北國際建築建材暨產品展 Taipei Building Show,1,https://www.ctee.com.tw/news/20251211700384-439901,1,not on TaiNEX list; Hall 1 1F & 4F
+2025-12-13,tainex,南港展覽館,1,exhibition_public,2025台北國際建築建材暨產品展 Taipei Building Show,1,https://www.ctee.com.tw/news/20251211700384-439901,1,not on TaiNEX list; Hall 1 1F & 4F
+2025-12-14,tainex,南港展覽館,1,exhibition_public,2025台北國際建築建材暨產品展 Taipei Building Show,1,https://www.ctee.com.tw/news/20251211700384-439901,1,not on TaiNEX list; Hall 1 1F & 4F
+2026-01-17,tainex,南港展覽館,2,other,2026 微生物嘉年華會,,https://www.tainex.com.tw/event/659,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2026-01-18,tainex,南港展覽館,2,other,2026 微生物嘉年華會,,https://www.tainex.com.tw/event/659,1,TaiNEX official calendar; floor: 七樓星光會議中心; conference/gala in Hall 2 7F (smaller crowd)
+2026-01-29,tainex,南港展覽館,1,exhibition_public,2026台北國際電玩展,1,https://www.tainex.com.tw/event/670,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-01-30,tainex,南港展覽館,1,exhibition_public,2026台北國際電玩展,1,https://www.tainex.com.tw/event/670,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-01-31,tainex,南港展覽館,1,exhibition_public,2026台北國際電玩展,1,https://www.tainex.com.tw/event/670,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-02-01,tainex,南港展覽館,1,exhibition_public,2026台北國際電玩展,1,https://www.tainex.com.tw/event/670,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-02-05,tainex,南港展覽館,1,exhibition_public,2026第14屆台北國際動漫節,1,https://www.nownews.com/news/6782803,1,not on TaiNEX list; Hall 1
+2026-02-06,tainex,南港展覽館,1,exhibition_public,2026第14屆台北國際動漫節,1,https://www.nownews.com/news/6782803,1,not on TaiNEX list; Hall 1
+2026-02-07,tainex,南港展覽館,1,exhibition_public,2026第14屆台北國際動漫節,1,https://www.nownews.com/news/6782803,1,not on TaiNEX list; Hall 1
+2026-02-08,tainex,南港展覽館,1,exhibition_public,2026第14屆台北國際動漫節,1,https://www.nownews.com/news/6782803,1,not on TaiNEX list; Hall 1
+2026-02-09,tainex,南港展覽館,1,exhibition_public,2026第14屆台北國際動漫節,1,https://www.nownews.com/news/6782803,1,not on TaiNEX list; Hall 1
+2026-03-12,tainex,南港展覽館,1,exhibition_public,2026台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/673,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-03-13,tainex,南港展覽館,1,exhibition_public,2026台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/673,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-03-14,tainex,南港展覽館,1,exhibition_public,2026台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/673,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-03-15,tainex,南港展覽館,1,exhibition_public,2026台北國際烘焙暨設備展,1,https://www.tainex.com.tw/event/673,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-03-17,tainex,南港展覽館,2,exhibition_trade,2026智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/657,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-03-18,tainex,南港展覽館,2,exhibition_trade,2026智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/657,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-03-19,tainex,南港展覽館,2,exhibition_trade,2026智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/657,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-03-20,tainex,南港展覽館,2,exhibition_trade,2026智慧城市展暨2050淨零城市展,,https://www.tainex.com.tw/event/657,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-03-25,tainex,南港展覽館,2,exhibition_trade,台灣國際運動及健身展,,https://www.tainex.com.tw/event/509,1,TaiNEX official calendar
+2026-03-25,tainex,南港展覽館,both,exhibition_trade,台北國際自行車展覽會,,https://www.tainex.com.tw/event/508,1,TaiNEX official calendar
+2026-03-26,tainex,南港展覽館,2,exhibition_trade,台灣國際運動及健身展,,https://www.tainex.com.tw/event/509,1,TaiNEX official calendar
+2026-03-26,tainex,南港展覽館,both,exhibition_trade,台北國際自行車展覽會,,https://www.tainex.com.tw/event/508,1,TaiNEX official calendar
+2026-03-27,tainex,南港展覽館,2,exhibition_trade,台灣國際運動及健身展,,https://www.tainex.com.tw/event/509,1,TaiNEX official calendar
+2026-03-27,tainex,南港展覽館,both,exhibition_trade,台北國際自行車展覽會,,https://www.tainex.com.tw/event/508,1,TaiNEX official calendar
+2026-03-28,tainex,南港展覽館,2,exhibition_trade,台灣國際運動及健身展,,https://www.tainex.com.tw/event/509,1,TaiNEX official calendar
+2026-03-28,tainex,南港展覽館,both,exhibition_trade,台北國際自行車展覽會,,https://www.tainex.com.tw/event/508,1,TaiNEX official calendar
+2026-04-03,tainex,南港展覽館,2,exhibition_public,2026上聯台北國際寵物用品博覽會(春季)、台灣貓節,1,https://www.tainex.com.tw/event/707,1,TaiNEX official calendar; floor: 一樓展場
+2026-04-04,tainex,南港展覽館,2,exhibition_public,2026上聯台北國際寵物用品博覽會(春季)、台灣貓節,1,https://www.tainex.com.tw/event/707,1,TaiNEX official calendar; floor: 一樓展場
+2026-04-05,tainex,南港展覽館,2,exhibition_public,2026上聯台北國際寵物用品博覽會(春季)、台灣貓節,1,https://www.tainex.com.tw/event/707,1,TaiNEX official calendar; floor: 一樓展場
+2026-04-06,tainex,南港展覽館,2,exhibition_public,2026上聯台北國際寵物用品博覽會(春季)、台灣貓節,1,https://www.tainex.com.tw/event/707,1,TaiNEX official calendar; floor: 一樓展場
+2026-04-08,tainex,南港展覽館,1,exhibition_trade,2026 Touch Taiwan系列展,0,https://www.tainex.com.tw/event/675,1,TaiNEX official calendar; floor: 四樓展場
+2026-04-09,tainex,南港展覽館,1,exhibition_trade,2026 Touch Taiwan系列展,0,https://www.tainex.com.tw/event/675,1,TaiNEX official calendar; floor: 四樓展場
+2026-04-10,tainex,南港展覽館,1,exhibition_trade,2026 Touch Taiwan系列展,0,https://www.tainex.com.tw/event/675,1,TaiNEX official calendar; floor: 四樓展場
+2026-04-14,tainex,南港展覽館,1,exhibition_trade,360° Mobility Mega Shows：台北國際汽機車零配件展/台灣國際智慧移動展 & 台北國際車用電子展,0,https://www.tainex.com.tw/event/514,1,TaiNEX official calendar
+2026-04-15,tainex,南港展覽館,1,exhibition_trade,360° Mobility Mega Shows：台北國際汽機車零配件展/台灣國際智慧移動展 & 台北國際車用電子展,0,https://www.tainex.com.tw/event/514,1,TaiNEX official calendar
+2026-04-16,tainex,南港展覽館,1,exhibition_trade,360° Mobility Mega Shows：台北國際汽機車零配件展/台灣國際智慧移動展 & 台北國際車用電子展,0,https://www.tainex.com.tw/event/514,1,TaiNEX official calendar
+2026-04-17,tainex,南港展覽館,1,exhibition_trade,360° Mobility Mega Shows：台北國際汽機車零配件展/台灣國際智慧移動展 & 台北國際車用電子展,0,https://www.tainex.com.tw/event/514,1,TaiNEX official calendar
+2026-04-22,tainex,南港展覽館,1,exhibition_trade,secutech台北國際安全科技博覽會,0,https://www.tainex.com.tw/event/656,1,TaiNEX official calendar; floor: 一樓展場
+2026-04-23,tainex,南港展覽館,1,exhibition_trade,secutech台北國際安全科技博覽會,0,https://www.tainex.com.tw/event/656,1,TaiNEX official calendar; floor: 一樓展場
+2026-04-23,tainex,南港展覽館,1,exhibition_trade,台灣國際木材加工暨家具製造展,0,https://www.tainex.com.tw/event/544,1,TaiNEX official calendar; floor: 四樓展場 雲端展場
+2026-04-24,tainex,南港展覽館,1,exhibition_trade,secutech台北國際安全科技博覽會,0,https://www.tainex.com.tw/event/656,1,TaiNEX official calendar; floor: 一樓展場
+2026-04-24,tainex,南港展覽館,1,exhibition_trade,台灣國際木材加工暨家具製造展,0,https://www.tainex.com.tw/event/544,1,TaiNEX official calendar; floor: 四樓展場 雲端展場
+2026-04-25,tainex,南港展覽館,1,exhibition_trade,台灣國際木材加工暨家具製造展,0,https://www.tainex.com.tw/event/544,1,TaiNEX official calendar; floor: 四樓展場 雲端展場
+2026-04-26,tainex,南港展覽館,1,exhibition_trade,台灣國際木材加工暨家具製造展,0,https://www.tainex.com.tw/event/544,1,TaiNEX official calendar; floor: 四樓展場 雲端展場
+2026-05-05,tainex,南港展覽館,2,exhibition_trade,CYBERSEC 2026 臺灣資安大會,,https://www.ithome.com.tw/news/175554,1,not on TaiNEX list; Hall 2 1F/4F/7F; paid tickets
+2026-05-06,tainex,南港展覽館,2,exhibition_trade,CYBERSEC 2026 臺灣資安大會,,https://www.ithome.com.tw/news/175554,1,not on TaiNEX list; Hall 2 1F/4F/7F; paid tickets
+2026-05-07,tainex,南港展覽館,2,exhibition_trade,CYBERSEC 2026 臺灣資安大會,,https://www.ithome.com.tw/news/175554,1,not on TaiNEX list; Hall 2 1F/4F/7F; paid tickets
+2026-05-09,tainex,南港展覽館,1,exhibition_public,2026世界COSPLAY高峰會台灣賽區（CWT × WCS TAIWAN 2026）,1,https://www.tainex.com.tw/event/700,1,TaiNEX official calendar; floor: 一樓展場
+2026-05-10,tainex,南港展覽館,1,exhibition_public,2026世界COSPLAY高峰會台灣賽區（CWT × WCS TAIWAN 2026）,1,https://www.tainex.com.tw/event/700,1,TaiNEX official calendar; floor: 一樓展場
+2026-05-10,tainex,南港展覽館,1,concert,ANISAMA in TAIPEI 2026 -DOSHA!-,1,https://www.4gamers.com.tw/news/detail/77535/anisama-2026-ticket-prices-and-sales-details-announced,1,Hall 1 4F; doors 15:00 show 16:30; same weekend as WCS/CWT on 1F
+2026-05-14,tainex,南港展覽館,1,exhibition_public,臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/693,1,TaiNEX official calendar; floor: 一樓展場
+2026-05-15,tainex,南港展覽館,1,exhibition_public,臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/693,1,TaiNEX official calendar; floor: 一樓展場
+2026-05-16,tainex,南港展覽館,1,exhibition_public,臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/693,1,TaiNEX official calendar; floor: 一樓展場
+2026-05-17,tainex,南港展覽館,1,exhibition_public,臺灣輔具暨長期照護大展,1,https://www.tainex.com.tw/event/693,1,TaiNEX official calendar; floor: 一樓展場
+2026-05-22,tainex,南港展覽館,2,exhibition_public,2026 新一代設計展,1,https://www.tainex.com.tw/event/665,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-05-23,tainex,南港展覽館,2,exhibition_public,2026 新一代設計展,1,https://www.tainex.com.tw/event/665,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-05-24,tainex,南港展覽館,2,exhibition_public,2026 新一代設計展,1,https://www.tainex.com.tw/event/665,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-05-25,tainex,南港展覽館,2,exhibition_public,2026 新一代設計展,1,https://www.tainex.com.tw/event/665,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-06-02,tainex,南港展覽館,2,exhibition_trade,InnoVEX,0,https://www.tainex.com.tw/event/561,1,TaiNEX official calendar
+2026-06-02,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展,0,https://www.tainex.com.tw/event/521,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-06-03,tainex,南港展覽館,2,exhibition_trade,InnoVEX,0,https://www.tainex.com.tw/event/561,1,TaiNEX official calendar
+2026-06-03,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展,0,https://www.tainex.com.tw/event/521,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-06-04,tainex,南港展覽館,2,exhibition_trade,InnoVEX,0,https://www.tainex.com.tw/event/561,1,TaiNEX official calendar
+2026-06-04,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展,0,https://www.tainex.com.tw/event/521,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-06-05,tainex,南港展覽館,2,exhibition_trade,InnoVEX,0,https://www.tainex.com.tw/event/561,1,TaiNEX official calendar
+2026-06-05,tainex,南港展覽館,both,exhibition_trade,台北國際電腦展,0,https://www.tainex.com.tw/event/521,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-06-24,tainex,南港展覽館,1,exhibition_trade,台北國際包裝工業展,0,https://www.tainex.com.tw/event/527,1,TaiNEX official calendar; floor: 四樓展場
+2026-06-24,tainex,南港展覽館,1,exhibition_trade,台北國際食品加工機械展&臺灣國際生技製藥設備展,0,https://www.tainex.com.tw/event/525,1,TaiNEX official calendar; floor: 四樓展場
+2026-06-24,tainex,南港展覽館,2,exhibition_trade,台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/672,1,TaiNEX official calendar; floor: 一樓展場
+2026-06-24,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/671,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-06-25,tainex,南港展覽館,1,exhibition_trade,台北國際包裝工業展,0,https://www.tainex.com.tw/event/527,1,TaiNEX official calendar; floor: 四樓展場
+2026-06-25,tainex,南港展覽館,1,exhibition_trade,台北國際食品加工機械展&臺灣國際生技製藥設備展,0,https://www.tainex.com.tw/event/525,1,TaiNEX official calendar; floor: 四樓展場
+2026-06-25,tainex,南港展覽館,2,exhibition_trade,台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/672,1,TaiNEX official calendar; floor: 一樓展場
+2026-06-25,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/671,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-06-26,tainex,南港展覽館,1,exhibition_trade,台北國際包裝工業展,0,https://www.tainex.com.tw/event/527,1,TaiNEX official calendar; floor: 四樓展場
+2026-06-26,tainex,南港展覽館,1,exhibition_trade,台北國際食品加工機械展&臺灣國際生技製藥設備展,0,https://www.tainex.com.tw/event/525,1,TaiNEX official calendar; floor: 四樓展場
+2026-06-26,tainex,南港展覽館,2,exhibition_trade,台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/672,1,TaiNEX official calendar; floor: 一樓展場
+2026-06-26,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/671,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-06-27,tainex,南港展覽館,1,exhibition_trade,台北國際包裝工業展,0,https://www.tainex.com.tw/event/527,1,TaiNEX official calendar; floor: 四樓展場
+2026-06-27,tainex,南港展覽館,1,exhibition_trade,台北國際食品加工機械展&臺灣國際生技製藥設備展,0,https://www.tainex.com.tw/event/525,1,TaiNEX official calendar; floor: 四樓展場
+2026-06-27,tainex,南港展覽館,2,exhibition_trade,台灣國際飯店暨餐飲設備用品展,,https://www.tainex.com.tw/event/672,1,TaiNEX official calendar; floor: 一樓展場
+2026-06-27,tainex,南港展覽館,both,exhibition_trade,台北國際食品展覽會,,https://www.tainex.com.tw/event/671,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-07-03,tainex,南港展覽館,1,exhibition_public,2026台北烈酒暨白色酒展,1,https://www.tainex.com.tw/event/702,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-03,tainex,南港展覽館,1,exhibition_public,展昭台北寵物用品展-經典場,1,https://www.tainex.com.tw/event/694,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-04,tainex,南港展覽館,1,exhibition_public,2026台北烈酒暨白色酒展,1,https://www.tainex.com.tw/event/702,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-04,tainex,南港展覽館,1,exhibition_public,展昭台北寵物用品展-經典場,1,https://www.tainex.com.tw/event/694,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-05,tainex,南港展覽館,1,exhibition_public,2026台北烈酒暨白色酒展,1,https://www.tainex.com.tw/event/702,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-05,tainex,南港展覽館,1,exhibition_public,展昭台北寵物用品展-經典場,1,https://www.tainex.com.tw/event/694,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-06,tainex,南港展覽館,1,exhibition_public,2026台北烈酒暨白色酒展,1,https://www.tainex.com.tw/event/702,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-06,tainex,南港展覽館,1,exhibition_public,展昭台北寵物用品展-經典場,1,https://www.tainex.com.tw/event/694,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-09,tainex,南港展覽館,1,exhibition_public,2026台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/674,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-09,tainex,南港展覽館,1,exhibition_public,2026台灣國際房地產博覽會,1,https://www.tainex.com.tw/event/710,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-09,tainex,南港展覽館,1,exhibition_public,臺灣國際AI設計應用博覽會,1,https://www.tainex.com.tw/event/704,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-10,tainex,南港展覽館,1,exhibition_public,2026台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/674,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-10,tainex,南港展覽館,1,exhibition_public,2026台灣國際房地產博覽會,1,https://www.tainex.com.tw/event/710,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-10,tainex,南港展覽館,1,exhibition_public,臺灣國際AI設計應用博覽會,1,https://www.tainex.com.tw/event/704,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-10,tainex,南港展覽館,2,exhibition_public,國際重型機車展,1,https://www.tainex.com.tw/event/666,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-11,tainex,南港展覽館,1,exhibition_public,2026台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/674,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-11,tainex,南港展覽館,1,exhibition_public,2026台灣國際房地產博覽會,1,https://www.tainex.com.tw/event/710,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-11,tainex,南港展覽館,1,exhibition_public,臺灣國際AI設計應用博覽會,1,https://www.tainex.com.tw/event/704,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-11,tainex,南港展覽館,2,exhibition_public,國際重型機車展,1,https://www.tainex.com.tw/event/666,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-12,tainex,南港展覽館,1,exhibition_public,2026台灣國際室內設計博覽會,1,https://www.tainex.com.tw/event/674,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-12,tainex,南港展覽館,1,exhibition_public,2026台灣國際房地產博覽會,1,https://www.tainex.com.tw/event/710,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-12,tainex,南港展覽館,1,exhibition_public,臺灣國際AI設計應用博覽會,1,https://www.tainex.com.tw/event/704,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-12,tainex,南港展覽館,2,exhibition_public,國際重型機車展,1,https://www.tainex.com.tw/event/666,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-16,tainex,南港展覽館,1,exhibition_trade,2026亞洲生技大展,,https://www.tainex.com.tw/event/662,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-16,tainex,南港展覽館,1,exhibition_public,2026亞洲美容保養生技保健大展,1,https://www.tainex.com.tw/event/661,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-17,tainex,南港展覽館,1,exhibition_trade,2026亞洲生技大展,,https://www.tainex.com.tw/event/662,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-17,tainex,南港展覽館,1,exhibition_public,2026亞洲美容保養生技保健大展,1,https://www.tainex.com.tw/event/661,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-18,tainex,南港展覽館,1,exhibition_trade,2026亞洲生技大展,,https://www.tainex.com.tw/event/662,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-18,tainex,南港展覽館,1,exhibition_public,2026亞洲美容保養生技保健大展,1,https://www.tainex.com.tw/event/661,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-19,tainex,南港展覽館,1,exhibition_trade,2026亞洲生技大展,,https://www.tainex.com.tw/event/662,1,TaiNEX official calendar; floor: 四樓展場
+2026-07-19,tainex,南港展覽館,1,exhibition_public,2026亞洲美容保養生技保健大展,1,https://www.tainex.com.tw/event/661,1,TaiNEX official calendar; floor: 一樓展場
+2026-07-30,tainex,南港展覽館,both,other,第56屆全國技能競賽,,https://www.tainex.com.tw/event/712,1,TaiNEX official calendar
+2026-07-31,tainex,南港展覽館,both,other,第56屆全國技能競賽,,https://www.tainex.com.tw/event/712,1,TaiNEX official calendar
+2026-08-01,tainex,南港展覽館,both,other,第56屆全國技能競賽,,https://www.tainex.com.tw/event/712,1,TaiNEX official calendar
+2026-08-06,tainex,南港展覽館,1,exhibition_public,2026臺灣文化創意博覽會,1,https://www.tainex.com.tw/event/711,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-07,tainex,南港展覽館,1,exhibition_public,2026臺灣文化創意博覽會,1,https://www.tainex.com.tw/event/711,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-08,tainex,南港展覽館,1,exhibition_public,2026臺灣文化創意博覽會,1,https://www.tainex.com.tw/event/711,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-09,tainex,南港展覽館,1,exhibition_public,2026臺灣文化創意博覽會,1,https://www.tainex.com.tw/event/711,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-10,tainex,南港展覽館,1,exhibition_public,2026臺灣文化創意博覽會,1,https://www.tainex.com.tw/event/711,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-11,tainex,南港展覽館,1,exhibition_public,2026臺灣文化創意博覽會,1,https://www.tainex.com.tw/event/711,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-12,tainex,南港展覽館,1,exhibition_public,2026臺灣文化創意博覽會,1,https://www.tainex.com.tw/event/711,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-19,tainex,南港展覽館,2,exhibition_trade,台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/684,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-19,tainex,南港展覽館,2,exhibition_trade,台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/680,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-19,tainex,南港展覽館,2,exhibition_trade,台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/685,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-19,tainex,南港展覽館,2,exhibition_trade,台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/683,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-19,tainex,南港展覽館,2,exhibition_trade,台灣3D列印暨積層製造設備展,0,https://www.tainex.com.tw/event/682,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-19,tainex,南港展覽館,2,exhibition_trade,台灣國際雷射展,0,https://www.tainex.com.tw/event/686,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-19,tainex,南港展覽館,both,exhibition_trade,2026台北國際自動化工業大展/2026台北國際數位化機械要素展,0,https://www.tainex.com.tw/event/676,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-08-19,tainex,南港展覽館,both,exhibition_trade,2026臺灣機器人與智慧自動化展,0,https://www.tainex.com.tw/event/677,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-08-20,tainex,南港展覽館,2,exhibition_trade,台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/684,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-20,tainex,南港展覽館,2,exhibition_trade,台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/680,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-20,tainex,南港展覽館,2,exhibition_trade,台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/685,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-20,tainex,南港展覽館,2,exhibition_trade,台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/683,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-20,tainex,南港展覽館,2,exhibition_trade,台灣3D列印暨積層製造設備展,0,https://www.tainex.com.tw/event/682,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-20,tainex,南港展覽館,2,exhibition_trade,台灣國際雷射展,0,https://www.tainex.com.tw/event/686,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-20,tainex,南港展覽館,both,exhibition_trade,2026台北國際自動化工業大展/2026台北國際數位化機械要素展,0,https://www.tainex.com.tw/event/676,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-08-20,tainex,南港展覽館,both,exhibition_trade,2026臺灣機器人與智慧自動化展,0,https://www.tainex.com.tw/event/677,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-08-21,tainex,南港展覽館,2,exhibition_trade,台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/684,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-21,tainex,南港展覽館,2,exhibition_trade,台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/680,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-21,tainex,南港展覽館,2,exhibition_trade,台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/685,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-21,tainex,南港展覽館,2,exhibition_trade,台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/683,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-21,tainex,南港展覽館,2,exhibition_trade,台灣3D列印暨積層製造設備展,0,https://www.tainex.com.tw/event/682,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-21,tainex,南港展覽館,2,exhibition_trade,台灣國際雷射展,0,https://www.tainex.com.tw/event/686,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-21,tainex,南港展覽館,both,exhibition_trade,2026台北國際自動化工業大展/2026台北國際數位化機械要素展,0,https://www.tainex.com.tw/event/676,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-08-21,tainex,南港展覽館,both,exhibition_trade,2026臺灣機器人與智慧自動化展,0,https://www.tainex.com.tw/event/677,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-08-22,tainex,南港展覽館,2,exhibition_trade,台北國際冷鏈科技展,0,https://www.tainex.com.tw/event/684,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-22,tainex,南港展覽館,2,exhibition_trade,台北國際模具暨智慧成型設備展,0,https://www.tainex.com.tw/event/680,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-22,tainex,南港展覽館,2,exhibition_trade,台北國際流體傳動與智能控制展,0,https://www.tainex.com.tw/event/685,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-22,tainex,南港展覽館,2,exhibition_trade,台北國際物流暨物聯網展,0,https://www.tainex.com.tw/event/683,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-22,tainex,南港展覽館,2,exhibition_trade,台灣3D列印暨積層製造設備展,0,https://www.tainex.com.tw/event/682,1,TaiNEX official calendar; floor: 四樓展場
+2026-08-22,tainex,南港展覽館,2,exhibition_trade,台灣國際雷射展,0,https://www.tainex.com.tw/event/686,1,TaiNEX official calendar; floor: 一樓展場
+2026-08-22,tainex,南港展覽館,both,exhibition_trade,2026台北國際自動化工業大展/2026台北國際數位化機械要素展,0,https://www.tainex.com.tw/event/676,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-08-22,tainex,南港展覽館,both,exhibition_trade,2026臺灣機器人與智慧自動化展,0,https://www.tainex.com.tw/event/677,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-09-02,tainex,南港展覽館,both,exhibition_trade,國際半導體展,0,https://www.tainex.com.tw/event/669,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-09-03,tainex,南港展覽館,both,exhibition_trade,國際半導體展,0,https://www.tainex.com.tw/event/669,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-09-04,tainex,南港展覽館,both,exhibition_trade,國際半導體展,0,https://www.tainex.com.tw/event/669,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-09-08,tainex,南港展覽館,1,exhibition_trade,臺灣智慧農漁週,,https://www.tainex.com.tw/event/692,1,TaiNEX official calendar; floor: 一樓展場
+2026-09-09,tainex,南港展覽館,1,exhibition_trade,臺灣智慧農漁週,,https://www.tainex.com.tw/event/692,1,TaiNEX official calendar; floor: 一樓展場
+2026-09-10,tainex,南港展覽館,1,exhibition_trade,臺灣智慧農漁週,,https://www.tainex.com.tw/event/692,1,TaiNEX official calendar; floor: 一樓展場
+2026-09-15,tainex,南港展覽館,1,exhibition_trade,台北國際塑橡膠工業展,0,https://www.tainex.com.tw/event/535,1,TaiNEX official calendar
+2026-09-16,tainex,南港展覽館,1,exhibition_trade,台北國際塑橡膠工業展,0,https://www.tainex.com.tw/event/535,1,TaiNEX official calendar
+2026-09-17,tainex,南港展覽館,1,exhibition_trade,台北國際塑橡膠工業展,0,https://www.tainex.com.tw/event/535,1,TaiNEX official calendar
+2026-09-18,tainex,南港展覽館,1,exhibition_trade,台北國際塑橡膠工業展,0,https://www.tainex.com.tw/event/535,1,TaiNEX official calendar
+2026-09-19,tainex,南港展覽館,1,exhibition_trade,台北國際塑橡膠工業展,0,https://www.tainex.com.tw/event/535,1,TaiNEX official calendar
+2026-10-01,tainex,南港展覽館,1,exhibition_public,Cares Expo 2026台北國際照顧博覽會,1,https://www.tainex.com.tw/event/697,1,TaiNEX official calendar; floor: 四樓展場
+2026-10-02,tainex,南港展覽館,1,exhibition_public,Cares Expo 2026台北國際照顧博覽會,1,https://www.tainex.com.tw/event/697,1,TaiNEX official calendar; floor: 四樓展場
+2026-10-02,tainex,南港展覽館,1,exhibition_public,台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/699,1,TaiNEX official calendar
+2026-10-02,tainex,南港展覽館,1,exhibition_public,台灣戶外用品展,1,https://www.tainex.com.tw/event/698,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-02,tainex,南港展覽館,2,exhibition_public,台灣世界連鎖加盟大展,1,https://www.tainex.com.tw/event/705,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-03,tainex,南港展覽館,1,exhibition_public,Cares Expo 2026台北國際照顧博覽會,1,https://www.tainex.com.tw/event/697,1,TaiNEX official calendar; floor: 四樓展場
+2026-10-03,tainex,南港展覽館,1,exhibition_public,台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/699,1,TaiNEX official calendar
+2026-10-03,tainex,南港展覽館,1,exhibition_public,台灣戶外用品展,1,https://www.tainex.com.tw/event/698,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-03,tainex,南港展覽館,2,exhibition_public,台灣世界連鎖加盟大展,1,https://www.tainex.com.tw/event/705,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-04,tainex,南港展覽館,1,exhibition_public,台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/699,1,TaiNEX official calendar
+2026-10-04,tainex,南港展覽館,1,exhibition_public,台灣戶外用品展,1,https://www.tainex.com.tw/event/698,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-04,tainex,南港展覽館,2,exhibition_public,台灣世界連鎖加盟大展,1,https://www.tainex.com.tw/event/705,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-05,tainex,南港展覽館,1,exhibition_public,台北攝影器材暨影音創作設備展,1,https://www.tainex.com.tw/event/699,1,TaiNEX official calendar
+2026-10-05,tainex,南港展覽館,1,exhibition_public,台灣戶外用品展,1,https://www.tainex.com.tw/event/698,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-05,tainex,南港展覽館,2,exhibition_public,台灣世界連鎖加盟大展,1,https://www.tainex.com.tw/event/705,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-06,tainex,南港展覽館,1,exhibition_trade,2026年台北紡織展,0,https://www.tainex.com.tw/event/688,1,TaiNEX official calendar; floor: 四樓展場
+2026-10-07,tainex,南港展覽館,1,exhibition_trade,2026年台北紡織展,0,https://www.tainex.com.tw/event/688,1,TaiNEX official calendar; floor: 四樓展場
+2026-10-08,tainex,南港展覽館,1,exhibition_trade,2026年台北紡織展,0,https://www.tainex.com.tw/event/688,1,TaiNEX official calendar; floor: 四樓展場
+2026-10-08,tainex,南港展覽館,1,exhibition_public,展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/720,1,TaiNEX official calendar; floor: 1F
+2026-10-09,tainex,南港展覽館,1,exhibition_public,展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/720,1,TaiNEX official calendar; floor: 1F
+2026-10-10,tainex,南港展覽館,1,exhibition_public,展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/720,1,TaiNEX official calendar; floor: 1F
+2026-10-11,tainex,南港展覽館,1,exhibition_public,展昭世界貓咪博覽會,1,https://www.tainex.com.tw/event/720,1,TaiNEX official calendar; floor: 1F
+2026-10-14,tainex,南港展覽館,1,exhibition_trade,台灣國際智慧能源週與台灣國際淨零永續展,0,https://www.tainex.com.tw/event/536,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-10-14,tainex,南港展覽館,1,exhibition_trade,台灣國際水週,0,https://www.tainex.com.tw/event/643,1,TaiNEX official calendar
+2026-10-15,tainex,南港展覽館,1,exhibition_trade,台灣國際智慧能源週與台灣國際淨零永續展,0,https://www.tainex.com.tw/event/536,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-10-15,tainex,南港展覽館,1,exhibition_trade,台灣國際水週,0,https://www.tainex.com.tw/event/643,1,TaiNEX official calendar
+2026-10-16,tainex,南港展覽館,1,exhibition_trade,台灣國際智慧能源週與台灣國際淨零永續展,0,https://www.tainex.com.tw/event/536,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-10-16,tainex,南港展覽館,1,exhibition_trade,台灣國際水週,0,https://www.tainex.com.tw/event/643,1,TaiNEX official calendar
+2026-10-20,tainex,南港展覽館,1,exhibition_trade,台北國際電子產業科技展、台灣國際人工智慧暨物聯網展,0,https://www.tainex.com.tw/event/538,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-10-20,tainex,南港展覽館,1,exhibition_trade,台灣電路板產業國際展覽會,0,https://www.tainex.com.tw/event/687,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-10-20,tainex,南港展覽館,2,exhibition_trade,台灣五金展,0,https://www.tainex.com.tw/event/667,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-20,tainex,南港展覽館,2,exhibition_trade,台灣金屬材料暨精密加工設備展,0,https://www.tainex.com.tw/event/668,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-21,tainex,南港展覽館,1,exhibition_trade,台北國際電子產業科技展、台灣國際人工智慧暨物聯網展,0,https://www.tainex.com.tw/event/538,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-10-21,tainex,南港展覽館,1,exhibition_trade,台灣電路板產業國際展覽會,0,https://www.tainex.com.tw/event/687,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-10-21,tainex,南港展覽館,2,exhibition_trade,台灣五金展,0,https://www.tainex.com.tw/event/667,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-21,tainex,南港展覽館,2,exhibition_trade,台灣金屬材料暨精密加工設備展,0,https://www.tainex.com.tw/event/668,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-22,tainex,南港展覽館,1,exhibition_trade,台北國際電子產業科技展、台灣國際人工智慧暨物聯網展,0,https://www.tainex.com.tw/event/538,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-10-22,tainex,南港展覽館,1,exhibition_trade,台灣電路板產業國際展覽會,0,https://www.tainex.com.tw/event/687,1,TaiNEX official calendar; floor: 一樓展場 四樓展場
+2026-10-22,tainex,南港展覽館,2,exhibition_trade,台灣五金展,0,https://www.tainex.com.tw/event/667,1,TaiNEX official calendar; floor: 一樓展場
+2026-10-22,tainex,南港展覽館,2,exhibition_trade,台灣金屬材料暨精密加工設備展,0,https://www.tainex.com.tw/event/668,1,TaiNEX official calendar; floor: 一樓展場

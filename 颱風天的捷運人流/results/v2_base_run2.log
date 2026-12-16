@@ -1,0 +1,13 @@
+﻿features (16): ['o', 'hour', 'dow', 'month', 'year', 'months_open', 'lag7', 'lag14', 'lag21', 'lag28', 'med4', 'mean4', 'lag1d', 'st_weekend_ratio', 'st_am_share', 'st_daily_mean']
+== val: fit 1,809,276 rows, score 452,319 rows
+  lgbm: 46s
+== test: fit 2,261,595 rows, score 309,162 rows
+  lgbm: 48s
+
+[val] station-hour WAPE / by day type
+  b0           11.59  {'normal': 11.59}
+  lgbm         18.35  {'normal': 18.35}
+
+[test] station-hour WAPE / by day type
+  b0           12.17  {'normal': 12.17}
+  lgbm         14.44  {'normal': 14.44}

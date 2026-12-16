@@ -1,0 +1,15 @@
+﻿table model_table_allwx.pkl: 2023-01-10 .. 2026-10-31, features 50
+== F1: fit 1,340,976 rows (from 2023-01-10), score 2024-07-01..2024-12-31 459,585 rows
+  xgb_l1w: 238s
+  F1: baseline 9.68  model 6.3  network-day 2.31  {'holiday': 14.86, 'normal': 5.68, 'nye': 20.87, 'typhoon_after': 8.1, 'typhoon_off': 68.98}
+== F2: fit 1,800,561 rows (from 2023-01-10), score 2025-01-01..2025-06-30 452,067 rows
+  xgb_l1w: 303s
+  F2: baseline 11.2  model 6.59  network-day 2.68  {'holiday': 15.36, 'makeup_workday': 9.77, 'normal': 6.18}
+== F3: fit 2,252,628 rows (from 2023-01-10), score 2025-07-01..2025-12-31 459,039 rows
+  xgb_l1w: 377s
+  F3: baseline 8.4  model 5.81  network-day 2.17  {'holiday': 13.38, 'normal': 5.54, 'nye': 11.55}
+== MAIN: fit 2,711,667 rows (from 2023-01-10), score 2026-01-01..2026-10-31 759,864 rows
+  xgb_l1w: 470s
+  MAIN: baseline 11.31  model 6.14  network-day 2.45  {'holiday': 12.21, 'normal': 5.64, 'typhoon_after': 9.99, 'typhoon_off': 52.75}
+  2026H1: baseline 10.97  model 6.05  network-day 2.36  {'holiday': 12.36, 'normal': 5.65}
+  2026H2: baseline 11.82  model 6.26  network-day 2.59  {'holiday': 11.75, 'normal': 5.62, 'typhoon_after': 9.99, 'typhoon_off': 52.75}

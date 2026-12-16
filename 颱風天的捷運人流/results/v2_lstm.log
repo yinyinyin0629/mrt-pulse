@@ -1,0 +1,21 @@
+﻿stations 120  days 1035  day-features 31
+== val
+    epoch 1: train mse 0.0884 (34s)
+    epoch 2: train mse 0.0525 (37s)
+    epoch 3: train mse 0.0463 (33s)
+    epoch 4: train mse 0.0428 (38s)
+    epoch 5: train mse 0.0403 (33s)
+    epoch 6: train mse 0.0383 (37s)
+    epoch 7: train mse 0.0368 (37s)
+    epoch 8: train mse 0.0360 (37s)
+  coverage 452,319/452,319 rows  WAPE 8.03  {'holiday': 16.48, 'normal': 7.49}
+== test
+    epoch 1: train mse 0.0796 (43s)
+    epoch 2: train mse 0.0483 (46s)
+    epoch 3: train mse 0.0431 (46s)
+    epoch 4: train mse 0.0408 (47s)
+    epoch 5: train mse 0.0386 (47s)
+    epoch 6: train mse 0.0368 (48s)
+    epoch 7: train mse 0.0356 (46s)
+    epoch 8: train mse 0.0348 (46s)
+  coverage 308,868/309,309 rows  WAPE 9.09  {'holiday': 14.63, 'normal': 8.44, 'typhoon_after': 13.77, 'typhoon_off': 51.55}

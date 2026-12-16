@@ -1,0 +1,472 @@
+<title>台北捷運人流脈搏</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a single operating column, summary strip on top, then network → station → OD drill-down */
+:root{
+  --bg:#f5f7f8; --panel:#ffffff; --fg:#14202b; --muted:#5d6b78; --grid:#dfe5ea;
+  --actual:#0b6fb8; --base:#8a97a3; --alert:#d2412f; --hold:#e9a23b; --flow:#f76707; --flowhi:#ffffff;
+  --sans:"Noto Sans TC",system-ui,"Microsoft JhengHei",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f161c; --panel:#17212a; --fg:#e6edf2; --muted:#93a2af; --grid:#26333e;
+  --actual:#4fb0f0; --base:#7b8894; --alert:#ff6b57; --hold:#f2b55a; --flow:#ff922b; --flowhi:#fff3bf; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161c; --panel:#17212a; --fg:#e6edf2; --muted:#93a2af; --grid:#26333e;
+  --actual:#4fb0f0; --base:#7b8894; --alert:#ff6b57; --hold:#f2b55a; --flow:#ff922b; --flowhi:#fff3bf; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header h1{margin:0;font-size:1.75rem;text-wrap:balance;letter-spacing:.02em}
+header p{margin:4px 0 0;color:var(--muted);max-width:68ch}
+.lineband{height:6px;border-radius:3px;background:linear-gradient(90deg,#e3002c 0 16%,#008659 16% 32%,#f8b61c 32% 48%,#0070bd 48% 64%,#c48c31 64% 80%,#ffdb00 80% 100%);margin-bottom:12px;max-width:240px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--grid);border-radius:10px;padding:14px 16px}
+.kpi .lab{font-size:.78rem;color:var(--muted);letter-spacing:.06em}
+.kpi .val{font-family:var(--mono);font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:.85rem;color:var(--muted)}
+.down{color:var(--alert)}
+section{background:var(--panel);border:1px solid var(--grid);border-radius:10px;padding:16px;min-width:0}
+section h2{margin:0 0 4px;font-size:1.1rem}
+section .hint{margin:0 0 12px;color:var(--muted);font-size:.88rem}
+.chartbox{position:relative;height:260px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.controls label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:4px}
+select,input{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--grid);border-radius:8px;padding:6px 10px;min-width:0}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--actual);outline-offset:1px}
+.tag{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--alert) 15%,transparent);color:var(--alert);font-weight:500}
+.tag.ok{background:color-mix(in srgb,var(--actual) 14%,transparent);color:var(--actual)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.rank button{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;width:100%;box-sizing:border-box}
+.rank button:hover,.rank button:focus-visible{background:var(--bg)}
+.bar{height:6px;border-radius:3px;background:var(--grid);grid-column:1/-1;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--actual)}
+.bar i.lo{background:var(--alert)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid)}
+th{font-weight:500;color:var(--muted);font-size:.8rem}
+td.num,th.num{text-align:right}
+.tblwrap{overflow-x:auto}
+.sub2{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+footer{color:var(--muted);font-size:.82rem;max-width:80ch}
+.fm-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fm-days{display:flex;flex-wrap:wrap;gap:6px}
+.fm-modes{display:inline-flex;flex-wrap:wrap;border:1px solid var(--grid);border-radius:10px;overflow:hidden;margin-bottom:6px;max-width:100%}
+.fm-modes button{font:inherit;font-size:.88rem;font-weight:500;color:var(--fg);background:var(--panel);border:0;border-right:1px solid var(--grid);padding:7px 14px;cursor:pointer}
+.fm-modes button:last-child{border-right:0}
+.fm-modes button[aria-pressed="true"]{background:var(--flow);color:#fff}
+.fm-canvaswrap canvas.hot{cursor:pointer}
+.fm-days button,.fm-btn{font:inherit;font-size:.85rem;color:var(--fg);background:var(--bg);border:1px solid var(--grid);border-radius:999px;padding:4px 12px;cursor:pointer}
+.fm-days button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.fm-days button.typhoon{border-color:var(--alert)}
+.fm-days button.typhoon[aria-pressed="true"]{background:var(--alert);border-color:var(--alert);color:#fff}
+.fm-play{display:flex;align-items:center;gap:10px;flex:1 1 260px;min-width:0}
+.fm-play input{flex:1;min-width:0;padding:0}
+.fm-btn{width:40px;padding:4px 0;text-align:center}
+.fm-clock{font-family:var(--mono);font-size:1.3rem;font-weight:600;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.fm-grid{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px}
+@media (max-width:760px){.fm-grid{grid-template-columns:minmax(0,1fr)}}
+.fm-canvaswrap{position:relative;width:100%;aspect-ratio:1/1;max-height:680px;background:var(--bg);border-radius:8px;overflow:hidden}
+.fm-canvaswrap canvas{width:100%;height:100%;display:block}
+.fm-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.fm-top{margin:0;padding-left:1.4em;font-size:.88rem;display:flex;flex-direction:column;gap:4px}
+.fm-top .num{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="lineband" aria-hidden="true"></div>
+  <h1>台北捷運人流脈搏</h1>
+  <p>2026 年 9–10 月、120 站、每小時進站量。藍色是實際值，灰色虛線是 baseline（過去四週同星期、同時段的中位數），橘線是 LightGBM。LightGBM 用逐週滾動訓練，每一週都只用那週之前的資料，所以頁面上看到的全是樣本外預測。</p>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<section id="flowmap">
+  <h2>捷運人流地圖：颱風週 10/19–10/25</h2>
+  <p class="hint">橘色帶越粗越亮，代表這個小時搭過那段路線的人越多；每個小光點約 <span id="fmScale">40</span> 位乘客，拖著尾巴往出站方向跑（只畫每小時最大的 600 組起訖）。藍色圓圈大小是該站這個小時的進站量。切到 10/23 颱風日看看路網變得多空；<b>點地圖上的車站</b>，下方逐時圖會跳到那一站。</p>
+  <div class="fm-modes" id="fmModes" role="group" aria-label="顯示模式">
+    <button type="button" data-m="actual" aria-pressed="true">實際人流</button>
+    <button type="button" data-m="pred" aria-pressed="false">LightGBM 預測</button>
+    <button type="button" data-m="overlay" aria-pressed="false">對照：實際 + 預測框線</button>
+  </div>
+  <p class="hint" id="fmModeNote"></p>
+  <div class="fm-controls">
+    <div class="fm-days" id="fmDays" role="group" aria-label="選擇日期"></div>
+    <div class="fm-play">
+      <button id="fmPlay" class="fm-btn" type="button" aria-label="播放或暫停">❚❚</button>
+      <label for="fmHour" class="fm-clock"><span id="fmClock">07:00</span></label>
+      <input id="fmHour" type="range" min="0" max="20" step="0.01" value="2" aria-label="時段">
+    </div>
+  </div>
+  <div class="fm-grid">
+    <div class="fm-canvaswrap"><canvas id="fmCanvas" aria-label="台北捷運路網人流動畫"></canvas></div>
+    <div class="fm-side">
+      <div class="kpi"><div class="lab">這個小時全網進站（實際）</div><div class="val" id="fmTotal">—</div><div class="sub" id="fmCompare"></div></div>
+      <div class="kpi"><div class="lab">LightGBM 預測</div><div class="val" id="fmPred">—</div><div class="sub" id="fmPredErr"></div></div>
+      <h3 style="margin:4px 0 0;font-size:.95rem">這個小時最大的起訖</h3>
+      <ol class="fm-top" id="fmTop"></ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>模型比較：baseline vs LightGBM</h2>
+  <p class="hint">MAPE 越低越好。「一般日」排除假日與颱風前後；「站點×小時」只計每小時 ≥50 人次的格子。</p>
+  <div class="grid2">
+    <div class="tblwrap"><table><thead><tr><th>情境</th><th class="num">baseline 每日</th><th class="num">LightGBM 每日</th><th class="num">baseline 站×時</th><th class="num">LightGBM 站×時</th></tr></thead><tbody id="cmpBody"></tbody></table></div>
+    <div>
+      <h3 style="margin:0 0 6px;font-size:.95rem">LightGBM 特徵重要度（gain）</h3>
+      <ul class="rank" id="impList"></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>全網每日進站量</h2>
+  <p class="hint">點任一天的長條，下方的站點與 OD 分析會切到那一天。紅色長條為實際值比預測值低 25% 以上的日子。</p>
+  <div class="chartbox"><canvas id="daily" aria-label="每日全網進站量長條圖"></canvas></div>
+</section>
+
+<section id="stationSec">
+  <h2>站點逐時：實際（進站/出站） vs 預測</h2>
+  <p class="hint" style="margin-top:-6px;margin-bottom:12px">藍線為實際進站、綠線為實際出站；點擊下方圖例可自由隱藏或單獨檢視進站/出站。</p>
+  <div class="controls">
+    <label for="selDate">日期<select id="selDate"></select></label>
+    <label for="selStation">車站<select id="selStation"></select></label>
+    <span id="dayTag"></span>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="chartbox"><canvas id="hourly" aria-label="站點逐時進站量"></canvas></div>
+      <p class="sub2" id="stationNote"></p>
+    </div>
+    <div>
+      <h3 style="margin:0 0 6px;font-size:.95rem">當天 實際÷預測 最低的站</h3>
+      <ul class="rank" id="rankLow"></ul>
+      <h3 style="margin:14px 0 6px;font-size:.95rem">最「撐得住」的站</h3>
+      <ul class="rank" id="rankHigh"></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>當天最熱門的起訖組合（OD）</h2>
+  <p class="hint">不含同站進出。和颱風日比一比，就能看到通勤流消失、哪些路線還在跑。</p>
+  <div class="tblwrap"><table><thead><tr><th>#</th><th>進站</th><th>出站</th><th class="num">人次</th></tr></thead><tbody id="odBody"></tbody></table></div>
+</section>
+
+<footer>
+  資料來源：臺北大眾捷運股份有限公司「臺北捷運每日分時各站 OD 流量統計資料」（政府資料開放平臺 #128506），2026/09/01–10/31。
+  LightGBM 訓練資料：2024/09–10（含山陀兒 10/2–3、康芮 10/31 三個颱風停班停課日）與 2026/08 起的資料，目標為 log(進站量+1)。
+  特徵：車站、時段、星期、假日、停班停課公告（前一晚即公布，預測時已知）、颱風隔日、連假前一天、前 1–4 週同時段進站量與其中位數、平均。
+  逐週滾動：預測某一週時只用該週開始前的資料訓練。尚未納入天氣資料；10/24 颱風隔日（週六）兩個模型都高估。本頁為課堂期末專案 demo。
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const DATA = __DATA__;
+const EVENTS = DATA.events;
+const WD = "日一二三四五六";
+const HOURS = [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,0,1,2];
+const {dates, stations, A, P, L, X} = DATA;
+const D = dates.length, S = stations.length;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = n => n.toLocaleString("zh-TW");
+const wd = d => WD[new Date(d+"T00:00:00").getDay()];
+
+const dayA = dates.map((_,i)=>{let s=0;for(let k=0;k<S;k++)for(let h=0;h<24;h++)s+=A[k][i][h];return s;});
+const dayP = dates.map((_,i)=>{if(P[0][i][8]<0)return null;let s=0;for(let k=0;k<S;k++)for(let h=0;h<24;h++)s+=Math.max(P[k][i][h],0);return s;});
+const dayL = dates.map((_,i)=>{let s=0,ok=false;for(let k=0;k<S;k++)for(let h=0;h<24;h++){if(L[k][i][h]>=0){s+=L[k][i][h];ok=true;}}return ok?s:null;});
+const ratio = i => dayP[i] ? dayA[i]/dayP[i] : null;
+
+let curDay = dates.indexOf("2026-10-23"), curSt = stations.indexOf("台北車站");
+if (curSt < 0) curSt = 0;
+
+// KPIs
+(function(){
+  const i = dates.indexOf("2026-10-23");
+  const M = DATA.metrics;
+  const eb = Math.abs(dayP[i]-dayA[i])/dayA[i]*100, el = Math.abs(dayL[i]-dayA[i])/dayA[i]*100;
+  document.getElementById("kpis").innerHTML = `
+   <div class="kpi"><div class="lab">10/23 颱風日 實際進站</div><div class="val">${fmt(dayA[i])}</div><div class="sub">比平常少了 <span class="down">${(100-dayA[i]/dayP[i]*100).toFixed(0)}%</span></div></div>
+   <div class="kpi"><div class="lab">10/23 LightGBM 預測</div><div class="val">${fmt(Math.round(dayL[i]))}</div><div class="sub">誤差 ${el.toFixed(0)}%・baseline 預測 ${fmt(Math.round(dayP[i]))}（誤差 ${eb.toFixed(0)}%）</div></div>
+   <div class="kpi"><div class="lab">假日 每日總量 MAPE</div><div class="val">${M.holiday.lgbm_day}%</div><div class="sub">baseline 為 ${M.holiday.base_day}%</div></div>`;
+  const rows=[["一般日（9–10 月）",M.normal_all],["一般日（只看 10 月）",M.normal_oct],["假日 4 天",M.holiday]];
+  const cell=(a,b)=>`<td class="num">${a}%</td><td class="num"><b>${b}%</b></td>`;
+  document.getElementById("cmpBody").innerHTML=rows.map(([n,m])=>`<tr><td>${n}</td><td class="num">${m.base_day}%</td><td class="num"><b class="${m.lgbm_day<m.base_day?'':'down'}">${m.lgbm_day}%</b></td><td class="num">${m.base_sh}%</td><td class="num"><b class="${m.lgbm_sh<m.base_sh?'':'down'}">${m.lgbm_sh}%</b></td></tr>`).join("");
+  const NAMES={mean4:"前4週同時段平均",med4:"前4週同時段中位數",typhoon_off:"停班停課公告",hour:"時段",lag28:"4 週前同時段",station:"車站",dow:"星期",lag7:"上週同時段",after_typhoon:"颱風隔日",holiday:"假日",lag21:"3 週前同時段",lag14:"2 週前同時段",pre_holiday:"連假前一天"};
+  const imp=Object.entries(DATA.importance).slice(0,8);
+  document.getElementById("impList").innerHTML=imp.map(([k,v])=>`<li><div style="display:grid;grid-template-columns:1fr auto;gap:8px;padding:4px 6px"><span>${NAMES[k]||k}</span><span class="num">${(v*100).toFixed(1)}%</span><span class="bar"><i style="width:${Math.max(v*100,1)}%;background:var(--hold)"></i></span></div></li>`).join("");
+})();
+
+// selects
+const selDate = document.getElementById("selDate"), selSt = document.getElementById("selStation");
+selDate.innerHTML = dates.map((d,i)=>`<option value="${i}">${d.slice(5)}（${wd(d)}）${EVENTS[d]?"・"+EVENTS[d]:""}</option>`).join("");
+const order = stations.map((s,i)=>i).sort((a,b)=>stations[a].localeCompare(stations[b],"zh-Hant"));
+selSt.innerHTML = order.map(i=>`<option value="${i}">${stations[i]}</option>`).join("");
+
+Chart.defaults.font.family = css("--sans");
+function themeChart(){Chart.defaults.color = css("--muted"); Chart.defaults.borderColor = css("--grid");}
+themeChart();
+
+const daily = new Chart(document.getElementById("daily"),{
+  data:{labels:dates.map(d=>d.slice(5)),datasets:[
+    {type:"bar",label:"實際",data:dayA,backgroundColor:dates.map((_,i)=>barColor(i)),borderRadius:2},
+    {type:"line",label:"baseline 預測",data:dayP,borderColor:css("--base"),borderDash:[5,4],pointRadius:0,borderWidth:2,spanGaps:false},
+    {type:"line",label:"LightGBM",data:dayL,borderColor:css("--hold"),pointRadius:2,pointBackgroundColor:css("--hold"),borderWidth:2,spanGaps:false}
+  ]},
+  options:{maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+    scales:{y:{ticks:{callback:v=>(v/1e6).toFixed(1)+"M"}},x:{ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:12}}},
+    plugins:{legend:{position:"bottom"},tooltip:{callbacks:{
+      title:it=>{const d=dates[it[0].dataIndex];return `${d}（${wd(d)}）${EVENTS[d]?" "+EVENTS[d]:""}`},
+      label:c=>`${c.dataset.label}：${c.raw==null?"—":fmt(Math.round(c.raw))}`,
+      afterBody:it=>{const r=ratio(it[0].dataIndex);return r?`實際÷預測 = ${(r*100).toFixed(0)}%`:""}}}},
+    onClick:(e,els)=>{if(els.length){setDay(els[0].index)}}}
+});
+function barColor(i){const r=ratio(i);if(i===curDay)return css("--fg");return r!==null&&r<0.75?css("--alert"):css("--actual");}
+
+const hourly = new Chart(document.getElementById("hourly"),{
+  type:"line",
+  data:{labels:HOURS.map(h=>String(h).padStart(2,"0")),datasets:[
+    {label:"實際進站",data:[],borderColor:css("--actual"),backgroundColor:"transparent",borderWidth:2.5,pointRadius:2,tension:.25},
+    {label:"實際出站",data:[],borderColor:"#10b981",backgroundColor:"transparent",borderWidth:2.5,pointRadius:2,tension:.25},
+    {label:"baseline 預測進站",data:[],borderColor:css("--base"),borderDash:[5,4],borderWidth:2,pointRadius:0,tension:.25},
+    {label:"LightGBM 預測進站",data:[],borderColor:css("--hold"),borderWidth:2,pointRadius:0,tension:.25}
+  ]},
+  options:{maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+    scales:{y:{beginAtZero:true,ticks:{callback:v=>fmt(v)}},x:{title:{display:true,text:"時段"}}},
+    plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${c.raw==null?"—":fmt(c.raw)}`}}}}
+});
+
+function renderHourly(){
+  const a = HOURS.map(h=>A[curSt][curDay][h]);
+  const x = X ? HOURS.map(h=>X[curSt][curDay][h]<0?0:X[curSt][curDay][h]) : [];
+  const p = HOURS.map(h=>P[curSt][curDay][h]<0?null:P[curSt][curDay][h]);
+  const l = HOURS.map(h=>L[curSt][curDay][h]<0?null:L[curSt][curDay][h]);
+  hourly.data.datasets[0].data=a; hourly.data.datasets[1].data=x; hourly.data.datasets[2].data=p; hourly.data.datasets[3].data=l; hourly.update();
+  const sa=a.reduce((m,n)=>m+n,0), sx=x.reduce((m,n)=>m+n,0);
+  const sp=p.every(v=>v==null)?null:p.reduce((m,n)=>m+(n||0),0);
+  const sl=l.every(v=>v==null)?null:l.reduce((m,n)=>m+(n||0),0);
+  const pka = HOURS[a.indexOf(Math.max(...a))];
+  const pkx = x.length ? HOURS[x.indexOf(Math.max(...x))] : 0;
+  document.getElementById("stationNote").textContent = sp
+    ? `${stations[curSt]} 當天進站 ${fmt(sa)} 人次（尖峰 ${String(pka).padStart(2,"0")} 時）、出站 ${fmt(sx)} 人次（尖峰 ${String(pkx).padStart(2,"0")} 時）；baseline 預測進站 ${fmt(sp)}，LightGBM 預測進站 ${sl==null?"—":fmt(sl)}。`
+    : `${stations[curSt]} 當天進站 ${fmt(sa)} 人次、出站 ${fmt(sx)} 人次；這天歷史資料不足，沒有預測值。`;
+}
+
+function renderRank(){
+  const rows=[];
+  for(let k=0;k<S;k++){let a=0,p=0,ok=P[k][curDay][8]>=0;for(let h=0;h<24;h++){a+=A[k][curDay][h];if(P[k][curDay][h]>=0)p+=P[k][curDay][h];}
+    if(ok&&p>=3000)rows.push({k,a,p,r:a/p});}
+  const lo=document.getElementById("rankLow"), hi=document.getElementById("rankHigh");
+  if(!rows.length){lo.innerHTML=hi.innerHTML=`<li class="hint">這天沒有預測值可比較。</li>`;return;}
+  rows.sort((x,y)=>x.r-y.r);
+  const item=(o,cls)=>`<li><button data-k="${o.k}"><span>${stations[o.k]}</span><span class="num">${(o.r*100).toFixed(0)}%</span><span class="bar"><i class="${cls}" style="width:${Math.min(o.r,1.5)/1.5*100}%"></i></span></button></li>`;
+  lo.innerHTML=rows.slice(0,6).map(o=>item(o,"lo")).join("");
+  hi.innerHTML=rows.slice(-5).reverse().map(o=>item(o,"")).join("");
+  document.querySelectorAll(".rank button").forEach(b=>b.onclick=()=>{curSt=+b.dataset.k;selSt.value=curSt;renderHourly();});
+}
+
+function renderOD(){
+  const rows = DATA.od[dates[curDay]]||[];
+  document.getElementById("odBody").innerHTML = rows.map((r,i)=>`<tr><td class="num">${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td class="num">${fmt(r[2])}</td></tr>`).join("");
+}
+
+function setDay(i){
+  curDay=i; selDate.value=i;
+  daily.data.datasets[0].backgroundColor=dates.map((_,j)=>barColor(j)); daily.update("none");
+  const r=ratio(i), ev=EVENTS[dates[i]];
+  document.getElementById("dayTag").innerHTML = (ev?`<span class="tag">${ev}</span> `:"") +
+    (r?`<span class="tag ${r<0.75?"":"ok"}">全網 實際÷預測 ${(r*100).toFixed(0)}%</span>`:"");
+  renderHourly(); renderRank(); renderOD();
+}
+selDate.onchange=()=>setDay(+selDate.value);
+selSt.onchange=()=>{curSt=+selSt.value;renderHourly();};
+selSt.value=curSt;
+setDay(curDay);
+
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{themeChart();
+  hourly.data.datasets[0].borderColor=css("--actual");hourly.data.datasets[1].borderColor="#10b981";hourly.data.datasets[2].borderColor=css("--base");hourly.data.datasets[3].borderColor=css("--hold");
+  daily.data.datasets[1].borderColor=css("--base");daily.data.datasets[2].borderColor=css("--hold");setDay(curDay);hourly.update();});
+</script>
+<script>
+(function(){
+const F = __FLOW__;
+const SCALE = 80, SEC_PER_HOUR = 6, TRAVEL_SEC = 3;
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const cv = document.getElementById("fmCanvas"), wrap = cv.parentElement, ctx = cv.getContext("2d");
+const N = F.stations.length, idx = Object.fromEntries(F.stations.map((s,i)=>[s,i]));
+const HRS = F.hours, NH = HRS.length;
+document.getElementById("fmScale").textContent = SCALE;
+
+// Track graph (stations adjacent on a line), used to route particles along the network
+const adj = Array.from({length:N}, ()=>new Set());
+F.lines.forEach(l=>{for(let i=1;i<l.stations.length;i++){const a=idx[l.stations[i-1]], b=idx[l.stations[i]];
+  if(a!=null&&b!=null&&a!==b){adj[a].add(b);adj[b].add(a);}}});
+if(idx["BL板橋"]!=null&&idx["Y板橋"]!=null){adj[idx["BL板橋"]].add(idx["Y板橋"]);adj[idx["Y板橋"]].add(idx["BL板橋"]);}
+const routes = new Map();
+function route(a,b){const key=a*1000+b; if(routes.has(key))return routes.get(key);
+  const prev=new Int16Array(N).fill(-1); prev[a]=a; const q=[a];
+  while(q.length){const u=q.shift(); if(u===b)break; for(const v of adj[u]) if(prev[v]<0){prev[v]=u;q.push(v);}}
+  let p=[]; if(prev[b]<0) p=[a,b]; else {for(let v=b;v!==a;v=prev[v])p.push(v); p.push(a); p.reverse();}
+  routes.set(key,p); return p;}
+
+// Projection
+const lat=F.stations.map(s=>F.xy[s][0]), lon=F.stations.map(s=>F.xy[s][1]);
+const kx=Math.cos(25.05*Math.PI/180);
+const minX=Math.min(...lon)*kx, maxX=Math.max(...lon)*kx, minY=Math.min(...lat), maxY=Math.max(...lat);
+let W=0,H=0,dpr=1,P=[],bg=null; const geoms=new Map();
+function layout(){
+  const r=wrap.getBoundingClientRect(); dpr=window.devicePixelRatio||1; W=r.width; H=r.height;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  const pad=28, s=Math.min((W-2*pad)/(maxX-minX),(H-2*pad)/(maxY-minY));
+  const ox=(W-(maxX-minX)*s)/2, oy=(H-(maxY-minY)*s)/2;
+  P=F.stations.map((_,i)=>[ox+(lon[i]*kx-minX)*s, oy+(maxY-lat[i])*s]);
+  geoms.clear(); bg=null; particles=buildParticles();
+}
+function geom(a,b){const key=a*1000+b; if(geoms.has(key))return geoms.get(key);
+  const pts=route(a,b).map(i=>P[i]); const cum=[0];
+  for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  const g={pts,cum,len:cum[cum.length-1]||1}; geoms.set(key,g); return g;}
+function at(g,f){const d=f*g.len; let i=1; while(i<g.cum.length-1&&g.cum[i]<d)i++;
+  const a=g.pts[i-1], b=g.pts[i]||a, seg=(g.cum[i]-g.cum[i-1])||1, u=Math.min(1,(d-g.cum[i-1])/seg);
+  return [a[0]+(b[0]-a[0])*u, a[1]+(b[1]-a[1])*u];}
+
+function drawBase(){
+  bg=document.createElement("canvas"); bg.width=cv.width; bg.height=cv.height;
+  const b=bg.getContext("2d"); b.setTransform(dpr,0,0,dpr,0,0); b.lineCap="round"; b.lineJoin="round";
+  F.lines.forEach(l=>{b.strokeStyle=l.color; b.globalAlpha=.35; b.lineWidth=Math.max(2.5,W/220); b.beginPath();
+    l.stations.forEach((s,i)=>{const p=P[idx[s]]; if(!p)return; i?b.lineTo(p[0],p[1]):b.moveTo(p[0],p[1]);}); b.stroke();});
+  b.globalAlpha=1;
+}
+
+// State
+let day=F.days.indexOf("2026-10-22"), t=2, playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+let particles=[], builtFor="";
+let maxEnt=1; F.days.forEach(d=>F.entries[d].forEach(row=>row.forEach(v=>{if(v>maxEnt)maxEnt=v;})));
+// Passengers riding each track segment per hour (sum of routed OD flows); one scale for the whole week
+let maxLoad=1;
+function segLoads(src){const out={}; F.days.forEach(d=>{out[d]=src[d].map(fl=>{const m=new Map();
+  fl.forEach(([a,b,n])=>{const p=route(a,b); for(let i=1;i<p.length;i++){const u=Math.min(p[i-1],p[i]),v=Math.max(p[i-1],p[i]),key=u*1000+v; m.set(key,(m.get(key)||0)+n);}});
+  m.forEach(v=>{if(v>maxLoad)maxLoad=v;}); return m;});}); return out;}
+const loadsA=segLoads(F.flows), loadsP=segLoads(F.pflows);
+let mode="actual", hover=-1;
+const MODE_NOTE={actual:"顯示實際刷卡資料。",
+  pred:"顯示 LightGBM 對這一週的樣本外預測：各站進站量由模型預測，再依過去 4 個同星期一般日的去向比例分配到出站。",
+  overlay:"橘色帶與光點是實際人流，深色框線是 LightGBM 預測的流量帶寬度。框線比橘帶寬＝模型高估，比橘帶窄＝低估。"};
+function buildParticles(){
+  const h=Math.floor(t), fl=(mode==="pred"?F.pflows:F.flows)[F.days[day]][h]||[], out=[];
+  fl.forEach(([a,b,n])=>{const c=Math.floor(n/SCALE+Math.random()); for(let j=0;j<c;j++)out.push({a,b,ph:(j+Math.random())/c});});
+  builtFor=day+"-"+h+"-"+mode; return out;}
+
+// Weekday reference: mean of 10/19–10/22 for the same hour
+const ref=HRS.map((_,h)=>{let s=0,c=0;["2026-10-19","2026-10-20","2026-10-21","2026-10-22"].forEach(d=>{const r=F.entries[d];if(r){s+=r[h].reduce((x,y)=>x+y,0);c++;}});return c?s/c:0;});
+
+const WDN="日一二三四五六";
+const daysEl=document.getElementById("fmDays");
+daysEl.innerHTML=F.days.map((d,i)=>{const w=WDN[new Date(d+"T00:00:00").getDay()];const typ=d==="2026-10-23";
+  return `<button type="button" data-i="${i}" class="${typ?"typhoon":""}" aria-pressed="${i===day}">${d.slice(5).replace("-","/")} ${w}${typ?" 颱風":""}</button>`}).join("");
+daysEl.addEventListener("click",e=>{const btn=e.target.closest("button"); if(!btn)return; day=+btn.dataset.i;
+  daysEl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===btn)); particles=buildParticles(); side();});
+const slider=document.getElementById("fmHour"), playBtn=document.getElementById("fmPlay");
+slider.addEventListener("input",()=>{t=+slider.value; side();});
+playBtn.addEventListener("click",()=>{playing=!playing; playBtn.textContent=playing?"❚❚":"▶";});
+playBtn.textContent=playing?"❚❚":"▶";
+
+const fmtN=n=>Math.round(n).toLocaleString("zh-TW");
+function side(){
+  const h=Math.floor(t), d=F.days[day], tot=F.entries[d][h].reduce((x,y)=>x+y,0);
+  document.getElementById("fmTotal").textContent=fmtN(tot);
+  const r=ref[h]?tot/ref[h]:null;
+  document.getElementById("fmCompare").innerHTML=r?`平日（10/19–22）同時段平均 ${fmtN(ref[h])}，現在是 <b class="${r<0.75?"down":""}">${(r*100).toFixed(0)}%</b>`:"";
+  const pt=F.pentries[d][h].reduce((x,y)=>x+y,0), err=tot?(pt-tot)/tot*100:0;
+  document.getElementById("fmPred").textContent=fmtN(pt);
+  document.getElementById("fmPredErr").innerHTML=tot?`${err>=0?"高估":"低估"} <b class="${Math.abs(err)>25?"down":""}">${Math.abs(err).toFixed(0)}%</b>（模型只用這週之前的資料）`:"";
+  const top=((mode==="pred"?F.pflows:F.flows)[d][h]||[]).slice(0,6);
+  document.querySelector("#fmTop").previousElementSibling.textContent=mode==="pred"?"這個小時預測最大的起訖":"這個小時最大的起訖";
+  document.getElementById("fmTop").innerHTML=top.length?top.map(([a,b,n])=>`<li>${F.stations[a]} → ${F.stations[b]} <span class="num">${fmtN(n)}</span></li>`).join(""):"<li>這個小時沒有資料</li>";
+}
+
+let last=performance.now(), clock=0;
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000); last=now;
+  if(playing){clock+=dt; t+=dt/SEC_PER_HOUR; if(t>=NH)t=0; slider.value=t;}
+  const h=Math.floor(t);
+  if(builtFor!==day+"-"+h+"-"+mode){particles=buildParticles(); side();}
+  const mm=Math.floor((t-h)*60);
+  document.getElementById("fmClock").textContent=String(HRS[h]).padStart(2,"0")+":"+String(mm).padStart(2,"0");
+  if(!document.hidden && W>0){
+    if(!bg)drawBase();
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(bg,0,0);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const dd=F.days[day], ent=(mode==="pred"?F.pentries:F.entries)[dd][h], fg=cssv("--fg"), bgc=cssv("--panel");
+    ctx.fillStyle=cssv("--actual"); ctx.strokeStyle=cssv("--actual"); ctx.lineWidth=1;
+    for(let i=0;i<N;i++){const rr=1.5+Math.sqrt(ent[i]/maxEnt)*Math.max(8,W/55);
+      ctx.beginPath(); ctx.arc(P[i][0],P[i][1],rr,0,6.2832); ctx.globalAlpha=.18; ctx.fill(); ctx.globalAlpha=.7; ctx.stroke();}
+    // Flow bands: width and opacity grow with the number of riders on each segment this hour
+    const flow=cssv("--flow"), maxW=Math.max(14,W/22), bw=v=>2+Math.sqrt(v/maxLoad)*maxW;
+    ctx.lineCap="round"; ctx.strokeStyle=flow;
+    (mode==="pred"?loadsP:loadsA)[dd][h].forEach((v,key)=>{const a=P[Math.floor(key/1000)], b=P[key%1000], s=Math.sqrt(v/maxLoad);
+      ctx.globalAlpha=.3+.6*s; ctx.lineWidth=bw(v); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();});
+    if(mode==="overlay"){ // predicted band edges as two thin rails
+      ctx.strokeStyle=fg; ctx.globalAlpha=.85; ctx.lineWidth=1.3; ctx.lineCap="butt"; ctx.beginPath();
+      loadsP[dd][h].forEach((v,key)=>{const a=P[Math.floor(key/1000)], b=P[key%1000];
+        const dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy)||1, o=bw(v)/2, nx=-dy/L*o, ny=dx/L*o;
+        ctx.moveTo(a[0]+nx,a[1]+ny); ctx.lineTo(b[0]+nx,b[1]+ny); ctx.moveTo(a[0]-nx,a[1]-ny); ctx.lineTo(b[0]-nx,b[1]-ny);});
+      ctx.stroke(); ctx.lineCap="round";}
+    // Particles with short tails so the direction of travel reads at a glance
+    const r=Math.max(1.2,W/480), tail=Math.max(6,W/90);
+    ctx.strokeStyle=cssv("--flowhi"); ctx.lineWidth=r*1.6; ctx.globalAlpha=.9;
+    ctx.beginPath();
+    for(const p of particles){const g=geom(p.a,p.b); const f=(p.ph+clock/TRAVEL_SEC)%1;
+      const [x,y]=at(g,f), [x0,y0]=at(g,Math.max(0,f-tail/g.len)); ctx.moveTo(x0,y0); ctx.lineTo(x,y);}
+    ctx.stroke();
+    ctx.globalAlpha=1;
+    const order=ent.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,W<500?5:9);
+    ctx.font=`500 ${Math.max(11,W/60)}px ${cssv("--sans")}`; ctx.textBaseline="middle";
+    if(hover>=0 && !order.some(o=>o[1]===hover)) order.push([1,hover]);
+    for(const [v,i] of order){if(!v)continue; const x=P[i][0]+8, y=P[i][1]-10, txt=F.stations[i].replace(/^[A-Z]+/,"");
+      ctx.lineWidth=3; ctx.strokeStyle=bgc; ctx.strokeText(txt,x,y); ctx.fillStyle=fg; ctx.fillText(txt,x,y);}
+    if(hover>=0){ctx.strokeStyle=fg; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(P[hover][0],P[hover][1],9,0,6.2832); ctx.stroke();}
+    // Mode stamp so screenshots and slides say what they show
+    const stamp={actual:"實際",pred:"LightGBM 預測",overlay:"實際 vs 預測"}[mode]+"・"+dd.slice(5).replace("-","/")+" "+String(HRS[h]).padStart(2,"0")+":00";
+    ctx.font=`600 ${Math.max(12,W/50)}px ${cssv("--sans")}`; ctx.textBaseline="top";
+    ctx.textAlign="right"; ctx.lineWidth=4; ctx.strokeStyle=bgc; ctx.strokeText(stamp,W-12,12);
+    ctx.fillStyle=mode==="actual"?fg:cssv("--flow"); ctx.fillText(stamp,W-12,12); ctx.textAlign="left";
+  }
+  requestAnimationFrame(frame);
+}
+// Mode toggle
+const modesEl=document.getElementById("fmModes");
+function setMode(m){mode=m; modesEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+  document.getElementById("fmModeNote").textContent=MODE_NOTE[m]; particles=buildParticles(); side();}
+modesEl.addEventListener("click",e=>{const b=e.target.closest("button"); if(b)setMode(b.dataset.m);});
+document.getElementById("fmModeNote").textContent=MODE_NOTE[mode];
+
+// Station picking: hover highlights, click sends the station and day to the hourly chart below
+function pick(e){const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; let best=-1,bd=14;
+  for(let i=0;i<N;i++){const d=Math.hypot(P[i][0]-x,P[i][1]-y); if(d<bd){bd=d;best=i;}} return best;}
+cv.addEventListener("mousemove",e=>{hover=pick(e); cv.classList.toggle("hot",hover>=0);});
+cv.addEventListener("mouseleave",()=>{hover=-1; cv.classList.remove("hot");});
+cv.addEventListener("click",e=>{const i=pick(e); if(i<0)return;
+  const k=stations.indexOf(F.stations[i]), di=dates.indexOf(F.days[day]);
+  if(k<0||di<0)return;
+  curSt=k; selSt.value=k; setDay(di);
+  const top=document.getElementById("stationSec").getBoundingClientRect().top+window.scrollY-12;
+  window.scrollTo({top,behavior:"instant"});});
+
+new ResizeObserver(layout).observe(wrap);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{bg=null;});
+new MutationObserver(()=>{bg=null;}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+layout(); side(); requestAnimationFrame(frame);
+})();
+</script>
