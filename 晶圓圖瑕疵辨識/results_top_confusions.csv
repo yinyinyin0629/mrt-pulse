@@ -1,0 +1,10 @@
+﻿method,true,predicted as,count,% of true class
+k-NN,Edge-Loc,Scratch,82,41.0
+k-NN,Center,Scratch,29,14.5
+k-NN,Donut,Scratch,21,18.9
+PCA+SVM,Edge-Loc,Scratch,22,11.0
+PCA+SVM,Scratch,Edge-Loc,21,10.5
+PCA+SVM,Edge-Ring,Edge-Loc,8,4.0
+CNN,Scratch,Edge-Loc,20,10.0
+CNN,Edge-Ring,Edge-Loc,14,7.0
+CNN,Scratch,Center,7,3.5
