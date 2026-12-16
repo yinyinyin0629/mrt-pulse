@@ -1,7 +1,0 @@
-# 原始資料太大（超過 GitHub 單檔上限），請依 README 自行下載
-LSWMD.pkl
-Wafer_Map_Datasets.npz
-
-__pycache__/
-.ipynb_checkpoints/
-~$*
