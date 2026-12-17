@@ -14,7 +14,3 @@ results/v2/final_xgb.json
 catboost_info/
 data/processed/flows/
 results/flows_*.log
-
-# large local data, not on GitHub (see README)
-data/processed/
-data/raw/

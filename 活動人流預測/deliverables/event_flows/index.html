@@ -212,6 +212,7 @@ html,body{background:#070b10}
 .ef .lamp.keep .lstate{color:#8aa0b3}
 .ef .gc.keep,.ef .glegend .c.keep{background:#1a2836}
 .ef .gc.add{box-shadow:0 0 8px rgba(227,0,44,.6)}
+.ef .gc.full,.ef .glegend .c.full{background:repeating-linear-gradient(135deg,#e3002c 0 5px,#7a0018 5px 10px)!important;box-shadow:inset 0 0 0 1.5px #ffd0d8,0 0 10px rgba(227,0,44,.7)}
 .ef .gc.now{outline-color:#39d0ff}
 .ef .gc.miss,.ef .glegend .c.miss{box-shadow:inset 0 0 0 2px #e8f2fb}
 .ef .kpi{background:#0e1823}
@@ -428,7 +429,7 @@ html,body{background:#070b10}
       <div class="b-track"><div class="b-rail"></div><div class="b-stops"><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="b-train" viewBox="0 0 120 40" aria-hidden="true"><rect x="2" y="6" width="112" height="24" rx="9" fill="#e8f2fb"/><path d="M104 6h4a10 10 0 0 1 10 10v4a10 10 0 0 1-10 10h-4z" fill="#39d0ff"/><rect x="2" y="22" width="112" height="4" fill="#0070bd"/><rect x="12" y="11" width="16" height="8" rx="2" fill="#1d3448"/><rect x="34" y="11" width="16" height="8" rx="2" fill="#1d3448"/><rect x="56" y="11" width="16" height="8" rx="2" fill="#1d3448"/><rect x="78" y="11" width="16" height="8" rx="2" fill="#1d3448"/><circle cx="24" cy="34" r="4" fill="#8aa0b3"/><circle cx="92" cy="34" r="4" fill="#8aa0b3"/><rect x="116" y="15" width="3" height="6" rx="1.5" fill="#fff6b0"/></svg></div>
       <div class="b-pids">
         <p>載入路網　119 站 · 260 路段 <b>OK</b></p>
-        <p>連線預測模型　前一晚預測 <b>OK</b></p>
+        <p>連線預測模型　前一晚預測（2026 回測重播） <b>OK</b></p>
         <p>同步班表　6 條路線 <b>OK</b></p>
         <p class="go">列車即將進站　請勿超越黃線<span class="cur">▌</span></p>
       </div>
@@ -443,16 +444,17 @@ html,body{background:#070b10}
       <a href="#more" style="--c:#f8b61c"><i>04</i><span>完整數字</span></a><b style="--c:#f8b61c"></b>
       <a href="#limits" style="--c:#c48c31"><i>05</i><span>限制</span></a>
     </div>
-    <div class="ticker" aria-hidden="true"><span class="tk-tag">● LIVE</span><div class="tk-track"><span class="tk-text"></span><span class="tk-text"></span></div></div>
+    <div class="ticker" aria-hidden="true"><span class="tk-tag">● LIVE　2026 回測重播</span><div class="tk-track"><span class="tk-text"></span><span class="tk-text"></span></div></div>
   </nav>
   <header class="band top">
     <div class="herobg" data-draw="heroNet" data-source="segments" aria-hidden="true"></div>
     <div class="wrap">
 <div class="sign"><span class="sign-t">特殊日調度看板<small>前一晚預測 → 路段 → 班次</small></span><span class="codes"><span class="code" style="--c:#c48c31" title="文湖線">BR</span><span class="code" style="--c:#e3002c" title="淡水信義線">R</span><span class="code" style="--c:#008659" title="松山新店線">G</span><span class="code dk" style="--c:#f8b61c" title="中和新蘆線">O</span><span class="code" style="--c:#0070bd" title="板南線">BL</span><span class="code dk" style="--c:#ffdb00" title="環狀線">Y</span></span></div>
-      <p class="crumb"><span class="live"></span>監控中　·　TAIPEI METRO DISPATCH</p>
+      <p class="crumb"><span class="live"></span>監控中（2026 回測重播）　·　TAIPEI METRO DISPATCH</p>
       <h1 id="title">捷運調度監控室</h1>
       <p class="sub">明天哪條線、幾點要加開或少開——前一晚就知道。</p>
       <p class="lead">預測每站每小時的人數，換算到每一段路，對照現有班次的容量，給出各線各時段的調度建議。也能在任何一天加上活動試算。</p>
+      <p class="note futurelink">想看還沒發生的日子？→ <a href="../future/未來預測.html"><b>捷運未來預測</b></a>：選 2026/11 以後的日期、颱風、活動，預測各站、各路段每小時人數與加開班次。</p>
   <div class="card" id="dayCard" data-draw="dayView" data-source="model_days instances line_plan day_segments segments segment_hour segment_normal line_headway line_capacity">
     <div class="step"><span class="stepn" style="--c:#e3002c"><small>STOP</small>01</span><b>選日子</b></div>
     <div class="mode-day">
@@ -473,7 +475,7 @@ html,body{background:#070b10}
       <div class="controls">
       <label>前一場比平常多出的進站人數（選填，連續場次）<input type="number" id="prevInput" min="0" step="500" placeholder="不填 = 不用"></label>
       <label>每班車載到滿載的幾 %（預設 80）<input type="number" id="pctInput" value="80" min="10" max="150" step="5"></label>
-      <label>人潮集中在幾分鐘內（預設 15）<input type="number" id="concInput" value="15" min="5" max="60" step="5"></label>
+      <label>人潮集中在幾分鐘內（預設 30）<input type="number" id="concInput" value="30" min="5" max="60" step="5"></label>
       </div>
     <p class="muted" data-draw="typeNote" data-source="event_types">—</p>
       </details>
@@ -494,7 +496,7 @@ html,body{background:#070b10}
       <div class="map" data-draw="map" data-source="segment_hour segments" role="img" aria-label="選定活動與時段時，比平常擠的路段"></div>
       <div class="legend"><span><i></i>越粗 = 多出越多人；顏色越深 = 倍數越高</span><span>同一路段兩條線 = 兩個方向</span></div></div>
       </details>
-  <p class="muted" style="margin-top:var(--cds-gap-sm)">這是過去同類活動的平均，不是預報：用 2023–2026 所有同類場次（包括所選日子之後才辦的場次，用來規劃下一場活動）；看單純一天時的「活動分析」則只用那天之前的場次。活動規模差很多，班數僅供參考。預設散場人潮集中在 15 分鐘、每班車算到滿載 80%，可在「進階設定」調整。</p>
+  <p class="muted" style="margin-top:var(--cds-gap-sm)">這是過去同類活動的平均，不是預報：用 2023–2026 所有同類場次（包括所選日子之後才辦的場次，用來規劃下一場活動）；看單純一天時的「活動分析」則只用那天之前的場次。活動規模差很多，班數僅供參考。預設散場人潮集中在 30 分鐘、每班車算到滿載 80%，可在「進階設定」調整。</p>
     </div>
   </div>
     </div>
@@ -506,7 +508,7 @@ html,body{background:#070b10}
       <ol class="steps">
     <li style="--c:#0070bd"><b>前一晚預測</b><span>預測模型（XGBoost）預測每站每小時進站人數，已考慮颱風停班、假日、天氣。</span></li>
     <li style="--c:#008659"><b>分配到路段</b><span>用 2024/9–10 的起訖資料，算「從某站出發的人會經過哪些路段」；平日、假日、颱風停班各一套。資料的時段是<b>出站</b>時間，離終點越遠的路段越早經過，會往前推到前一個小時。</span></li>
-    <li style="--c:#e3002c"><b>加上活動</b><span>大巨蛋、小巨蛋、南港展覽館等：過去同類活動在附近路段多出的人（只用更早的場次），散場集中在 15 分鐘。</span></li>
+    <li style="--c:#e3002c"><b>加上活動</b><span>大巨蛋、小巨蛋、南港展覽館等：過去同類活動在附近路段多出的人（只用更早的場次），散場集中在 30 分鐘（可調）。</span></li>
     <li style="--c:#f8b61c"><b>跟現有班次比</b><span>每條線最擠的一段 ÷ 平常班次的容量（每班車算到滿載 80%）→ 加開／照平常／少開幾班。「加開」= 比平常日還擠、要在平常班次之外再加車；「少開」= 少開幾班也載得下、而且人數不到平常的 6 成（颱風停班日不看這個條件），最少保留：颱風停班日每 12 分鐘一班（參考 2026 年巴威颱風北捷公告），其他日子原本班距的兩倍（最疏 12 分鐘）。班表基準：上班日用平日班表；週末、國定假日和颱風停班日用週日（假日）班表，颱風停班日即使是平日也一樣。</span></li>
       </ol>
   <p class="muted">檢查方式：同樣的第 ②–④ 步，把預測人數換成當天<b>實際</b>的進站人數，得到「依實際人數的答案」——如果前一晚就知道真實人數，照同一套規則應該怎麼做。兩者差多少，就是預測造成的誤判。<b>這不是北捷當天真正的調度</b>：北捷實際怎麼排班沒有公開資料。</p>
@@ -523,6 +525,12 @@ html,body{background:#070b10}
   <div class="card" id="segAccCard">
     <div class="scroll"><table data-source="seg_check" data-row-key="group"><thead><tr><th class="l">日子</th><th>天數</th><th>路段人數誤差<br>（預測 vs 實際）</th><th>班次判斷方向一致<br>預測／預測＋活動</th><th>需要加開<br>（線×時）</th><th>漏掉沒加開<br>預測／預測＋活動</th><th>多加開<br>預測＋活動</th></tr></thead><tbody data-draw="segAccBody"></tbody></table></div>
     <p class="muted">「加開」= 比平常日還擠（班距依平常日校正，見限制）。「班次判斷正確率」= 每條線每個小時的判斷（加開／照平常／少開，只比方向、不比班數）跟依實際人數的答案相同的比例；颱風停班日人很少，幾乎都判成少開，所以這個比例接近 100% 不代表預測準，要看路段人數誤差。路段人數誤差 = 全部路段 × 時段的 WAPE。「線×時」= 一條線的一個小時（6 條線 × 21 個時段 = 每天 126 個）。活動的「多出的人」只用該場之前的同類活動估計，測試沒有偷看。</p>
+  </div>
+  </details>
+  <details class="fold tile" id="appVsUsual"><summary><span class="ttext"><b>只用預測模型 vs 照平常排班</b><span>路段人數誤差：預測模型比「照平常」準多少</span></span></summary>
+  <div class="card">
+    <div class="scroll"><table data-source="seg_check"><thead><tr><th class="l">日子</th><th>天數</th><th>只用預測模型</th><th>照平常排班</th></tr></thead><tbody data-draw="vsUsualBody"></tbody></table></div>
+    <p class="muted">每段路每小時人數的誤差（WAPE），2026/1–10 每一天。「只用預測模型」= 前一晚的預測，不加活動分析；「照平常排班」= 直接拿平常的人數（前 4 個同星期幾、沒有特殊狀況的日子；颱風停班與平日放假的國定假日用前 4 個週日）。颱風停班日人很少，照平常會高估好幾倍。</p>
   </div>
   </details>
   <p class="muted apptype" data-draw="appTypeNote" data-source="event_types" style="grid-column:1/-1;margin:0"></p>
@@ -577,7 +585,7 @@ html,body{background:#070b10}
     <li><b>這是回測</b>：只有 2026/1–10 的預測，頁面上都是已經發生的日子；實際要用，需要每晚產出隔天的預測。</li>
     <li><b>班距是假設的</b>：不是北捷正式班表。假設平常班次「剛好載得下平常日」，依最近 12 個月平常日的人數校正（多數時段原本是估計值，部分來自新聞報導）。所以「加開」指的是<b>比平常日還擠</b>，不代表北捷現有容量真的不夠；換成正式班表後才能判斷平常日本身擠不擠。</li>
     <li><b>沒有北捷的實際調度</b>：「依實際人數的答案」是同一套規則套在真實人數上，不是北捷當天真正的做法；北捷的實際班次調整沒有公開資料。</li>
-    <li><b>資料只到每小時</b>：活動散場假設集中在 15 分鐘；一般時段用整點平均，月台與閘門的擁擠沒有考慮。</li>
+    <li><b>資料只到每小時</b>：活動散場假設集中在 30 分鐘（可調）；一般時段用整點平均，月台與閘門的擁擠沒有考慮。</li>
     <li><b>活動規模差很多</b>：用同類活動的平均估計，所以加上活動後抓到一半該加開的時段，但也會多加開一些。同一天有兩場時只算一場的人潮，會低估：7/12 大巨蛋兩場，板南線實際要加開 20 班，只預測到 8 班。</li>
   </ul>
     </div>
@@ -592,6 +600,7 @@ window.efLineColor = (ln) => ({ "淡水信義線": "#e3002c", "松山新店線":
 window.efOrder = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1];   // slider order; index 21 = whole day
 window.efSmall = 10;      // fewer event days than this: "樣本少"
 window.efCLS = { all: "全部日子", work: "平日", off: "假日（週末、國定假日）" };
+window.efUsualLab = (date) => { const md = dash.data("model_days"); const D = md.status === "ok" ? md.data.find((r) => r.date === date) : null; return D && D.day_type === "typhoon" ? "平常週日" : "平常"; };   // typhoon day-off: compared with Sundays
 window.efFmt = (v) => (v == null || v === "" || isNaN(+v)) ? "—" : Math.round(+v).toLocaleString("zh-TW");
 window.efSvc = (h) => (+h < 5 ? +h + 24 : +h);              // service-day position: 5 .. 25
 window.efHourOf = (s) => (s >= 24 ? s - 24 : s);
@@ -628,7 +637,7 @@ window.efDay = () => {     // which timetable: the chosen kind of day, or the ty
   return ty && +ty.days_off > +ty.days_work ? "off" : "work";
 };
 window.efPct = () => (efNum("pctInput") || 80) / 100;
-window.efConc = () => Math.min(60, efNum("concInput") || 15);
+window.efConc = () => Math.min(60, efNum("concInput") || 30);
 window.efCapOf = (line) => {
   const d = dash.data("line_capacity");
   const r = d.status === "ok" ? d.data.find((x) => x.line === line) : null;
@@ -664,11 +673,22 @@ window.efBase = (hour, seg) => {         // the chosen day's forecast load on a 
   }
   return efTotal(efDay(), hour, seg);
 };
-window.efPlanOf = (r) => {               // spare capacity of the trains already running, then extra trains
+// densest headway each line can run, minutes (17bh): 板南 2, 淡水信義 3 (New Year's Eve), 文湖 80 s = the densest
+// Taipei Metro has actually run; 中和新蘆 / 松山新店 / 環狀: no published figure -> our densest weekday headway (估計)
+window.efMaxHw = { "板南線": 2, "淡水信義線": 3, "文湖線": 80 / 60, "中和新蘆線": 2.5, "松山新店線": 3, "環狀線": 5 };
+window.efMaxSrc = (ln) => (["板南線", "淡水信義線", "文湖線"].includes(ln) ? "北捷實際開過的最密班距" : "估計");
+window.efHwTxt = (m) => (m < 2 ? Math.round(m * 60) + " 秒" : (+(+m).toFixed(1)) + " 分鐘");
+// trains per hour: rate v people/hour on the busiest segment -> extra trains per hour up to the line's densest headway;
+// above it the rest queue (an event crowd: for M minutes)
+window.efCapRule = (ln, v, sched, cap, M) => {
+  const need = Math.ceil(v / cap), top = Math.max(60 / (efMaxHw[ln] || 2), sched), full = need > top;
+  return { need, top, full, add: need > sched ? Math.ceil(Math.min(need, top) - sched) : 0, wait: full ? (v - top * cap) * (M ? M / 60 : 1) : 0 };
+};
+window.efPlanOf = (r) => {               // spare capacity of the trains already running, then extra trains per hour
   const day = efDay(), cap = efCapOf(r.line) * efPct(), hw = efHeadway(r.line, day, r.hour), M = efConc();
-  const T = efBase(r.hour, +r.seg), capHr = 60 / hw * cap;
-  const need = Math.max(0, Math.ceil((r.extra + T * M / 60 - capHr * M / 60) / cap));
-  return { T, hw, capHr, need, u0: T / capHr, u1: (T + r.extra * 60 / M) / capHr };
+  const T = efBase(r.hour, +r.seg), capHr = 60 / hw * cap, v = T + r.extra * 60 / M;
+  const k = efCapRule(r.line, v, 60 / hw, cap, M);
+  return { T, hw, capHr, need: k.add, full: k.full, wait: k.wait, top: k.top, u0: T / capHr, u1: v / capHr };
 };
 window.efPick = (rows, t, cls) => {      // rows of one type for the chosen kind of day, else all days
   const a = rows.filter((r) => r.type === t && r.cls === cls);
@@ -780,12 +800,12 @@ dash.draw("plan", (el) => {
     el.replaceChildren(...runs.map(({ line, cs }) => {
       const pk = cs.reduce((a, b) => (b.need > a.need ? b : a)), s = o.S[pk.worst];
       const li = document.createElement("li"); li.style.setProperty("--c", efLineColor(line));
-      const big = document.createElement("div"); big.className = "pbig"; big.textContent = `+${pk.need} 班`;
+      const big = document.createElement("div"); big.className = "pbig"; big.textContent = pk.need ? `+${pk.need} 班/時` : "已滿";
       const tx = document.createElement("div"); tx.className = "ptxt";
       const l1 = document.createElement("b"); l1.textContent = `${cs.length > 1 ? hh(cs[0].hour) + "–" + hh(cs[cs.length - 1].hour) : hh(cs[0].hour)} 時｜${line}`;
-      const l2 = document.createElement("span"); l2.textContent = cs.map((c) => `${hh(c.hour)} 時 +${c.need}`).join("、");
+      const l2 = document.createElement("span"); l2.textContent = cs.map((c) => `${hh(c.hour)} 時 ${c.need ? "+" + c.need : ""}${c.full ? "（已到上限）" : ""}`).join("、");
       const l3 = document.createElement("span"); l3.className = "muted";
-      l3.textContent = `最擠：${s.from}→${s.to}（${hh(pk.hour)} 時），現有每 ${pk.hw} 分鐘一班，擠到 ${efPctTxt(pk.u)}${pk.ev ? `；活動人潮以 ${efConc()} 分鐘內計` : "；這天本來就擠"}`;
+      l3.textContent = `最擠：${s.from}→${s.to}（${hh(pk.hour)} 時），現有每 ${pk.hw} 分鐘一班，擠到 ${efPctTxt(pk.u)}${pk.ev ? `；活動人潮以 ${efConc()} 分鐘集中計` : "；這天本來就擠"}${cs.some((c) => c.full) ? `；開到最密（每 ${efHwTxt(efMaxHw[line])}一班，${efMaxSrc(line)}）仍載不下，最多約 ${efFmt(Math.max(...cs.map((c) => c.wait)))} 人要排隊，需月台管制、疏導` : ""}`;
       tx.append(l1, l2, l3); li.append(big, tx); return li;
     }));
     return;
@@ -936,7 +956,7 @@ dash.draw("map", (el) => {
       { stroke: "var(--cds-chart-status-critical)", strokeOpacity: op(r.ratio), strokeWidth: wid(r.extra), strokeLinecap: "round" });
     ln.addEventListener("pointermove", (ev) => {
       const lines = [`${r.from} → ${r.to}（${r.line}）`, `${efHH(r.hour)}：活動多出 ${efFmt(r.extra)} 人（範圍 ${efFmt(r.lo)}–${efFmt(r.hi)}）`,
-        `平常全部乘客 ${efFmt(r.plan.T)} 人/時，使用率 ${efPctTxt(r.plan.u0)} → ${efPctTxt(r.plan.u1)}，約加開 ${r.plan.need} 班`];
+        `平常全部乘客 ${efFmt(r.plan.T)} 人/時，使用率 ${efPctTxt(r.plan.u0)} → ${efPctTxt(r.plan.u1)}，${r.plan.full ? (r.plan.need ? `最多只能加開 ${r.plan.need} 班/時` : "已是最密班距") + `（每 ${efHwTxt(efMaxHw[r.line])}一班），仍約 ${efFmt(r.plan.wait)} 人要排隊` : `約加開 ${r.plan.need} 班/時`}`];
       tip.replaceChildren(...lines.map((t) => { const d = document.createElement("div"); d.textContent = t; return d; }));
       tip.hidden = false;
       const b = el.getBoundingClientRect(); let x = ev.clientX - b.left + 12; if (x + tip.offsetWidth > b.width) x -= tip.offsetWidth + 24;
@@ -960,7 +980,7 @@ dash.draw("segBody", (el) => {
   el.replaceChildren(...rows.slice(0, 60).map((r) => {
     const tr = document.createElement("tr"); tr.dataset.key = [efAppType(), efState.cls, r.hour, r.seg].map(encodeURIComponent).join(",");
     [[r.from, "l"], [r.to, "l"], [r.line, "l"], [efHH(r.hour)], [efFmt(r.extra)], [`${efFmt(r.lo)}–${efFmt(r.hi)}`], [efFmt(r.plan.T)],
-     [`${efPctTxt(r.plan.u0)} → ${efPctTxt(r.plan.u1)}`, r.plan.u1 > 1 ? "hot" : ""], [r.plan.need ? r.plan.need + " 班" : "不用", r.plan.need ? "hot" : ""],
+     [`${efPctTxt(r.plan.u0)} → ${efPctTxt(r.plan.u1)}`, r.plan.u1 > 1 ? "hot" : ""], [r.plan.full ? (r.plan.need ? r.plan.need + " 班/時（已到上限）" : "已到上限") : r.plan.need ? r.plan.need + " 班/時" : "不用", r.plan.need || r.plan.full ? "hot" : ""],
      [r.share_up == null ? "—" : Math.round(r.share_up * 100) + "%"]].forEach(([v, c]) => efTd(tr, v, c));
     return tr;
   }));
@@ -994,6 +1014,17 @@ dash.draw("segAccBody", (el) => {
   }));
 });
 
+
+dash.draw("vsUsualBody", (el) => {
+  const d = dash.data("seg_check");
+  if (d.status !== "ok") { el.replaceChildren(); return; }
+  const p1 = (v) => (+v).toFixed(1) + "%";
+  el.replaceChildren(...d.data.slice().sort((a, b) => efSegOrder.indexOf(a.group) - efSegOrder.indexOf(b.group)).map((r) => {
+    const tr = document.createElement("tr"); tr.dataset.key = r.group;
+    [[efSegName[r.group] || r.group, "l"], [efFmt(r.days)], [p1(r.wape_model)], [p1(r.wape_usual)]].forEach(([v, c]) => efTd(tr, v, c));
+    return tr;
+  }));
+});
 
 dash.draw("odBody", (el) => {
   const d = dash.data("venue_od");
@@ -1081,7 +1112,7 @@ window.efPlanOfDay = (date) => {
   }
   return efPlanIdx.m.get(date) || [];
 };
-window.efActText = (rows, key, concKey) => {   // consecutive hours with the same action -> "22 時 加開 3 班（活動人潮，15 分鐘內）"
+window.efActText = (rows, key, concKey) => {   // consecutive hours with the same action -> "22 時 加開 3 班／時（活動人潮）"
   const parts = []; let cur = null;
   rows.forEach((r) => {
     const a = +r[key], k = a > 0 ? "add" : a < 0 ? "light" : "keep", c = concKey ? +r[concKey] : 0;
@@ -1092,7 +1123,9 @@ window.efActText = (rows, key, concKey) => {   // consecutive hours with the sam
   const span = (p) => hh(p.from) + (p.from === p.to ? "" : "–" + hh(p.to)) + " 時";
   const adds = parts.filter((p) => p.k === "add"), lights = parts.filter((p) => p.k === "light");
   const out = [];
-  if (adds.length) out.push(adds.map((p) => `${span(p)} 加開 ${p.n} 班${p.c ? "（活動人潮，15 分鐘內）" : "／時"}`).join("、"));
+  if (adds.length) out.push(adds.map((p) => `${span(p)} 加開 ${p.n} 班／時${p.c ? "（活動人潮）" : ""}`).join("、"));
+  const fk = key === "act_act" ? "full_act" : "full_pred", wk = fk.replace("full", "wait"), fr = rows.filter((r) => +r[fk] > 0);
+  if (fr.length) out.push(`${fr.map((r) => hh(r)).join("、")} 時 ${[...new Set(fr.map((r) => r.line).filter(Boolean))].join("、")}開到最密仍載不下，約 ${efFmt(Math.max(...fr.map((r) => +r[wk] || 0)))} 人要排隊`);
   if (lights.length) {
     const n = lights.reduce((a, p) => a + rows.indexOf(p.to) - rows.indexOf(p.from) + 1, 0);
     const ns = lights.flatMap((p) => rows.slice(rows.indexOf(p.from), rows.indexOf(p.to) + 1).map((r) => -r[key]));
@@ -1108,6 +1141,7 @@ window.efDayTemplate = `
   <div class="pids" id="roomAnchor"><span class="pids-tag"><span class="pids-t">指示</span><span class="pids-day"></span></span>
     <div class="pids-body"><div class="pids-state"><b>—</b><small>—</small></div><p class="summary dheadline"></p></div>
     <div class="pids-lines"></div></div>
+  <p class="muted hwnote">「加開 N 班」= 比平常日還擠、要在平常班次之外<b>每小時</b>再加開的班數，最多開到該線最密的班距（板南 2 分、淡水信義 3 分、文湖 80 秒＝北捷實際開過；中和新蘆 2.5 分、松山新店 3 分、環狀 5 分＝估計）；斜線格「滿」＝開到最密仍載不下，要排隊。班距多數是<b>假設值</b>（依平常日校正，不是北捷正式班表），所以加開不代表北捷現有容量真的不夠。</p>
   <div class="room">
     <div class="card mapcard">
       <div class="maphead"><span class="clock">--:--</span>
@@ -1123,10 +1157,10 @@ window.efDayTemplate = `
     <div class="kpis">
       <div class="card kpi"><div class="lab"><span class="kH">–</span>　前一晚的預測</div><div class="val" style="color:var(--cds-chart-status-critical)"><span class="kPredH">–</span><small>人</small></div><div class="muted">全天 <span class="kPred">–</span> 萬人次</div></div>
       <div class="card kpi"><div class="lab"><span class="kH">–</span>　實際</div><div class="val"><span class="kActH">–</span><small>人</small></div><div class="muted"><span class="kErrH">–</span>；全天 <span class="kAct">–</span> 萬（<span class="kErr">–</span>）</div></div>
-      <div class="card kpi"><div class="lab"><span class="kH">–</span>　平常</div><div class="val" style="color:var(--color-fg-muted)"><span class="kBaseH">–</span><small>人</small></div><div class="muted">全天 <span class="kBase">–</span> 萬；前 4 個同類日子的中位數</div></div>
+      <div class="card kpi"><div class="lab"><span class="kH">–</span>　<span class="kBaseLab">平常</span></div><div class="val" style="color:var(--color-fg-muted)"><span class="kBaseH">–</span><small>人</small></div><div class="muted">全天 <span class="kBase">–</span> 萬；前 4 個同類日子的中位數</div></div>
     </div>
     <div class="chart dchart" role="img" aria-label="每小時全網進站：實際、前一晚的預測、平常"></div>
-    <div class="legend"><span><i style="border-top-color:var(--color-fg)"></i>實際</span><span><i></i>前一晚的預測</span><span><i style="border-top:2px dashed var(--color-fg-muted)"></i>平常</span></div>
+    <div class="legend"><span><i style="border-top-color:var(--color-fg)"></i>實際</span><span><i></i>前一晚的預測</span><span><i style="border-top:2px dashed var(--color-fg-muted)"></i><span class="lgUsual">平常</span></span></div>
     <p class="summary dtake" style="margin-top:var(--cds-gap-sm)">–</p>
   </details>
   <div class="ghead"><h3>整天一覽：各線、各時段該怎麼排</h3>
@@ -1160,15 +1194,17 @@ window.efDayBlock = (root, date, opts) => {
   if (D.events) String(D.events).split("｜").forEach((e) => { const s = txt(""), b = document.createElement("b"); const [v, ...n] = e.split("："); b.textContent = v; s.append(b, " " + n.join("：")); note.push(s); });
   q(".dnote").replaceChildren(...note);
   q(".kPred").textContent = w(D.pred); q(".kAct").textContent = w(D.act); q(".kBase").textContent = w(D.base);
+  const UL = D.day_type === "typhoon" ? "平常週日" : "平常";
+  q(".kBaseLab").textContent = UL; q(".lgUsual").textContent = UL;
   const err = (+D.pred / +D.act - 1) * 100;
   q(".kErr").textContent = `預測${err >= 0 ? "多" : "少"} ${Math.abs(err).toFixed(1)}%`;
-  q(".dtake").textContent = `這天實際是平常的 ${Math.round(+D.act / +D.base * 100)}%；${D.day_type === "typhoon" ? "颱風模型" : "預測模型"}前一晚預測 ${w(D.pred)} 萬，跟實際差 ${Math.abs(err).toFixed(0)}%。`;
+  q(".dtake").textContent = `這天實際是${UL}的 ${Math.round(+D.act / +D.base * 100)}%；${D.day_type === "typhoon" ? "颱風模型" : "預測模型"}前一晚預測 ${w(D.pred)} 萬，跟實際差 ${Math.abs(err).toFixed(0)}%。`;
 
   // hourly chart (native SVG, service order 05 .. 23, 00, 01)
   const el = q(".dchart"); el.replaceChildren();
   const arr = (s) => String(s || "").split(" ").map((v) => (v === "" ? null : +v));
   const ser = [[arr(D.h_act), "var(--color-fg)", "", 2.5, "實際"], [arr(D.h_pred), "var(--cds-chart-status-critical)", "", 2, "預測"],
-               [arr(D.h_base), "var(--color-fg-muted)", "6 4", 1.5, "平常"]];
+               [arr(D.h_base), "var(--color-fg-muted)", "6 4", 1.5, UL]];
   const NS = "http://www.w3.org/2000/svg";
   const mk = (tag, attrs, style) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([a, v]) => e.setAttribute(a, v)); Object.assign(e.style, style || {}); return e; };
   const W = Math.max(300, el.clientWidth || 600), H = 240, L = 52, R = 10, T = 10, B = 28, N = 21;
@@ -1214,7 +1250,7 @@ window.efDayBlock = (root, date, opts) => {
   const hasEv = rows.some((r) => +r.ev_pred > 0 || +r.ev_act > 0);
   const sw = q(".evsw"), on = q(".evon");
   sw.hidden = sim || !hasEv;
-  if (!sw.dataset.wired) { sw.dataset.wired = "1"; on.addEventListener("change", () => efDayBlock(root, root.dataset.date, opts)); }
+  if (!sw.dataset.wired) { sw.dataset.wired = "1"; on.addEventListener("change", () => { const h = root._room ? root._room.hour : null; efDayBlock(root, root.dataset.date, opts); if (h != null) efRoomHour(root, h); }); }
   root.dataset.date = date;
   const key = hasEv && !on.checked ? "act_model_only" : "act_pred", ckey = key === "act_pred" ? "conc_pred" : null;
   const lines = [...new Set(rows.map((r) => r.line))];
@@ -1224,7 +1260,7 @@ window.efDayBlock = (root, date, opts) => {
   efOrder.forEach((h, i) => { const c = document.createElement("span"); c.className = "gh"; c.textContent = i % 2 === 0 ? (h < 5 ? "翌" : "") + String(h).padStart(2, "0") : ""; hdr.appendChild(c); });
   grid.appendChild(hdr);
   const gtip = q(".gtip") || (() => { const x = document.createElement("div"); x.className = "tip gtip"; x.hidden = true; q(".lgridwrap").appendChild(x); return x; })();
-  const actTxt = (a, c) => (+a > 0 ? `加開 ${a} 班${c ? "（活動人潮，15 分鐘內）" : ""}` : +a < 0 ? `少開 ${-a} 班` : "照平常");
+  const actTxt = (a, c, f, w) => (f ? (+a > 0 ? `加開 ${a} 班/時，已到上限` : "已是最密班距") + `，仍約 ${efFmt(+w)} 人要排隊` : +a > 0 ? `加開 ${a} 班/時${c ? `（活動人潮以 ${efConc()} 分鐘集中計）` : ""}` : +a < 0 ? `少開 ${-a} 班/時` : "照平常");
   let same = 0, n = 0, addA = 0, addP = 0;
   const headline = [];
   lines.forEach((ln) => {
@@ -1233,15 +1269,17 @@ window.efDayBlock = (root, date, opts) => {
     const nm = document.createElement("span"); nm.className = "gname"; nm.append(efBadge(ln), " " + ln.replace("線", "")); row.appendChild(nm);
     rs.forEach((r) => {
       const P = +r[key], A = +r.act_act;
-      n++; if (Math.sign(P) === Math.sign(A)) same++; if (A > 0) { addA++; if (P > 0) addP++; }
-      const c = document.createElement("span");
       const spc = efStopTxt(r.stop_pred, r.stop_frac_pred, P), sac = efStopTxt(r.stop_act, r.stop_frac_act, A);
-      c.className = "gc " + (spc ? "stop" : P > 0 ? "add" : P < 0 ? "light" : "keep") + (Math.sign(P) !== Math.sign(A) || !!spc !== !!sac ? " miss" : "");
-      if (spc) c.textContent = "停"; else if (P > 0) c.textContent = "+" + P; else if (P < 0) c.textContent = "−" + (-P);
+      const miss = Math.sign(P) !== Math.sign(A) || !!spc !== !!sac;   // the white frame: same condition as the count
+      n++; if (!miss) same++; if (A > 0) { addA++; if (P > 0) addP++; }
+      const c = document.createElement("span");
+      const FP = key === "act_pred" && +r.full_pred > 0;
+      c.className = "gc " + (spc ? "stop" : P > 0 || FP ? "add" : P < 0 ? "light" : "keep") + (FP ? " full" : "") + (miss ? " miss" : "");
+      if (spc) c.textContent = "停"; else if (P > 0) c.textContent = "+" + P; else if (FP) c.textContent = "滿"; else if (P < 0) c.textContent = "−" + (-P);
       c.addEventListener("pointerenter", (ev) => {
-        const lines_ = [`${ln}　${efHH(r.hour)}`, `依預測：${spc ? spc.big + "（" + spc.list + "），" + spc.rest : actTxt(P, ckey && +r[ckey])}`,
-          `依實際人數：${sac ? sac.big.replace("預計", "") + "（" + sac.list + "），" + sac.rest : actTxt(A, +r.conc_act)}`,
-          `最擠一段：預測 ${efFmt(r.load_pred)}／實際 ${efFmt(r.load_act)}／平常 ${efFmt(r.load_usual)} 人/時`];
+        const lines_ = [`${ln}　${efHH(r.hour)}`, `依預測：${spc ? spc.big + "（" + spc.list + "），" + spc.rest : actTxt(P, ckey && +r[ckey], key === "act_pred" && +r.full_pred, r.wait_pred)}`,
+          `依實際人數：${sac ? sac.big.replace("預計", "") + "（" + sac.list + "），" + sac.rest : actTxt(A, +r.conc_act, +r.full_act, r.wait_act)}`,
+          `最擠一段：預測 ${efFmt(r.load_pred)}／實際 ${efFmt(r.load_act)}／${efUsualLab(date)} ${efFmt(r.load_usual)} 人/時`];
         gtip.replaceChildren(...lines_.map((x) => { const d = document.createElement("div"); d.textContent = x; return d; }));
         gtip.hidden = false;
         const wb = q(".lgridwrap").getBoundingClientRect(), cb = c.getBoundingClientRect();
@@ -1297,7 +1335,7 @@ window.efDayBlock = (root, date, opts) => {
   }
   if (sim) {
     q(".dheadline").textContent = q(".dheadline").textContent.replace("依前一晚的預測", "加上活動後");
-    q(".dplannote").textContent = "試算 = 這天前一晚的預測，加上過去同類活動多出的人；活動人潮以集中 15 分鐘計。沒有「實際答案」可以對照。";
+    q(".dplannote").textContent = `試算 = 這天前一晚的預測，加上過去同類活動多出的人；活動人潮以集中 ${efConc()} 分鐘計。沒有「實際答案」可以對照。`;
   }
   efRoom(root, date, rows, key, ckey, sim ? opts : null);
 
@@ -1431,8 +1469,8 @@ window.efNetMapBuild = (root) => {
     heat.addEventListener("pointermove", (ev) => {
       const st = root._room, h = st.hour, v = ln._v || {};
       const lines = [`${r.from} → ${r.to}（${r.line}）　${efHH(h)}${v.stop ? "　預計停駛（兩端車站預測 0 人）" : ""}`,
-        st.sim ? `這天預測 ${efFmt(v.base)} ＋ 活動多 ${efFmt(v.pred - v.base)} ＝ ${efFmt(v.pred)} 人/時` : `依預測 ${efFmt(v.pred)}／實際 ${efFmt(v.act)}／平常 ${efFmt(v.usual)} 人/時`,
-        (v.peak > 0 ? `活動人潮集中在 15 分鐘內，尖峰換算每小時多 ${efFmt(v.peak)} 人` : ""),
+        st.sim ? `這天預測 ${efFmt(v.base)} ＋ 活動多 ${efFmt(v.pred - v.base)} ＝ ${efFmt(v.pred)} 人/時` : `依預測 ${efFmt(v.pred)}／實際 ${efFmt(v.act)}／${efUsualLab(st.date)} ${efFmt(v.usual)} 人/時`,
+        (v.peak > 0 ? `活動人潮集中在 ${efConc()} 分鐘內，尖峰換算每小時多 ${efFmt(v.peak)} 人` : ""),
         `現有班次載得下 ${efFmt(v.cap)} 人/時 → ${st.view === "act" ? "實際" : "預測"}用掉 ${efPctTxt(v.u)}`].filter(Boolean);
       tip.replaceChildren(...lines.map((x) => { const d = document.createElement("div"); d.textContent = x; return d; }));
       tip.hidden = false;
@@ -1523,7 +1561,7 @@ window.efRoomHour = (root, hour, scroll) => {
     const big = document.createElement("div"); big.className = "lstate"; big.textContent = sp ? sp.big : txt(P);
     const sub = document.createElement("div"); sub.className = "lsub";
     sub.textContent = sp ? `停駛：${sp.list}；${sp.rest}（高架或平面段，預測 0 人）`
-      : (P > 0 && st.ckey && +r[st.ckey] ? `活動人潮集中在 ${st.sim ? efConc() : 15} 分鐘內；` : "") + `最擠一段 ${efFmt(r.load_pred)} 人/時（平常 ${efFmt(r.load_usual)}）`;
+      : (P > 0 && st.ckey && +r[st.ckey] ? `活動人潮集中在 ${st.sim ? efConc() : 30} 分鐘內；` : "") + `最擠一段 ${efFmt(r.load_pred)} 人/時（${st.sim ? "平常" : efUsualLab(st.date)} ${efFmt(r.load_usual)}）`;
     const ans = document.createElement("div"); ans.className = "lans" + (Math.sign(P) !== Math.sign(A) || !!sp !== !!sa ? " diff" : ""); ans.hidden = st.sim;
     ans.textContent = `依實際人數：${sa ? sa.big.replace("預計", "") + "，" + sa.rest : txt(A)}`;
     card.append(h, big, sub, ans); return card;
@@ -1573,14 +1611,14 @@ window.efSimBuild = (D) => {
         if (e > v) { v = e; B = segs[h].base[i]; x = segs[h].pred[i] - B; vi = i; }
       });
       const ref = usualOf.has(ln + "|" + h) ? usualOf.get(ln + "|" + h) : Infinity;
-      const need = Math.ceil(v / cap), conc = x > 0;
-      const add = conc ? Math.ceil((v - sched * cap) * M / 60 / cap) : need - Math.floor(sched);
+      const conc = x > 0, k = efCapRule(ln, v, sched, cap, conc ? M : 0), need = k.need;
       const cut = Math.floor(sched - Math.max(need, Math.ceil(light)));
       const okLight = cut >= 1 && (v <= 0.6 * ref || (D && D.day_type === "typhoon")) && ![5, 0, 1].includes(h);   // typhoon: no 60 % condition
-      const a = need > sched ? Math.max(add, 1) : okLight ? -cut : 0;
-      if (a > 0) cards.push({ line: ln, hour: h, need: a, hw, worst: vi, u: v / (sched * cap), ev: x > 0, over: over.map((o) => o.i) });
+      const a = need > sched ? k.add : okLight ? -cut : 0;
+      if (a > 0 || k.full) cards.push({ line: ln, hour: h, need: a, hw, worst: vi, u: v / (sched * cap), ev: x > 0, over: over.map((o) => o.i), full: k.full, wait: k.wait });
       rows.push({ line: ln, hour: h, sched, cap: c, load_pred: Math.round(B + x), load_usual: isFinite(ref) ? Math.round(ref) : null, load_act: Math.round(B + x),
-                  act_pred: a, act_act: a, act_model_only: a, conc_pred: conc && a > 0 ? 1 : 0, conc_act: 0, ev_pred: Math.round(x), ev_act: 0 });
+                  act_pred: a, act_act: a, act_model_only: a, conc_pred: conc && a > 0 ? 1 : 0, conc_act: 0, ev_pred: Math.round(x), ev_act: 0,
+                  full_pred: k.full ? 1 : 0, wait_pred: Math.round(k.wait), full_act: k.full ? 1 : 0, wait_act: Math.round(k.wait) });
     });
   });
   const ty = efTypeOf(efState.type), ty2 = efState.type2 && efState.type2 !== efState.type ? efTypeOf(efState.type2) : null;

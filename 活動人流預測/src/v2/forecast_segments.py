@@ -51,7 +51,11 @@ TRAIN_MONTHS = ["202409", "202410"]
 FULL = 0.8                                     # count a train as full at 80 % of its design load
 LIGHT_SHARE = 0.6                              # "clearly light": under 60 % of the usual load
 MIDDAY = np.array([h not in (0, 1, 5) for h in HOURS])   # first and last hours of service: never "thin out"
-CONC = 15                                      # an event's extra crowd arrives within 15 minutes (same as the planner)
+CONC = 30                                      # an event's extra crowd leaves within 30 minutes (same as the pages; 15 until 2026/12/17, 17bk)
+# the densest headway each line can run (minutes) = the densest Taipei Metro has actually run (17bh):
+# 板南 2 (weekday peak toward 南港展覽館), 淡水信義 3 (New Year's Eve, overlap section), 文湖 80 s (weekday peak /
+# New Year's Eve); 中和新蘆 / 松山新店 / 環狀: no published figure found -> our own densest weekday headway (估計)
+MAX_HW = {"板南線": 2.0, "淡水信義線": 3.0, "文湖線": 80 / 60, "中和新蘆線": 2.5, "松山新店線": 3.0, "環狀線": 5.0}
 MIN_PAST = 3                                   # earlier events of a type needed before its extra is used
 # the page's representative days (keep in step with efCases / efDayChips in index.html)
 DETAIL_DAYS = {"2026-07-20", "2026-08-18", "2026-10-28", "2026-10-29", "2026-01-16", "2026-04-18", "2026-03-01",
@@ -296,16 +300,18 @@ def main():
                 j = V[:, m].argmax(axis=1)                               # the line's busiest segment each hour
                 v = V[:, m][np.arange(len(HOURS)), j]
                 cc = conc[key][:, m][np.arange(len(HOURS)), j]
-                need = np.ceil(v / (c * FULL))
-                # extra trains: an event crowd only lasts CONC minutes -> count the trains within that window
-                # (= the planner's 約加開); otherwise per hour
-                add = np.where(cc, np.ceil((v - sched * c * FULL) * CONC / 60 / (c * FULL)), need - np.floor(sched))
+                need = np.ceil(v / (c * FULL))     # trains per hour at the busiest rate (an event: its CONC-minute rate)
+                # extra trains per hour, at most up to the line's densest headway (17bh); above it the rest have to queue
+                top = np.maximum(60 / MAX_HW.get(ln, 2.0), sched)
+                add = np.ceil(np.minimum(need, top) - sched)
+                full = need > top
+                wait = np.where(full, (v - top * c * FULL) * np.where(cc, CONC / 60, 1.0), 0)   # people left on the platform
                 cut = np.floor(sched - np.maximum(need, np.ceil(light)))   # trains per hour we could leave out
                 # typhoon day-off: no 60 % condition (decided 2026/12/15) - the capacity check and the 12-min floor
                 # already keep enough trains, and the threshold only flipped hours near it (10/24)
                 ok_light = (cut >= 1) & ((v <= LIGHT_SHARE * ref) | (k == "typhoon")) & MIDDAY
-                a = np.where(need > sched, np.maximum(add, 1), np.where(ok_light, -cut, 0))   # +N add / -N fewer / 0 keep
-                act[key], pk[key] = a, (v, cc)
+                a = np.where(need > sched, add, np.where(ok_light, -cut, 0))   # +N add / -N fewer / 0 keep (0 also when already at the densest)
+                act[key], pk[key] = a, (v, cc, full, wait)
                 dec[key].append(a)
             for i, h in enumerate(HOURS):
                 plan.append({"date": d, "line": ln, "hour": h, "sched": round(float(sched[i]), 1), "light": round(float(light[i]), 1),
@@ -315,6 +321,8 @@ def main():
                              "conc_pred": int(pk["model_ev"][1][i]), "conc_act": int(pk["act"][1][i]),
                              "act_pred": int(act["model_ev"][i]), "act_act": int(act["act"][i]),
                              "act_model_only": int(act["model"][i]),
+                             "full_pred": int(pk["model_ev"][2][i]), "wait_pred": int(round(pk["model_ev"][3][i])),
+                             "full_act": int(pk["act"][2][i]), "wait_act": int(round(pk["act"][3][i])),
                              "stop_pred": "、".join(dict.fromkeys(names[s] for e in np.flatnonzero(Sp[i] & m) for s in (sfrom[e], sto[e]))),
                              "stop_act": "、".join(dict.fromkeys(names[s] for e in np.flatnonzero(Sa[i] & m) for s in (sfrom[e], sto[e]))),
                              "stop_frac_pred": round(float(Sp[i][m].mean()), 2), "stop_frac_act": round(float(Sa[i][m].mean()), 2)})
