@@ -177,15 +177,43 @@ EXTRA_CSS = r"""
 .ef .m3bot input{flex:1}.ef .m3bot .m3tot{font-size:13px;color:#cfe6f7;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ef .m3bot button{font-size:13px;padding:6px 14px;border-radius:999px;border:0;background:#39d0ff;color:#04121c;font-weight:700;cursor:pointer;white-space:nowrap}
 .ef .m3tip{position:absolute;pointer-events:none;background:#0b141e;border:1px solid #2b4560;border-radius:8px;padding:6px 10px;font-size:12.5px;color:#e8f2fb;white-space:nowrap}
-.ef .console{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.4fr);gap:12px;margin:0;align-items:stretch;scroll-margin-top:64px}
+.ef .ctabs{display:flex;align-items:flex-end;gap:4px;margin:0;padding:0 4px;border-bottom:1px solid #22384f}
+.ef .ctabs button{font:inherit;font-size:15px;font-weight:700;color:#8ea3b8;background:#0b131c;border:1px solid #1c2d40;border-bottom:0;border-radius:10px 10px 0 0;padding:9px 20px;cursor:pointer;display:flex;align-items:baseline;gap:8px;margin-bottom:-1px}
+.ef .ctabs button:hover{color:#dce9f5}
+.ef .ctabs button[aria-selected="true"]{color:#04121c;background:#39d0ff;border-color:#39d0ff}
+.ef .ctabs button small{font-size:12px;font-weight:600;opacity:.85}
+.ef .ctabs button small.add{color:#ff4d6d}.ef .ctabs button[aria-selected="true"] small.add{color:#7a0018}
+.ef .ctabs .ctabhint{margin-left:auto;font-size:12px;color:var(--color-fg-muted);padding-bottom:8px}
+@media (max-width:640px){.ef .ctabs .ctabhint{display:none}.ef .ctabs button{padding:8px 12px;font-size:14px}}
+.ef .console > .card[hidden]{display:none!important}
+.ef .console > .card{border-top-left-radius:0}
+.ef .console{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;align-items:stretch;scroll-margin-top:64px}
 .ef .console .card{margin:0;padding:14px 16px;display:flex;flex-direction:column;min-width:0}
 .ef .console .mapcard::before{display:none}
 .ef .chead{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;min-height:40px}
 .ef .chead h3{margin:0;font-size:16px;letter-spacing:.02em}
 .ef .chead .csub{font-size:12px;color:var(--color-fg-muted);flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ef .console .clock{font-size:30px;margin-left:auto}
-.ef .console .netmap{flex:1;display:flex;align-items:center;justify-content:center;margin:4px 0}
+.ef .console .netmap{flex:1;display:flex;align-items:center;justify-content:center;margin:4px 0;min-width:0}
+.ef .console .netmap{position:relative}
+.ef .zoomc{position:absolute;right:6px;top:6px;display:flex;gap:4px;align-items:center;z-index:2}
+.ef .zoomc button{font:inherit;font-size:13px;font-weight:700;min-width:30px;height:28px;padding:0 8px;border-radius:7px;border:1px solid #2b4560;background:rgba(11,20,30,.9);color:#dce9f5;cursor:pointer}
+.ef .zoomc button:hover:not(:disabled){border-color:#39d0ff;color:#7fe3ff}.ef .zoomc button:disabled{opacity:.4;cursor:default}
+.ef .zoomc span{font-size:11.5px;color:var(--color-fg-muted);margin-left:4px;background:rgba(7,11,16,.7);padding:2px 6px;border-radius:5px}
+.ef .mbody{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:stretch}
+.ef .mside{display:flex;flex-direction:column;gap:12px;min-width:0;border-left:1px solid #1a2a3a;padding-left:16px}
+.ef .mside .mfoot{margin-top:auto}
+.ef .hot h4{margin:0 0 6px;font-size:13px;color:#cfe0ee;font-weight:700}.ef .hot h4 small,.ef .hot h4 span{font-weight:400;color:var(--color-fg-muted);font-size:11.5px;margin-left:4px}
+.ef .hot ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ef .hot li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;font-size:12.5px;padding:3px 6px;border-radius:6px;background:#0d1824}
+.ef .hot li .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e8f2fb}.ef .hot li .nm .code{margin-right:6px;transform:scale(.82);transform-origin:left center;vertical-align:middle}
+.ef .hot li .v{font-variant-numeric:tabular-nums;font-weight:700}
+.ef .hot li .bar{grid-column:1/-1;height:4px;border-radius:2px;background:#1a2a3a;overflow:hidden}.ef .hot li .bar i{display:block;height:100%}
+.ef .hotst li{cursor:pointer}.ef .hotst li:hover{background:#15263a}.ef .hotst li.sel{box-shadow:inset 0 0 0 1px #39d0ff}
+.ef .hot .ev{color:#ff6b8a;font-size:11px;margin-left:4px}
+@media (max-width:1000px){.ef .mbody{grid-template-columns:minmax(0,1fr)}.ef .mside{border-left:0;padding-left:0;border-top:1px solid #1a2a3a;padding-top:10px}}
 .ef .console .mfoot{display:flex;flex-direction:column;gap:8px;border-top:1px solid #1a2a3a;padding-top:10px}
+.ef .mside .mfoot{border-top:0;padding-top:0}
 .ef .console .player{margin:0;gap:10px}
 .ef .console .player .play{font-size:14px;padding:6px 16px;min-height:34px}
 .ef .console .maplegend{flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:0}
@@ -193,12 +221,15 @@ EXTRA_CSS = r"""
 .ef .console .maplegend .mk i{display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,214,102,.5);border:1px solid #ffd666;vertical-align:-1px;margin-right:4px}
 .ef .console .maplegend em{font-style:normal;color:#ff6b8a}
 .ef .opsboard .lgridwrap{padding:4px 6px 2px 0;position:relative}
+@media (min-width:1001px){.ef .opsboard .lgridwrap{overflow:visible}}   /* no inner scrollbar on desktop (a hover tip used to push one in) */
 .ef .opsboard .chartrow{position:relative}
 .ef .opsboard .nowbox{position:absolute;left:0;top:0;bottom:0;width:186px;display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:12.5px;color:var(--color-fg-muted);padding:0 0 10px}
 .ef .opsboard .nowbox .nh{font-size:12px;letter-spacing:.04em}
 .ef .opsboard .nowbox .nv{font-size:32px;font-weight:800;color:#7fe3ff;line-height:1.05;font-variant-numeric:tabular-nums}
 .ef .opsboard .nowbox .nv small{font-size:13px;margin-left:3px;color:var(--color-fg-muted)}
 .ef .opsboard .nowbox .nvs{color:#e8f2fb}
+.ef .opsboard .play2{font:inherit;font-size:14px;font-weight:700;padding:6px 16px;min-height:34px;border-radius:999px;border:0;background:#39d0ff;color:#04121c;cursor:pointer;white-space:nowrap}
+.ef .opsboard .clock2{font-size:26px;margin-left:4px}
 .ef .chead .clg{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--color-fg-muted)}
 .ef .chead .clg i{display:inline-block;width:18px;height:0;border-top:3px solid #39d0ff;vertical-align:middle;margin-right:5px}
 .ef .opsboard .nowbox .nlg{margin-top:auto;display:grid;gap:3px;font-size:11.5px}
@@ -266,18 +297,25 @@ __EXTRA__
     <div class="vmain"><div class="vq"></div><p class="dheadline"></p></div>
     <div class="kpis"></div>
   </div>
+  <div class="ctabs" role="tablist" aria-label="切換畫面"><button type="button" role="tab" data-t="map" aria-selected="true">路網地圖<small class="tb-map"></small></button><button type="button" role="tab" data-t="ops" aria-selected="false">每小時人數與各線班次<small class="tb-ops"></small></button><span class="ctabhint">兩頁看的是同一個小時，換頁不會重設</span></div>
   <div class="console" id="console">
     <div class="card mapcard">
-      <div class="chead"><h3>路網</h3><span class="csub">滑鼠移上去看數字，點車站看它一整天</span><span class="segtog vtog" role="group" aria-label="平面或立體"><button type="button" data-v="2d" aria-pressed="true" title="平面路網：線的粗細與顏色＝路段人數與擠的程度，圓點＝車站進站">2D</button><button type="button" data-v="3d" aria-pressed="false" title="立體路網：每個路段一道牆，高度＝路段上的人數，顏色＝用掉現有班次容量的比例；可拖曳旋轉">3D</button></span><button type="button" class="b3d" title="全畫面 3D">⛶ 全畫面</button><span class="clock">--:--</span></div>
+      <div class="chead"><h3>路網</h3><span class="csub">滑鼠移上去看數字，點車站＝「每小時人數與各線班次」改看這一站</span><span class="segtog vtog" role="group" aria-label="平面或立體"><button type="button" data-v="2d" aria-pressed="true" title="平面路網：線的粗細與顏色＝路段人數與擠的程度，圓點＝車站進站">2D</button><button type="button" data-v="3d" aria-pressed="false" title="立體路網：每個路段一道牆，高度＝路段上的人數，顏色＝用掉現有班次容量的比例；可拖曳旋轉">3D</button></span><button type="button" class="b3d" title="全畫面 3D">⛶ 全畫面</button><span class="clock">--:--</span></div>
+      <div class="mbody">
       <div class="netmap" role="img" aria-label="各路段人數與現有班次容量的比例、各站進站人數"></div>
-      <div class="m3in" hidden></div>
+      <div class="mside">
+        <div class="hot"><h4>這個小時最擠的路段 <span class="hoth"></span></h4><ol class="hotsg"></ol></div>
+        <div class="hot"><h4>進站最多的車站 <small>點一下看整天</small></h4><ol class="hotst"></ol></div>
       <div class="mfoot">
         <div class="player"><button type="button" class="play">▶ 播放一天</button><input type="range" class="hr" min="0" max="20" step="1" aria-label="時段"></div>
         <div class="maplegend"><span>路段</span><span class="ramp"></span><span>很空 → <b>載不下</b>，越粗人越多</span><span class="mk"><i></i>車站進站，越大越多（<em>粉紅</em>＝有活動）</span><span class="lg3">3D：牆的高度＝路段上的人數，顏色同左；拖曳旋轉、滾輪縮放、滑到牆頂看數字</span></div>
       </div>
+      </div>
+      </div>
+      <div class="m3in" hidden></div>
     </div>
-    <div class="card opsboard">
-      <div class="chead"><h3 class="dtitle">全網每小時進站 ＋ 各線班次</h3><button type="button" class="selx" hidden title="回到全網">✕ 回到全網</button><span class="clg"></span></div>
+    <div class="card opsboard" hidden>
+      <div class="chead"><h3 class="dtitle">全網每小時進站 ＋ 各線班次</h3><button type="button" class="selx" hidden title="回到全網">✕ 回到全網</button><button type="button" class="play play2" title="從現在這個小時一路播到深夜；也可以按空白鍵">▶ 播放一天</button><span class="clock clock2">--:--</span><span class="clg"></span></div>
       <div class="lgridwrap">
         <div class="chartrow"><div class="nowbox"></div><div class="dchart2" role="img" aria-label="全網每小時進站的預測、合理範圍與平常"></div></div>
         <div class="lgrid"></div>
@@ -371,7 +409,7 @@ __EXTRA__
   // ---------- inputs
   TYPES.forEach((t) => { const o = document.createElement("option"); o.value = t.type; o.textContent = `${t.label}（過去 ${t.days} 場）`; $("fEv").appendChild(o); });
   ST.forEach((s) => { const o = document.createElement("option"); o.value = s; $("stList").appendChild(o); });
-  const state = { date: "2026-11-18", kind: null, ty: "none", ev: "", start: "", att: null, hour: 5, sel: null };
+  const state = { date: "2026-11-18", kind: null, ty: "none", ev: "", start: "", att: null, hour: 5, sel: null, tab: "map" };
   $("fDate").value = state.date;
   const calOf = (d) => CAL.get(d) || null;
   const calKind = (d) => { const c = calOf(d); if (c) return c.off ? "off" : "work"; return new Date(d + "T00:00").getDay() % 6 === 0 ? "off" : "work"; };
@@ -604,6 +642,9 @@ __EXTRA__
   }
   // network map: same drawing as the dispatch page (halo + heat + flowing dots, station dots, a few names)
   let MAP = null;
+  // 2D zoom: s = scale, (cx, cy) = the point of the whole-network drawing shown at the box centre.
+  // Zooming re-draws the map at the new scale (lines, circles and names keep their size), so the centre really spreads out.
+  const ZM = { s: 1, cx: null, cy: null };
   function buildMap(hT) {
     const el = q(".netmap");
     const W = Math.max(300, el.clientWidth || 560), Hh = Math.round(hT || Math.min(W * 0.92, Math.max(340, window.innerHeight - 220)));
@@ -612,12 +653,19 @@ __EXTRA__
     const NSV = "http://www.w3.org/2000/svg";
     const mk = (tag, attrs, style) => { const x = document.createElementNS(NSV, tag); Object.entries(attrs).forEach(([a, v]) => x.setAttribute(a, v)); Object.assign(x.style, style || {}); return x; };
     const S = SEGS.map((r) => ({ ...r, fx: +r.fx, fy: +r.fy, tx: +r.tx, ty: +r.ty }));
-    const xs = S.flatMap((r) => [r.fx, r.tx]), ys = S.flatMap((r) => [r.fy, r.ty]), k = Math.cos(25.05 * Math.PI / 180);
+    const k = Math.cos(25.05 * Math.PI / 180);
+    const xs = S.flatMap((r) => [r.fx, r.tx]), ys = S.flatMap((r) => [r.fy, r.ty]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const sc = Math.min((W - 24) / ((x1 - x0) * k), (Hh - 24) / (y1 - y0));
     const ox = (W - (x1 - x0) * k * sc) / 2, oy = (Hh - (y1 - y0) * sc) / 2;      // centre the network in the box
-    const px = (x) => ox + (x - x0) * k * sc, py = (y) => oy + (y1 - y) * sc;
-    const svg = mk("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }); el.appendChild(svg);
+    if (ZM.cx == null || ZM.s <= 1) { ZM.s = 1; ZM.cx = W / 2; ZM.cy = Hh / 2; }
+    const hw = W / 2 / ZM.s, hh2 = Hh / 2 / ZM.s;                                   // keep the view on the network
+    ZM.cx = Math.max(hw, Math.min(W - hw, ZM.cx)); ZM.cy = Math.max(hh2, Math.min(Hh - hh2, ZM.cy));
+    const px = (x) => W / 2 + (ox + (x - x0) * k * sc - ZM.cx) * ZM.s, py = (y) => Hh / 2 + (oy + (y1 - y) * sc - ZM.cy) * ZM.s;
+    const svg = mk("svg", { viewBox: `0 0 ${W} ${Hh}`, height: Hh }, { overflow: "hidden", touchAction: "none", cursor: ZM.s > 1 ? "grab" : "default" }); el.appendChild(svg);
+    const zc = document.createElement("div"); zc.className = "zoomc";
+    zc.innerHTML = `<button type="button" data-z="in" title="放大">＋</button><button type="button" data-z="out" title="縮小"${ZM.s > 1 ? "" : " disabled"}>－</button><button type="button" data-z="city" title="放大到市中心">市中心</button><button type="button" data-z="all" title="看全部路網"${ZM.s > 1 ? "" : " disabled"}>全部</button><span>${ZM.s > 1 ? "拖曳移動・" : ""}滾輪縮放</span>`;
+    el.appendChild(zc);
     S.filter((r) => r.seg < S.length / 2).forEach((r) => svg.appendChild(mk("line", { x1: px(r.fx), y1: py(r.fy), x2: px(r.tx), y2: py(r.ty) },
       { stroke: "#3a5068", strokeOpacity: 0.35, strokeWidth: 8, strokeLinecap: "round" })));
     const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; el.appendChild(tip);
@@ -649,10 +697,34 @@ __EXTRA__
     const dots = mk("g", {}, { pointerEvents: "none" });
     deg.forEach((ls, n) => { const [cx, cy] = pts.get(n);
       dots.appendChild(mk("circle", { cx, cy, r: ls.size > 1 ? 4.2 : 2.4 }, { fill: "#070b10", stroke: ls.size > 1 ? "#e8f2fb" : "#9fb4c8", strokeWidth: ls.size > 1 ? 1.8 : 1.2 })); });
-    ["台北車站", "國父紀念館", "市政府", "南港展覽館", "西門", "淡水", "動物園", "板橋", "忠孝復興", "台北小巨蛋", "新店", "蘆洲"].filter((n) => pts.has(n)).forEach((n) => {
-      const rt = pts.get(n)[0] + 6 + n.length * 11.5 > W;              // keep names near the right edge inside the box
-      const t = mk("text", { x: pts.get(n)[0] + (rt ? 4 : 6), y: pts.get(n)[1] + (rt ? 16 : -5), "text-anchor": rt ? "end" : "start" }, { fill: "#9fb4c8", fontSize: "11px", paintOrder: "stroke", stroke: "#070b10", strokeWidth: 3, pointerEvents: "none" });
-      t.textContent = n; svg.appendChild(t); });
+    // station names: most important first; each tries a few spots around its dot and takes the first one that
+    // overlaps no name already placed (and stays in the box); a name with no free spot is left out
+    // (names go in their own layer drawn above the station bubbles; first try spots that also cover no other station,
+    //  then — only for 台北車站/市政府/西門/南港展覽館 — any spot clear of other names; a thin tick joins name and dot)
+    const placed = [], lg = mk("g", {}, { pointerEvents: "none" }), CAND = [["start", 8, -6], ["start", 8, 14], ["end", -8, -6], ["end", -8, 14], ["middle", 0, -10], ["middle", 0, 20]];
+    const hit = (b, p) => b.l < p.r && b.r > p.l && b.t < p.b && b.b > p.t;
+    ["台北車站", "市政府", "西門", "淡水", "南港展覽館", "動物園", "新店", "板橋", "蘆洲", "台北小巨蛋", "忠孝復興", "國父紀念館"].filter((n) => pts.has(n)).forEach((n, rank) => {
+      const [cx, cy] = pts.get(n), w = n.length * 12 + 6;
+      const others = [...pts].filter(([m]) => m !== n).map(([, [x, y]]) => ({ l: x - 4, r: x + 4, t: y - 4, b: y + 4 }));
+      const tryAt = (strict) => {
+        for (const [an, dx, dy] of CAND) {
+          const x = cx + dx, y = cy + dy, l = an === "start" ? x - 3 : an === "end" ? x - w + 3 : x - w / 2, b = { l, r: l + w, t: y - 12, b: y + 4 };
+          if (b.l < 2 || b.r > W - 2 || b.t < 2 || b.b > Hh - 2) continue;
+          if (placed.some((p) => hit(b, p))) continue;
+          if (strict && others.some((p) => hit(b, p))) continue;
+          return { an, x, y, b };
+        }
+        return null;
+      };
+      const s = tryAt(true) || (rank < 3 || n === "南港展覽館" ? tryAt(false) : null);   // minor names: only where they cover no other station
+      if (!s) return;
+      placed.push(s.b);
+      const nx = Math.max(s.b.l, Math.min(cx, s.b.r)), ny = Math.max(s.b.t, Math.min(cy, s.b.t + 16));
+      lg.appendChild(mk("line", { x1: cx, y1: cy, x2: nx, y2: ny }, { stroke: "#dce9f5", strokeWidth: 1, strokeOpacity: 0.8 }));
+      lg.appendChild(mk("rect", { x: s.b.l, y: s.b.t, width: w, height: 16, rx: 3 }, { fill: "rgba(7,11,16,.78)", stroke: "#2a3d52", strokeWidth: 0.8 }));
+      const t = mk("text", { x: s.x, y: s.y, "text-anchor": s.an }, { fill: "#dce9f5", fontSize: "12px", fontWeight: 600 });
+      t.textContent = n; lg.appendChild(t);
+    });
     svg.appendChild(dots);
     // every station as a circle sized by its entries this hour (drawn by stationDots)
     const sd = mk("g", {}, {}); const stTip = tip;
@@ -670,12 +742,38 @@ __EXTRA__
       c.addEventListener("pointerleave", () => { stTip.hidden = true; });
       c.addEventListener("click", () => selectStation(i));
       sd.appendChild(c); return c; });
-    svg.appendChild(sd);
-    MAP = { W, H: Hh, paths, S, dots, sd, sdots };
+    svg.appendChild(sd); svg.appendChild(lg);
+    MAP = { W, H: Hh, paths, S, dots, sd, sdots, lg, pts };
   }
+  let zRaf = 0;
+  function zoomRedraw() { if (zRaf) return; zRaf = requestAnimationFrame(() => { zRaf = 0; const H0 = MAP.H; MAP = null; buildMap(H0); drawHour(); }); }
+  function zoomAt(f, mx, my) {                       // mx,my = box pixel that stays put
+    const W = MAP.W, Hh = MAP.H, s1 = Math.max(1, Math.min(6, ZM.s * f));
+    const bx = ZM.cx + (mx - W / 2) / ZM.s, by = ZM.cy + (my - Hh / 2) / ZM.s;
+    ZM.cx = bx - (mx - W / 2) / s1; ZM.cy = by - (my - Hh / 2) / s1; ZM.s = s1; zoomRedraw();
+  }
+  (function zoomInit() {
+    const el = q(".netmap"); let drag = null;
+    const local = (ev) => { const b = el.querySelector("svg").getBoundingClientRect(); return [(ev.clientX - b.left) * MAP.W / b.width, (ev.clientY - b.top) * MAP.H / b.height]; };
+    el.addEventListener("wheel", (ev) => { if (!MAP) return; ev.preventDefault(); const [mx, my] = local(ev); zoomAt(Math.exp(-ev.deltaY * 0.0015), mx, my); }, { passive: false });
+    el.addEventListener("dblclick", (ev) => { if (!MAP || ev.target.closest(".zoomc")) return; const [mx, my] = local(ev); zoomAt(1.8, mx, my); });
+    el.addEventListener("pointerdown", (ev) => { if (!MAP || ZM.s <= 1 || ev.button !== 0 || ev.target.closest(".zoomc")) return; drag = { x: ev.clientX, y: ev.clientY, cx: ZM.cx, cy: ZM.cy, moved: false }; });
+    window.addEventListener("pointermove", (ev) => { if (!drag) return; const b = el.querySelector("svg").getBoundingClientRect(), dx = (ev.clientX - drag.x) * MAP.W / b.width, dy = (ev.clientY - drag.y) * MAP.H / b.height;
+      if (Math.hypot(dx, dy) > 4) drag.moved = true; if (!drag.moved) return;
+      ZM.cx = drag.cx - dx / ZM.s; ZM.cy = drag.cy - dy / ZM.s; zoomRedraw(); });
+    window.addEventListener("pointerup", () => { if (drag && drag.moved) { el.dataset.dragged = "1"; setTimeout(() => delete el.dataset.dragged, 0); } drag = null; });
+    el.addEventListener("click", (ev) => { if (el.dataset.dragged) { ev.stopPropagation(); ev.preventDefault(); } }, true);   // a drag is not a click on a station
+    el.addEventListener("click", (ev) => { const b = ev.target.closest(".zoomc button"); if (!b || !MAP) return;
+      const z = b.dataset.z;
+      if (z === "in") zoomAt(1.6, MAP.W / 2, MAP.H / 2); else if (z === "out") zoomAt(1 / 1.6, MAP.W / 2, MAP.H / 2);
+      else if (z === "all") { ZM.s = 1; zoomRedraw(); }
+      else if (z === "city") { const c = MAP.pts.get("台北車站"), d = MAP.pts.get("市政府"); if (!c) return;   // frame 台北車站–市政府
+        const bx = ZM.cx + ((c[0] + (d ? d[0] : c[0])) / 2 - MAP.W / 2) / ZM.s, by = ZM.cy + ((c[1] + (d ? d[1] : c[1])) / 2 - MAP.H / 2) / ZM.s;
+        ZM.s = 2.6; ZM.cx = bx; ZM.cy = by; zoomRedraw(); } });
+  })();
   function drawHour() {
     const j = ORDER.indexOf(state.hour);
-    q(".clock").textContent = hh(state.hour);
+    document.querySelectorAll(".ef .clock").forEach((c) => { c.textContent = hh(state.hour); });
     q(".hr").value = j;
     document.querySelectorAll(".ef .gc").forEach((c) => c.classList.toggle("now", +c.dataset.h === state.hour));
     MAP.paths.forEach((ln, i) => {
@@ -685,7 +783,7 @@ __EXTRA__
       hz.style.stroke = utilColor(u); hl.style.stroke = utilColor(u);
       if (u > 0.8) { hz.parentNode.appendChild(hl); hz.parentNode.appendChild(hz); hz.parentNode.appendChild(ln); }
       hz.style.strokeOpacity = load > 50 ? 0.9 : 0;
-      hz.style.strokeWidth = (2 + 7 * Math.sqrt(Math.min(load, 45000) / 45000)).toFixed(1);
+      hz.style.strokeWidth = (2 + (ZM.s > 1.3 ? 7 : 5) * Math.sqrt(Math.min(load, 45000) / 45000)).toFixed(1);
       hl.style.strokeOpacity = load > 50 ? (u > 1 ? 0.45 : u > 0.8 ? 0.3 : 0.14) : 0;
       hl.style.strokeWidth = (+hz.style.strokeWidth * (u > 1 ? 3.2 : 2.4)).toFixed(1);
       ln.style.strokeOpacity = load > 300 ? 0.75 : 0;
@@ -695,7 +793,7 @@ __EXTRA__
     MAP.dots.parentNode.appendChild(MAP.dots);
     stationDots(j);
     dayCursor(); nowBox();
-    document.querySelectorAll(".ef .netmap text").forEach((x) => x.parentNode.appendChild(x));
+    MAP.lg.parentNode.appendChild(MAP.lg);                       // names stay on top of the bubbles
     document.querySelectorAll(".ef .lgrid .gname[data-ln]").forEach((nm) => {
       const ln = nm.dataset.ln, p = C.plan[ln][j], sg = SEGS[p.vi], kk = j * NE + p.vi, st = nm.querySelector(".gst");
       st.className = "gst " + (p.a > 0 || p.full ? "add" : p.a < 0 ? "light" : "keep");
@@ -705,6 +803,13 @@ __EXTRA__
       nm.title = sm.title;
       sm.title = `${ln} ${hh(state.hour)}：最擠一段 ${sg ? sg.from + "→" + sg.to : ""} ${fmt(p.base + p.x)} 人/時（合理範圍 ${fmt(C.sgLo[kk] + C.evLo[kk])}–${fmt(C.sgHi[kk] + C.evHi[kk])}）；現有每小時 ${p.sched.toFixed(1)} 班`;
     });
+    // side lists next to the map: the 5 tightest segments and the 5 busiest stations this hour
+    q(".hoth").textContent = hh(state.hour);
+    const hs = SEGS.map((s2, i) => { const p = C.plan[s2.line][j], kk = j * NE + i; return { s: s2, v: C.sg[kk] + C.evx[kk], u: (C.sg[kk] + C.evx[kk] * 4) / p.capHr, ev: C.evx[kk] }; })
+      .sort((a, b) => b.u - a.u).filter((r, i, a) => a.findIndex((x) => x.s.line === r.s.line && [x.s.from, x.s.to].sort().join() === [r.s.from, r.s.to].sort().join()) === i).slice(0, 5);
+    q(".hotsg").innerHTML = hs.map((r) => `<li title="${r.s.from}→${r.s.to}：${fmt(r.v)} 人/時，用掉現有班次容量 ${Math.round(r.u * 100)}%"><span class="nm">${badgeHTML(r.s.line)}${r.s.from}→${r.s.to}${r.ev > 0 ? '<span class="ev">活動</span>' : ""}</span><span class="v" style="color:${utilColor(r.u)}">${Math.round(r.u * 100)}%</span><span class="bar"><i style="width:${Math.min(100, r.u * 100).toFixed(0)}%;background:${utilColor(r.u)}"></i></span></li>`).join("");
+    const hst = ST.map((n, i) => ({ n, i, v: C.st[j * NS + i] + C.evst[j * NS + i], ev: C.evst[j * NS + i] })).sort((a, b) => b.v - a.v).slice(0, 5), hmx = hst[0] ? hst[0].v : 1;
+    q(".hotst").innerHTML = hst.map((r) => `<li data-i="${r.i}" class="${r.i === state.sel ? "sel" : ""}"><span class="nm">${r.n}${r.ev > 0 ? '<span class="ev">活動 +' + fmt(r.ev) + "</span>" : ""}</span><span class="v">${fmt(r.v)}</span><span class="bar"><i style="width:${(100 * r.v / hmx).toFixed(0)}%;background:${r.ev > 0 ? "#ff6b8a" : "#ffd666"}"></i></span></li>`).join("");
     // tables for this hour
     document.querySelector(".stHourLbl").textContent = hh(state.hour); document.querySelector(".sgHourLbl").textContent = hh(state.hour);
     const rows = ST.map((s2, i) => ({ s: s2, v: C.st[j * NS + i] + C.evst[j * NS + i], lo: C.stLo[j * NS + i] + C.evst[j * NS + i], hi: C.stHi[j * NS + i] + C.evst[j * NS + i], ev: C.evst[j * NS + i] })).sort((a, b) => b.v - a.v);
@@ -717,10 +822,11 @@ __EXTRA__
       sr.map((r) => `<tr><td class="l">${badgeHTML(r.s.line)} ${r.s.from}→${r.s.to}${r.ev > 0 ? ' <span class="badge b-ev">活動</span>' : ""}</td><td>${fmt(r.v)}</td><td>${fmt(r.lo)}–${fmt(r.hi)}</td><td style="color:${utilColor(r.u)}">${Math.round(r.u * 100)}%</td></tr>`).join("") + "</tbody>";
     if (M3.open) { m3target(); m3kick(); }
   }
+  q(".hotst").addEventListener("click", (ev) => { const li = ev.target.closest("li[data-i]"); if (li) { selectStation(+li.dataset.i); drawHour(); } });
   function stationDots(j) {
     const mx = Math.max(...ST.map((n, i) => C.st[j * NS + i] + C.evst[j * NS + i]), 1);
     MAP.sdots.forEach((c, i) => { if (!c) return; const v = C.st[j * NS + i] + C.evst[j * NS + i];
-      c.setAttribute("r", (1.5 + 9 * Math.sqrt(v / mx)).toFixed(1));
+      c.setAttribute("r", (1.5 + (ZM.s > 1.3 ? 9 : 6.5) * Math.sqrt(v / mx)).toFixed(1));   // slimmer at full view, where downtown is dense
       c.classList.toggle("sel", i === state.sel);
       c.style.fill = C.evst[j * NS + i] > 0 ? "rgba(255,107,138,.7)" : "rgba(255,214,102,.5)"; c.style.stroke = C.evst[j * NS + i] > 0 ? "#ff6b8a" : "#ffd666"; });
     MAP.sd.parentNode.appendChild(MAP.sd);
@@ -779,6 +885,7 @@ __EXTRA__
       <p class="muted"><b>限制</b>：沒有天氣（大雨會讓人變少）；颱風之間差很多，只能用過去的比例；2027 年行事曆是推定的，政府公告後要更新；超過一年（2027/11 以後）的日子，歷史推估的季節調整會延續過去兩三年的成長（例：2023→2026 年 10 月的平日人數約每年 +3%），這部分沒有辦法測試；沒有北流、林口等場地；同一天兩場以上的活動只算一場；新站（廣慈/奉天宮）的歷史很短；離 2026/10/31 越遠越不準，見「準不準」。</p>`;
   }
   function drawDayChart() {
+    if (q(".opsboard").hidden) return;           // measured against the grid: drawn when its tab is shown
     const el = q(".dchart2"), lg = q(".lgrid"), gb = lg.getBoundingClientRect();
     const cells = lg.querySelectorAll(".grow:not(.ghdr) .gc"), c0 = cells[0].getBoundingClientRect(), cN = cells[H - 1].getBoundingClientRect();
     const W = Math.max(300, Math.round(gb.width)), Hh = Math.round(Math.max(150, Math.min(250, window.innerHeight * 0.26))), padT = 8, padB = 4, cw = c0.width;
@@ -908,7 +1015,8 @@ __EXTRA__
   // one canvas, shown either inside the map card (2D/3D switch) or full screen (17bj)
   const m3in = q(".m3in"), m3tip = m3el.querySelector(".m3tip");
   function m3place() {                      // the inline canvas covers the 2D map's box
-    const nm = q(".netmap"); m3in.style.top = nm.offsetTop + "px"; m3in.style.height = nm.offsetHeight + "px";
+    const nm = q(".netmap").getBoundingClientRect(), mc = q(".mapcard").getBoundingClientRect();   // place over the map only, measured against the card
+    m3in.style.top = (nm.top - mc.top) + "px"; m3in.style.height = nm.height + "px"; m3in.style.left = (nm.left - mc.left) + "px"; m3in.style.right = "auto"; m3in.style.width = nm.width + "px";
   }
   function m3mode(mode) {                   // "2d" | "inline" | "full"
     const was = M3.mode || "2d"; M3.mode = mode; M3.open = mode !== "2d";
@@ -948,20 +1056,18 @@ __EXTRA__
   window.addEventListener("resize", () => { if (M3.mode === "inline") m3place(); if (M3.open) m3kick(); });
 
   let timer = null;
-  const playLabel = (t) => { q(".play").textContent = t; m3el.querySelector(".m3play").textContent = t; };
+  const playLabel = (t) => { document.querySelectorAll(".ef .play").forEach((b) => { b.textContent = t; }); m3el.querySelector(".m3play").textContent = t; };
   function stop() { if (timer) { clearInterval(timer); timer = null; } playLabel("▶ 播放一天"); }
-  function fitMap() {
-    const mc = q(".mapcard"), ops = q(".opsboard"), el = q(".netmap");
-    if (getComputedStyle(q(".console")).gridTemplateColumns.split(" ").length < 2) { if (MAP && MAP.H !== Math.round(Math.min(el.clientWidth * 0.92, 2000))) { MAP = null; buildMap(el.clientWidth * 0.92); drawHour(); } return; }
-    const other = mc.getBoundingClientRect().height - el.getBoundingClientRect().height;
-    el.replaceChildren();                       // measure the board without the map stretching the row
-    const target = Math.max(320, Math.round(ops.getBoundingClientRect().height - other - 8));
-    MAP = null; buildMap(target); drawHour();
+  function fitMap() {                          // the map has its own row now: height from its width, 480–720 px
+    const el = q(".netmap"); el.replaceChildren(); MAP = null;
+    const w = el.clientWidth || 560, one = getComputedStyle(q(".mbody")).gridTemplateColumns.split(" ").length < 2;
+    const top = el.getBoundingClientRect().top + window.scrollY;   // map + card fit in one screen below the tabs
+    buildMap(Math.round(one ? w * 0.95 : Math.max(440, Math.min(720, w * 0.95, window.innerHeight - top - 24)))); drawHour();
     if (M3.mode === "inline") { m3place(); m3kick(); }
   }
   function setHour(h) { state.hour = h; drawHour(); }
   // a new question starts at the busiest hour, so the first number shown is the one that matters (17bf)
-  function redraw(toPeak = true) { pend(false); C = compute(); drawInputs(); drawSource(); drawBoard(); drawGrid(); drawDayChart(); if (toPeak && !timer) state.hour = ORDER[PEAK]; drawHour(); }
+  function redraw(toPeak = true) { pend(false); C = compute(); drawInputs(); drawSource(); drawBoard(); drawGrid(); drawDayChart(); tabBadges(); if (toPeak && !timer) state.hour = ORDER[PEAK]; drawHour(); }
 
   // the panel works like a query form (17bi): a change marks the 查詢 button, the results change when it is pressed
   const pend = (on) => { const g = q(".qgo"); g.classList.toggle("pend", on); g.textContent = on ? "條件改了，按這裡查詢" : "查 詢"; q(".qpend").hidden = !on; };
@@ -983,13 +1089,26 @@ __EXTRA__
   $("fFind").addEventListener("input", (e) => { if (ST.includes(e.target.value)) findSt(); if (!e.target.value) selectStation(null); });
   q(".selx").addEventListener("click", () => selectStation(null));
   q(".hr").addEventListener("input", (e) => { stop(); setHour(ORDER[+e.target.value]); });
-  q(".play").addEventListener("click", () => {
+  const playClick = () => {
     if (timer) { stop(); return; }
     let i = ORDER.indexOf(state.hour); if (i < 0 || i >= H - 1) i = -1;
     playLabel("❚❚ 暫停");
     timer = setInterval(() => { i++; if (i >= H) { stop(); setHour(ORDER[0]); return; } setHour(ORDER[i]); }, 550);
-  });
-  let rsz = 0; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => { drawDayChart(); fitMap(); drawHour(); }, 120); });
+  };
+  document.querySelectorAll(".ef .play").forEach((b) => b.addEventListener("click", playClick));
+  // two tabs share one card slot: the map, or the hourly chart + line board (17bp)
+  function showTab(t) {
+    state.tab = t;
+    document.querySelectorAll(".ef .ctabs [data-t]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.t === t)));
+    q(".mapcard").hidden = t !== "map"; q(".opsboard").hidden = t !== "ops";
+    if (t === "map") fitMap(); else { drawGrid(); drawDayChart(); drawHour(); }
+  }
+  function tabBadges() {
+    let n = 0, f = 0; Object.values(C.plan).forEach((arr) => arr.forEach((p) => { if (p.full) f++; else if (p.a > 0) n++; }));
+    const b = q(".tb-ops"); b.textContent = f ? `${n + f} 格加開・${f} 格已滿` : n ? `${n} 格加開` : "照平常"; b.className = "tb-ops" + (n + f ? " add" : "");
+  }
+  document.querySelectorAll(".ef .ctabs [data-t]").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.t)));
+  let rsz = 0; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => { if (state.tab === "ops") drawDayChart(); else fitMap(); drawHour(); }, 120); });
   buildMap(); drawMethod(); drawEval(); redraw(); fitMap();
   window.FDstate = state; window.FDcompute = () => C;
   window.FDset = (o) => { Object.assign(state, o); $("fDate").value = state.date; $("fTy").value = state.ty; $("fEv").value = state.ev; redraw(!("hour" in o)); return C; };
