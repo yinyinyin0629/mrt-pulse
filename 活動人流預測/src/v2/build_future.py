@@ -271,6 +271,22 @@ __EXTRA__
 <body>
 <div class="ef-wrap">
 <div class="ef" data-read lang="zh-Hant">
+  <div class="boot" aria-hidden="true">
+    <div class="door l"><i></i></div><div class="door r"><i></i></div>
+    <div class="boot-in">
+      <div class="b-badges"><span style="--c:#c48c31">BR</span><span style="--c:#e3002c">R</span><span style="--c:#008659">G</span><span style="--c:#f8b61c" class="dk">O</span><span style="--c:#0070bd">BL</span><span style="--c:#ffdb00" class="dk">Y</span></div>
+      <div class="b-title">捷運未來預測</div>
+      <div class="b-sub">TAIPEI METRO FORECAST CONSOLE</div>
+      <div class="b-track"><div class="b-rail"></div><div class="b-stops"><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="b-train" viewBox="0 0 120 40" aria-hidden="true"><rect x="2" y="6" width="112" height="24" rx="9" fill="#e8f2fb"/><path d="M104 6h4a10 10 0 0 1 10 10v4a10 10 0 0 1-10 10h-4z" fill="#39d0ff"/><rect x="2" y="22" width="112" height="4" fill="#0070bd"/><rect x="12" y="11" width="16" height="8" rx="2" fill="#1d3448"/><rect x="34" y="11" width="16" height="8" rx="2" fill="#1d3448"/><rect x="56" y="11" width="16" height="8" rx="2" fill="#1d3448"/><rect x="78" y="11" width="16" height="8" rx="2" fill="#1d3448"/><circle cx="24" cy="34" r="4" fill="#8aa0b3"/><circle cx="92" cy="34" r="4" fill="#8aa0b3"/><rect x="116" y="15" width="3" height="6" rx="1.5" fill="#fff6b0"/></svg></div>
+      <div class="b-pids">
+        <p>載入路網　119 站 · 260 路段 <b>OK</b></p>
+        <p>載入預測模型　2026/11 起的未來預測 <b>OK</b></p>
+        <p>同步班表　6 條路線 <b>OK</b></p>
+        <p class="go">列車即將進站　請勿超越黃線<span class="cur">▌</span></p>
+      </div>
+    </div>
+  </div>
+  <script>try{if(sessionStorage.getItem("fdBoot")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelector(".ef .boot").remove();else sessionStorage.setItem("fdBoot","1")}catch(e){}</script>
   <div class="app">
   <aside class="qbar" id="dayCard" aria-label="查詢條件">
     <div class="qtitle"><b>捷運未來預測</b><small>資料到 2026/10/31，這一頁全是預測</small><a href="../event_flows/活動日捷運路段人流.html">看過去的回測（預測 vs 實際）→</a></div>
@@ -300,7 +316,7 @@ __EXTRA__
   <div class="ctabs" role="tablist" aria-label="切換畫面"><button type="button" role="tab" data-t="map" aria-selected="true">路網地圖<small class="tb-map"></small></button><button type="button" role="tab" data-t="ops" aria-selected="false">每小時人數與各線班次<small class="tb-ops"></small></button><span class="ctabhint">兩頁看的是同一個小時，換頁不會重設</span></div>
   <div class="console" id="console">
     <div class="card mapcard">
-      <div class="chead"><h3>路網</h3><span class="csub">滑鼠移上去看數字，點車站＝「每小時人數與各線班次」改看這一站</span><span class="segtog vtog" role="group" aria-label="平面或立體"><button type="button" data-v="2d" aria-pressed="true" title="平面路網：線的粗細與顏色＝路段人數與擠的程度，圓點＝車站進站">2D</button><button type="button" data-v="3d" aria-pressed="false" title="立體路網：每個路段一道牆，高度＝路段上的人數，顏色＝用掉現有班次容量的比例；可拖曳旋轉">3D</button></span><button type="button" class="b3d" title="全畫面 3D">⛶ 全畫面</button><span class="clock">--:--</span></div>
+      <div class="chead"><h3>路網</h3><span class="csub">滑鼠移上去看數字，點車站＝「每小時人數與各線班次」改看這一站</span><span class="segtog vtog" role="group" aria-label="平面或立體"><button type="button" data-v="2d" aria-pressed="false" title="平面路網：線的粗細與顏色＝路段人數與擠的程度，圓點＝車站進站">2D</button><button type="button" data-v="3d" aria-pressed="true" title="立體路網：每個路段一道牆，高度＝路段上的人數，顏色＝用掉現有班次容量的比例；可拖曳旋轉">3D</button></span><button type="button" class="b3d" title="全畫面 3D">⛶ 全畫面</button><span class="clock">--:--</span></div>
       <div class="mbody">
       <div class="netmap" role="img" aria-label="各路段人數與現有班次容量的比例、各站進站人數"></div>
       <div class="mside">
@@ -1101,7 +1117,7 @@ __EXTRA__
     state.tab = t;
     document.querySelectorAll(".ef .ctabs [data-t]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.t === t)));
     q(".mapcard").hidden = t !== "map"; q(".opsboard").hidden = t !== "ops";
-    if (t === "map") fitMap(); else { drawGrid(); drawDayChart(); drawHour(); }
+    if (t === "map") { fitMap(); if (M3.mode === "inline") { m3place(); m3kick(); } } else { drawGrid(); drawDayChart(); drawHour(); }
   }
   function tabBadges() {
     let n = 0, f = 0; Object.values(C.plan).forEach((arr) => arr.forEach((p) => { if (p.full) f++; else if (p.a > 0) n++; }));
@@ -1110,6 +1126,7 @@ __EXTRA__
   document.querySelectorAll(".ef .ctabs [data-t]").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.t)));
   let rsz = 0; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => { if (state.tab === "ops") drawDayChart(); else fitMap(); drawHour(); }, 120); });
   buildMap(); drawMethod(); drawEval(); redraw(); fitMap();
+  m3mode("inline");                         // open on the 3D view by default (user request 2026-12-18)
   window.FDstate = state; window.FDcompute = () => C;
   window.FDset = (o) => { Object.assign(state, o); $("fDate").value = state.date; $("fTy").value = state.ty; $("fEv").value = state.ev; redraw(!("hour" in o)); return C; };
 })();
